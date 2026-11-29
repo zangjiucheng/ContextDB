@@ -981,6 +981,32 @@ mod tests {
         assert_eq!(a.metadata(LogicalId(3)), tagged);
         assert_eq!(a.export().1, all);
     }
+    /// The per-logical owner and the lane census the P9 admission and
+    /// `ctx status` read (owner, scope_census, owned_scopes).
+    #[test]
+    fn logical_arena_reports_owners_and_lanes() {
+        let mut a = LogicalArena::default();
+        for (key, lane, owner) in [
+            ("a", "repo", 1),
+            ("b", "team", 2),
+            ("c", "repo", 1),
+            ("d", "repo", 2),
+            ("e", "team", 2),
+        ] {
+            a.append(&Logical {
+                scope_lane: lane.into(),
+                owner: PrincipalId(owner),
+                ..logical(key.into())
+            });
+        }
+        assert_eq!(a.owner(LogicalId(0)), PrincipalId(1));
+        assert_eq!(a.owner(LogicalId(4)), PrincipalId(2));
+        assert_eq!(a.scope_lane(LogicalId(1)), "team");
+        assert_eq!(a.scope_census(), vec![("repo", 3), ("team", 2)]);
+        assert_eq!(a.owned_scopes(PrincipalId(1)), vec!["repo"]);
+        assert_eq!(a.owned_scopes(PrincipalId(2)), vec!["repo", "team"]);
+        assert!(a.owned_scopes(PrincipalId(3)).is_empty());
+    }
     #[test]
     fn revision_arena_returns_content() {
         let mut a = RevisionArena::default();
