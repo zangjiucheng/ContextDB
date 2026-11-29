@@ -1,7 +1,29 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 — 2026-11-29
 
+Lazy maintenance, payload GC and the Antigravity harness.
+
+**Upgrade (one way).** This release has IPC protocol 9 and op_log format 7. Install the four binaries together, then restart `ctxd` and the agent sessions. The first commit after the upgrade starts a format-7 segment, and from then on 0.4.x refuses the store, so back up `.contextdb/db` before upgrading if you might roll back. Format-6 segments are kept as they are; there is no migration step.
+
+**Gate status.** P11 has not passed its gate. G0, G5 and G6 have passed; G5 and G6 by owner decision, see below. G1–G4, G7 and G8 are still open: the fuzz targets and kill points for format 7 and the GC ledger, the v0.4.1 downgrade golden, mutation coverage of the P11 code, the threat model and an independent implementation review ([gate](docs/gates/P11.md)).
+
+- **Antigravity (`agy`) is a fourth harness** (ADR 0020).
+  - `ctx setup --harness agy` writes a native plugin to `.agents/plugins/contextdb/`; `--harness all` now includes it. The plugin holds `plugin.json`, `mcp_config.json` with `ctx-mcp`, and `hooks.json` with `ctx-hook agy <event>`.
+  - Gating works as for the other harnesses: `enforce` denies before the tool runs.
+  - Antigravity cannot show a non-blocking warning from a tool hook. Warnings and drift notices therefore wait in the stream state and are injected before the next model call.
+  - MCP calls bind by the conversation id in `_meta`; a subagent is its own ContextDB session.
+- **P11 G6 passed (2026-11-29).**
+  - Part A: a 1M hub cascade through a real `ctxd`, covering certificates, the gate, a mirror and restart recovery, plus an isolated GC and compaction scenario. 0 false positives and 0 mismatches against eager replay.
+  - Part B: three local deployments on the P11 build ran 74.6 h each without a restart. All 12 checkpoints matched an isolated eager replay, with 0 mismatches.
+  - Only one deployment saw real agent use on 3 days, against the two required. The owner accepted it.
+- **P11 G5 passed (2026-11-29).** Measured on 2026-11-26; the owner decided the settle ratio.
+  - The cascade ack and the deferred frame are within budget at 1M revisions.
+  - The total-settle ratio through the store is inconclusive: run-to-run spread is larger than the effect. The owner accepted it as recorded.
+- **P11 milestone 5.**
+  - Pending lists now live in a bounded, paged arena (layout candidate A3″), about 25% faster on cascades and settling.
+  - The spare kernel catches up while `ctxd` is idle, so the write after a cascade no longer replays its drain.
+- **Dependencies.** `cargo deny` ignores RUSTSEC-2026-0620 (`curve25519-dalek` AVX-512 backend), with the reason in `deny.toml`. That backend is built only with a nightly compiler for a CPU with `avx512ifma`; releases build with stable 1.95.0.
 - **P11 G6 defined (SPEC v1.11.2).** A 1M hub scenario through ctxd, isolated GC / compaction coverage, and at least two local real-agent deployments running lazy for at least 72 hours each, with daily certificate and digest checks against eager replay. Requirements only; execution and G6 acceptance remain pending.
 - **P11 milestone 4: payload GC.**
   - `ctx gc <dir>` reports what could be collected. `--apply` collects payloads that nothing needs: not the current state, not the last `keep_epochs` epochs (10,000 by default, at least 100), not a certificate a session or handoff holds, not a snapshot a reader holds.
