@@ -1,7 +1,8 @@
-//! Hook output (ADR 0010 §3.4): exactly the keys each pinned harness accepts
-//! for each event. Codex rejects any unknown key, so nothing else is ever
-//! emitted; exit code 2 is never used.
-use crate::adapter::EventName;
+//! Hook output (ADR 0010 §3.4, ADR 0020 §3): exactly the keys each pinned
+//! harness accepts for each event. Codex rejects any unknown key, and
+//! Antigravity treats an empty `{}` on PreToolUse as a deny, so nothing else
+//! is ever emitted; exit code 2 is never used.
+use crate::adapter::{EventName, Harness};
 use contextdb_model::Decision;
 use serde_json::{Map, Value, json};
 
@@ -43,8 +44,16 @@ pub fn cut_chars(s: &str, max: usize) -> String {
     out.push('…');
     out
 }
-/// The stdout object for `event`, or None for no output.
+/// The stdout object for `event` in the Claude/Codex/OpenCode schema, or None
+/// for no output.
 pub fn render(event: EventName, out: &Output) -> Option<String> {
+    render_for(Harness::Claude, event, out)
+}
+/// The stdout object for `harness` and `event`, or None for no output.
+pub fn render_for(harness: Harness, event: EventName, out: &Output) -> Option<String> {
+    if harness == Harness::Agy {
+        return render_agy(event, out);
+    }
     let mut o = Map::new();
     let specific = |fields: Value| {
         let mut m = Map::new();
@@ -110,6 +119,50 @@ pub fn render(event: EventName, out: &Output) -> Option<String> {
     }
     (!o.is_empty()).then(|| Value::Object(o).to_string())
 }
+/// Antigravity (`agy`) hook stdout contract (ADR 0020 §1, §3):
+/// - `PreToolUse`: `{"decision":"deny","reason":...}` on Deny; empty stdout
+///   otherwise (never `allow` or `{}`).
+/// - `SessionStart` / `PreInvocation`: `{"injectSteps":[{"systemMessage":{"systemMessage":...}}]}`
+///   when there is context or a notice; empty stdout otherwise.
+/// - `PostToolUse` / `Stop`: empty stdout (drift notices are queued for the
+///   next `PreInvocation`, never forcing `decision: "continue"`).
+fn render_agy(event: EventName, out: &Output) -> Option<String> {
+    match event {
+        EventName::PreToolUse => match out.decision {
+            Some(Decision::Deny) => {
+                let reason = cut_bytes(
+                    if out.reason.is_empty() {
+                        "ContextDB denied this action"
+                    } else {
+                        &out.reason
+                    },
+                    REASON_BYTES,
+                );
+                Some(json!({ "decision": "deny", "reason": reason }).to_string())
+            }
+            _ => None,
+        },
+        EventName::SessionStart | EventName::PreInvocation => {
+            let msg = match (out.context.is_empty(), out.system.is_empty()) {
+                (false, false) => format!("{}\n{}", out.context, out.system),
+                (false, true) => out.context.clone(),
+                (true, false) => out.system.clone(),
+                (true, true) => return None,
+            };
+            Some(
+                json!({
+                    "injectSteps": [{
+                        "systemMessage": {
+                            "systemMessage": cut_chars(&msg, CONTEXT_CHARS)
+                        }
+                    }]
+                })
+                .to_string(),
+            )
+        }
+        _ => None,
+    }
+}
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -151,5 +204,55 @@ mod tests {
             r#"{"systemMessage":"drift"}"#
         );
         assert_eq!(render(EventName::SessionEnd, &stop), None);
+    }
+    #[test]
+    fn agy_render_contract() {
+        let allow = Output {
+            decision: Some(Decision::Allow),
+            ..Output::default()
+        };
+        let warn = Output {
+            decision: Some(Decision::Warn),
+            reason: "stale".into(),
+            context: "stale".into(),
+            system: "warn".into(),
+        };
+        assert_eq!(
+            render_for(Harness::Agy, EventName::PreToolUse, &allow),
+            None
+        );
+        assert_eq!(render_for(Harness::Agy, EventName::PreToolUse, &warn), None);
+        let deny = Output {
+            decision: Some(Decision::Deny),
+            reason: "ContextDB Invalid: db".into(),
+            ..Output::default()
+        };
+        let v: Value =
+            serde_json::from_str(&render_for(Harness::Agy, EventName::PreToolUse, &deny).unwrap())
+                .unwrap();
+        assert_eq!(
+            v,
+            json!({ "decision": "deny", "reason": "ContextDB Invalid: db" })
+        );
+        // SessionStart and PreInvocation emit injectSteps when non-empty.
+        let ctx = Output {
+            context: "<contextdb_briefing>".into(),
+            system: "note".into(),
+            ..Output::default()
+        };
+        let v: Value =
+            serde_json::from_str(&render_for(Harness::Agy, EventName::SessionStart, &ctx).unwrap())
+                .unwrap();
+        assert_eq!(
+            v["injectSteps"][0]["systemMessage"]["systemMessage"],
+            "<contextdb_briefing>\nnote"
+        );
+        assert_eq!(
+            render_for(Harness::Agy, EventName::PreInvocation, &Output::default()),
+            None
+        );
+        // PostToolUse and Stop emit nothing (drift is queued for PreInvocation).
+        assert_eq!(render_for(Harness::Agy, EventName::PostToolUse, &ctx), None);
+        assert_eq!(render_for(Harness::Agy, EventName::Stop, &ctx), None);
     }
 }

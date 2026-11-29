@@ -286,7 +286,43 @@ fn codex_mcp(project: &Path, mcp: &Path, dir: &Path) -> Result<&'static str, Str
     Ok(if start.is_some() { "updated" } else { "added" })
 }
 
-const SETUP_USAGE: &str = "usage: ctx setup [--project ROOT] [--dir DATA] [--harness claude|codex|opencode|both|all] [--no-service] [--no-start]\n  both = claude and codex; all = claude, codex and opencode";
+/// Antigravity (`agy`) project plugin MCP config (ADR 0020 §4): writes
+/// `.agents/plugins/contextdb/plugin.json` and `mcpServers.contextdb` in
+/// `.agents/plugins/contextdb/mcp_config.json`.
+fn agy_mcp(project: &Path, mcp: &Path, dir: &Path) -> Result<&'static str, String> {
+    let plugin = crate::p4::agy_plugin_dir(Some(project))?;
+    crate::p4::ensure_agy_plugin_manifest(&plugin)?;
+    let file = plugin.join("mcp_config.json");
+    let mut config: Value = match std::fs::read_to_string(&file) {
+        Ok(s) => serde_json::from_str(&s).map_err(|e| format!("{}: {e}", file.display()))?,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => json!({}),
+        Err(e) => return Err(format!("{}: {e}", file.display())),
+    };
+    let entry = json!({ "command": utf8(mcp)?, "args": [utf8(dir)?] });
+    let servers = config
+        .as_object_mut()
+        .ok_or("mcp_config.json is not an object")?
+        .entry("mcpServers")
+        .or_insert_with(|| json!({}))
+        .as_object_mut()
+        .ok_or("mcp_config.json mcpServers is not an object")?;
+    if servers.get("contextdb") == Some(&entry) {
+        return Ok("unchanged");
+    }
+    let verb = if servers.contains_key("contextdb") {
+        "updated"
+    } else {
+        "added"
+    };
+    servers.insert("contextdb".into(), entry);
+    replace(
+        &file,
+        &(serde_json::to_string_pretty(&config).map_err(|e| e.to_string())? + "\n"),
+    )?;
+    Ok(verb)
+}
+
+const SETUP_USAGE: &str = "usage: ctx setup [--project ROOT] [--dir DATA] [--harness claude|codex|opencode|agy|both|all] [--no-service] [--no-start]\n  both = claude and codex; all = claude, codex, opencode and agy";
 
 /// `ctx setup`: data dir, daemon, MCP registration and hooks in one step.
 pub fn setup(args: &[String]) -> Result<u8, String> {
@@ -304,8 +340,9 @@ pub fn setup(args: &[String]) -> Result<u8, String> {
         "claude" => &["claude"],
         "codex" => &["codex"],
         "opencode" => &["opencode"],
+        "agy" => &["agy"],
         "both" => &["claude", "codex"],
-        "all" => &["claude", "codex", "opencode"],
+        "all" => &["claude", "codex", "opencode", "agy"],
         _ => return Err(SETUP_USAGE.into()),
     };
     let dir = flag(args, "--dir")
@@ -341,6 +378,10 @@ pub fn setup(args: &[String]) -> Result<u8, String> {
         let (verb, file) = match *h {
             "claude" => (claude_mcp(&project, &mcp, &dir)?, ".mcp.json"),
             "opencode" => (opencode_mcp(&project, &mcp, &dir)?, "opencode.json"),
+            "agy" => (
+                agy_mcp(&project, &mcp, &dir)?,
+                ".agents/plugins/contextdb/mcp_config.json",
+            ),
             _ => (codex_mcp(&project, &mcp, &dir)?, ".codex/config.toml"),
         };
         println!("  {h:10} MCP server contextdb {verb} in {file}");
@@ -370,6 +411,9 @@ pub fn setup(args: &[String]) -> Result<u8, String> {
     if harnesses.contains(&"opencode") {
         generated.extend(["opencode.json", ".opencode/plugins/contextdb/"]);
     }
+    if harnesses.contains(&"agy") {
+        generated.push(".agents/plugins/contextdb/");
+    }
     let (added, tracked) = exclude_generated(&project, &generated)?;
     if !added.is_empty() {
         println!(
@@ -394,6 +438,11 @@ pub fn setup(args: &[String]) -> Result<u8, String> {
     if harnesses.contains(&"opencode") {
         println!(
             "  - OpenCode: restart it in this project so it loads the plugin and the MCP server."
+        );
+    }
+    if harnesses.contains(&"agy") {
+        println!(
+            "  - Antigravity (agy): start a new session in this project so it loads the contextdb plugin (MCP server and hooks)."
         );
     }
     if unmanaged {
@@ -783,6 +832,43 @@ mod tests {
         assert!(!q.join("opencode.json").exists());
         let _ = std::fs::remove_dir_all(p);
         let _ = std::fs::remove_dir_all(q);
+    }
+    #[test]
+    fn agy_mcp_writes_plugin_manifest_and_mcp_config() {
+        let p = temp("agy");
+        let (mcp, dir) = (Path::new("/bin/ctx-mcp"), Path::new("/data"));
+        assert_eq!(agy_mcp(&p, mcp, dir).unwrap(), "added");
+        assert_eq!(agy_mcp(&p, mcp, dir).unwrap(), "unchanged");
+        let plugin = p.join(".agents/plugins/contextdb");
+        let manifest: Value =
+            serde_json::from_str(&std::fs::read_to_string(plugin.join("plugin.json")).unwrap())
+                .unwrap();
+        assert_eq!(manifest["name"], "contextdb");
+        assert_eq!(manifest["version"], env!("CARGO_PKG_VERSION"));
+        let cfg: Value =
+            serde_json::from_str(&std::fs::read_to_string(plugin.join("mcp_config.json")).unwrap())
+                .unwrap();
+        assert_eq!(
+            cfg["mcpServers"]["contextdb"],
+            json!({ "command": "/bin/ctx-mcp", "args": ["/data"] })
+        );
+        // Preserves other servers and updates args.
+        std::fs::write(
+            plugin.join("mcp_config.json"),
+            r#"{"mcpServers":{"other":{"command":"x"}}}"#,
+        )
+        .unwrap();
+        assert_eq!(agy_mcp(&p, mcp, Path::new("/data2")).unwrap(), "added");
+        assert_eq!(agy_mcp(&p, mcp, Path::new("/data3")).unwrap(), "updated");
+        let cfg: Value =
+            serde_json::from_str(&std::fs::read_to_string(plugin.join("mcp_config.json")).unwrap())
+                .unwrap();
+        assert_eq!(cfg["mcpServers"]["other"]["command"], "x");
+        assert_eq!(cfg["mcpServers"]["contextdb"]["args"][0], "/data3");
+        // Refuses a foreign plugin.json.
+        std::fs::write(plugin.join("plugin.json"), r#"{"name":"someone-else"}"#).unwrap();
+        assert!(agy_mcp(&p, mcp, dir).is_err());
+        let _ = std::fs::remove_dir_all(p);
     }
     #[test]
     fn codex_mcp_rewrites_only_its_table_and_keeps_comments() {

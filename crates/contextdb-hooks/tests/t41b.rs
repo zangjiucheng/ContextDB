@@ -110,6 +110,7 @@ fn file(e: EventName) -> &'static str {
         EventName::Stop => "stop",
         EventName::PreCompact => "pre-compact",
         EventName::SessionEnd => "session-end",
+        EventName::PreInvocation => unreachable!("agy-only event"),
     }
 }
 /// A Codex 0.163.0 stdin object for `e`, exactly the generated schema's keys.
@@ -179,6 +180,7 @@ fn codex_input(e: EventName, tool: Option<(&str, Value)>) -> Value {
             o.insert("stop_hook_active".into(), json!(false));
             o.insert("last_assistant_message".into(), json!("done"));
         }
+        EventName::PreInvocation => unreachable!("agy-only event"),
     }
     v
 }
@@ -235,6 +237,7 @@ fn claude_input(e: EventName, tool: Option<(&str, Value)>) -> Value {
             o.insert("stop_hook_active".into(), json!(false));
             o.insert("agent_transcript_path".into(), json!("/x/agent-1.jsonl"));
         }
+        EventName::PreInvocation => unreachable!("agy-only event"),
     }
     v
 }
@@ -258,7 +261,7 @@ fn codex_inputs_match_the_vendored_schemas_and_parse() {
             let ev = adapter::parse(Harness::Codex, e, &input.to_string())
                 .unwrap_or_else(|u| panic!("{e:?}: {u:?}"));
             assert_eq!(ev.session, "0199c3a1-0000-7000-8000-000000000001");
-            if let Kind::PreTool { action } | Kind::PostTool { action } = &ev.kind
+            if let Kind::PreTool { action } | Kind::PostTool { action, .. } = &ev.kind
                 && action.tool == ToolClass::Patch
             {
                 assert_eq!(action.paths, ["src/x.rs"]);

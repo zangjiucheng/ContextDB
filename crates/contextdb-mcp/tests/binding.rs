@@ -112,6 +112,36 @@ fn meta_keys_of_both_harnesses_map_to_bindings() {
         })
     );
     assert_eq!(meta_binding(&json!({ "ai.opencode/sessionID": "" })), None);
+    // Antigravity (`agy`) sends its conversation id (subagents carry their own
+    // conversation_id alongside root_conversation_id; hooks only see
+    // conversationId, so binding by conversation_id matches both).
+    assert_eq!(
+        meta_binding(&json!({
+            "antigravity.google/conversation_id": "conv-root",
+            "antigravity.google/root_conversation_id": "conv-root"
+        })),
+        Some(Binding::Key {
+            harness: "agy".into(),
+            harness_session: "conv-root".into(),
+            agent: None
+        })
+    );
+    assert_eq!(
+        meta_binding(&json!({
+            "antigravity.google/conversation_id": "conv-sub",
+            "antigravity.google/parent_conversation_id": "conv-root",
+            "antigravity.google/root_conversation_id": "conv-root"
+        })),
+        Some(Binding::Key {
+            harness: "agy".into(),
+            harness_session: "conv-sub".into(),
+            agent: None
+        })
+    );
+    assert_eq!(
+        meta_binding(&json!({ "antigravity.google/conversation_id": "" })),
+        None
+    );
     assert_eq!(meta_binding(&json!({})), None);
     assert_eq!(meta_binding(&Value::Null), None);
 }
@@ -205,4 +235,57 @@ fn codex_thread_ids_bind_directly_and_ctx_check_peeks_updates() {
         assert_eq!(check["verdict"], "Invalid(Changed)");
         assert_eq!(check["context_update"].as_array().unwrap().len(), 1);
     }
+}
+
+#[test]
+fn agy_conversation_ids_bind_directly_and_isolate_subagent_sessions() {
+    let s = service();
+    let mut server = Server::new(InProcess(s.clone()), "agy", "repo", "h");
+    let root_meta = json!({
+        "antigravity.google/conversation_id": "conv-root",
+        "antigravity.google/root_conversation_id": "conv-root",
+    });
+    let sub_meta = json!({
+        "antigravity.google/conversation_id": "conv-sub",
+        "antigravity.google/parent_conversation_id": "conv-root",
+        "antigravity.google/root_conversation_id": "conv-root",
+    });
+    tool(
+        &mut server,
+        "ctx_record",
+        json!({ "kind": "decision", "key": "db", "body": "pg", "create_only": true, "adopt_as_base": true }),
+        root_meta.clone(),
+    );
+    let read = tool(
+        &mut server,
+        "ctx_read",
+        json!({ "target": "db" }),
+        root_meta.clone(),
+    );
+    assert_eq!(read["binding"], "harness");
+    let root_session = attach(&s, "agy", "conv-root");
+    let sub_session = attach(&s, "agy", "conv-sub");
+    assert!(matches!(
+        verdict(&s, root_session),
+        Validation::Valid | Validation::ValidRecertified { .. }
+    ));
+    assert_eq!(verdict(&s, sub_session), Validation::Empty);
+    // `ctx_check` accepts Antigravity tool names.
+    let check = tool(
+        &mut server,
+        "ctx_check",
+        json!({ "action": { "tool": "edit_file", "paths": ["src/lib.rs"] } }),
+        root_meta,
+    );
+    assert!(matches!(
+        check["verdict"].as_str(),
+        Some("Valid" | "ValidRecertified")
+    ));
+    let sub_check = tool(
+        &mut server,
+        "ctx_check",
+        json!({ "action": { "tool": "run_command", "command": "cargo test" } }),
+        sub_meta,
+    );
+    assert_eq!(sub_check["verdict"], "Empty");
 }

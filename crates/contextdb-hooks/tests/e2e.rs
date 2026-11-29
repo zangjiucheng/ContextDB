@@ -787,3 +787,210 @@ fn drift_includes_files_committed_after_session_start() {
     );
     drop(d);
 }
+
+/// ADR 0020 (T38, T39, drift): Antigravity (`agy`) camelCase stdin,
+/// `PreToolUse` silent-allow / deny / warn-queued-to-PreInvocation,
+/// `PostToolUse` error filtering, and `Stop` drift queued to `PreInvocation`.
+#[test]
+fn agy_t38_t39_warn_queue_and_drift() {
+    let repo = Repo::new("agy");
+    let d = repo.daemon();
+    let mut c = agent(&d);
+    let other = attach(&mut c, "claude", "other");
+    record(&mut c, other, "db", "postgres");
+
+    let agy_event = |event: &str, conv: &str, extra: Value| -> Value {
+        let mut v = json!({
+            "conversationId": conv,
+            "cwd": repo.root,
+            "hookEventName": event,
+            "transcriptPath": "/tmp/transcript_full.jsonl",
+        });
+        v.as_object_mut()
+            .unwrap()
+            .extend(extra.as_object().unwrap().clone());
+        v
+    };
+    let agy_edit = |conv: &str, path: &Path| {
+        agy_event(
+            "PreToolUse",
+            conv,
+            json!({
+                "stepIdx": 3,
+                "toolCall": {
+                    "id": "call_e",
+                    "name": "edit_file",
+                    "args": { "Path": path, "Target": "a", "Replacement": "b" }
+                }
+            }),
+        )
+    };
+
+    // SessionStart emits injectSteps with the briefing.
+    let start = repo
+        .hook(
+            "agy",
+            "session-start",
+            &agy_event("SessionStart", "conv-1", json!({})),
+        )
+        .expect("briefing");
+    let briefing = start["injectSteps"][0]["systemMessage"]["systemMessage"]
+        .as_str()
+        .unwrap();
+    assert!(briefing.contains("<contextdb_briefing"), "{briefing}");
+
+    // T38: fresh read allows silently (empty stdout).
+    repo.gating(GateConfig {
+        timeout_ms: 5_000,
+        ..GateConfig::default()
+    });
+    let s = attach(&mut c, "agy", "conv-1");
+    let (l, r) = read(&mut c, s, "db");
+    let target = repo.root.join("src/lib.rs");
+    assert_eq!(
+        repo.hook("agy", "pre-tool-use", &agy_edit("conv-1", &target)),
+        None
+    );
+
+    // Superseded in warn mode: PreToolUse emits nothing (preserves permissions)
+    // and queues the warning; PreInvocation injects it once and drains.
+    supersede(&mut c, other, l, r);
+    assert_eq!(
+        repo.hook("agy", "pre-tool-use", &agy_edit("conv-1", &target)),
+        None
+    );
+    let pre_inv = repo
+        .hook(
+            "agy",
+            "pre-invocation",
+            &agy_event("PreInvocation", "conv-1", json!({ "invocationNum": 1 })),
+        )
+        .expect("queued warn + update");
+    let msg = pre_inv["injectSteps"][0]["systemMessage"]["systemMessage"]
+        .as_str()
+        .unwrap();
+    assert!(msg.contains("db"), "{msg}");
+    assert_eq!(
+        repo.hook(
+            "agy",
+            "pre-invocation",
+            &agy_event("PreInvocation", "conv-1", json!({ "invocationNum": 2 })),
+        ),
+        None
+    );
+
+    // Enforce mode denies synchronously with a short reason naming `db`.
+    repo.gating(enforce());
+    let deny = repo
+        .hook("agy", "pre-tool-use", &agy_edit("conv-1", &target))
+        .expect("deny");
+    assert_eq!(deny["decision"], "deny");
+    let reason = deny["reason"].as_str().unwrap();
+    assert!(
+        reason.contains("db") && reason.len() <= REASON_BYTES,
+        "{reason}"
+    );
+
+    // Re-reading clears the deny.
+    read(&mut c, s, "db");
+    assert_eq!(
+        repo.hook("agy", "pre-tool-use", &agy_edit("conv-1", &target)),
+        None
+    );
+
+    // PostToolUse with empty error declares the file; non-empty error does not.
+    std::fs::create_dir_all(repo.root.join("src")).unwrap();
+    std::fs::write(&target, "ok").unwrap();
+    let failed = repo.root.join("failed.txt");
+    std::fs::write(&failed, "side").unwrap();
+    assert_eq!(
+        repo.hook(
+            "agy",
+            "post-tool-use",
+            &agy_event(
+                "PostToolUse",
+                "conv-1",
+                json!({
+                    "error": "",
+                    "toolCall": { "id": "call_1", "name": "write_file", "args": { "Path": &target, "Content": "ok" } }
+                }),
+            ),
+        ),
+        None
+    );
+    assert_eq!(
+        repo.hook(
+            "agy",
+            "post-tool-use",
+            &agy_event(
+                "PostToolUse",
+                "conv-1",
+                json!({
+                    "error": "permission denied",
+                    "toolCall": { "id": "call_2", "name": "write_file", "args": { "Path": &failed, "Content": "side" } }
+                }),
+            ),
+        ),
+        None
+    );
+
+    // Stop computes drift and queues it without emitting decision=continue.
+    assert_eq!(
+        repo.hook(
+            "agy",
+            "stop",
+            &agy_event(
+                "Stop",
+                "conv-1",
+                json!({ "terminationReason": "NO_TOOL_CALL" })
+            ),
+        ),
+        None
+    );
+    let drift_inv = repo
+        .hook(
+            "agy",
+            "pre-invocation",
+            &agy_event("PreInvocation", "conv-1", json!({ "invocationNum": 3 })),
+        )
+        .expect("queued drift");
+    let drift_msg = drift_inv["injectSteps"][0]["systemMessage"]["systemMessage"]
+        .as_str()
+        .unwrap();
+    assert!(
+        drift_msg.contains("failed.txt") && !drift_msg.contains("src/lib.rs"),
+        "{drift_msg}"
+    );
+
+    // T39: daemon down — fail-closed denies; fail-open queues notice for PreInvocation.
+    drop(d);
+    repo.gating(GateConfig {
+        fail_closed: true,
+        timeout_ms: 100,
+        ..GateConfig::default()
+    });
+    let closed = repo
+        .hook("agy", "pre-tool-use", &agy_edit("conv-down", &target))
+        .expect("fail-closed deny");
+    assert_eq!(closed["decision"], "deny");
+    repo.gating(GateConfig {
+        fail_closed: false,
+        timeout_ms: 100,
+        ..GateConfig::default()
+    });
+    assert_eq!(
+        repo.hook("agy", "pre-tool-use", &agy_edit("conv-down", &target)),
+        None
+    );
+    let open = repo
+        .hook(
+            "agy",
+            "pre-invocation",
+            &agy_event("PreInvocation", "conv-down", json!({ "invocationNum": 1 })),
+        )
+        .expect("queued unavailable notice");
+    let open_msg = open["injectSteps"][0]["systemMessage"]["systemMessage"]
+        .as_str()
+        .unwrap();
+    assert!(open_msg.contains("unavailable"), "{open_msg}");
+}

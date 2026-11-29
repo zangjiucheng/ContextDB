@@ -7,12 +7,12 @@
 
 **A context database with invalidation proofs, shared by multiple AI coding agents.**
 
-When several agents (Claude Code, Codex, OpenCode and their subagents) work in the same repository at once, the decisions, conventions and plans they rely on keep changing. ContextDB stores that context, and the dependencies between items, as an AND/OR justification DAG. When an upstream item is superseded, retracted, or the code it refers to changes, everything downstream is marked **precisely** STALE or PENDING, while conclusions that still have other support are left alone. Before an agent writes a file or runs a command, it checks a certificate that the context it read is still valid.
+When several agents (Claude Code, Codex, OpenCode, Antigravity (`agy`) and their subagents) work in the same repository at once, the decisions, conventions and plans they rely on keep changing. ContextDB stores that context, and the dependencies between items, as an AND/OR justification DAG. When an upstream item is superseded, retracted, or the code it refers to changes, everything downstream is marked **precisely** STALE or PENDING, while conclusions that still have other support are left alone. Before an agent writes a file or runs a command, it checks a certificate that the context it read is still valid.
 
 - **Specification**: [`SPEC.md`](SPEC.md) (v1.10.0, the only normative document; written mainly in Chinese with English systems terminology)
 - **Documentation site**: <https://zangjiucheng.github.io/ContextDB/>
 - **Status**: P0–P10 have passed their gates; see [Phases and status](#phases-and-status)
-- **Harnesses**: Claude Code, Codex CLI and OpenCode 2.0, through MCP tools and hooks
+- **Harnesses**: Claude Code, Codex CLI, OpenCode 2.0 and Antigravity (`agy`), through MCP tools and hooks
 
 ## Why
 
@@ -47,7 +47,7 @@ The full semantics (SD1–SD21, the kind admission matrix, STALE reason preceden
 
 ```mermaid
 flowchart LR
-  H["Claude Code · Codex · OpenCode<br/>(+ subagents)"]
+  H["Claude Code · Codex · OpenCode · Agy<br/>(+ subagents)"]
   M["ctx-mcp<br/>MCP tools: recall, read, record, check, commit, merge ..."]
   K["ctx-hook<br/>SessionStart, PreToolUse, PostToolUse, Stop ...<br/>(OpenCode through its plugin)"]
   OBS["observer<br/>git hooks, ctx anchors scan / watch"]
@@ -78,10 +78,10 @@ curl -fsSL https://raw.githubusercontent.com/zangjiucheng/ContextDB/main/install
 
 # 2. Connect a repository in one step
 cd /path/to/repo
-ctx setup                          # Claude Code and Codex by default; --harness claude|codex|opencode for one, all for the three
+ctx setup                          # Claude Code and Codex by default; --harness claude|codex|opencode|agy for one, all for all four
 ```
 
-Then approve the project MCP server the next time Claude Code starts, trust the new hooks with `/hooks` in Codex, and restart OpenCode in the project. Agents read what they rely on with `ctx_recall` / `ctx_read` and record decisions with `ctx_record`; `ctx ui .contextdb/db` opens a read-only viewer at <http://127.0.0.1:7787/>.
+Then approve the project MCP server the next time Claude Code starts, trust the new hooks with `/hooks` in Codex, restart OpenCode in the project, or start a new Antigravity (`agy`) session in the project. Agents read what they rely on with `ctx_recall` / `ctx_read` and record decisions with `ctx_record`; `ctx ui .contextdb/db` opens a read-only viewer at <http://127.0.0.1:7787/>.
 
 What `ctx setup` changes, upgrading, uninstalling and multi-user mode: [Getting started](docs/GETTING_STARTED.md).
 

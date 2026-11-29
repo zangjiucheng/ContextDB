@@ -1,9 +1,9 @@
-//! Harness adapters (ADR 0010 §3, ADR 0014): hook stdin of Claude Code
-//! 2.1.306, Codex CLI 0.163.0 and the OpenCode 2.0 plugin (which sends
-//! Claude-shaped stdin) → one normalised event. Parsing is lenient (unknown
-//! fields are ignored, only what an event needs is required); a missing
-//! required field is `Unparsed`, which the binary treats like an unavailable
-//! daemon and always reports (§3.1).
+//! Harness adapters (ADR 0010 §3, ADR 0014, ADR 0020): hook stdin of Claude
+//! Code 2.1.306, Codex CLI 0.163.0, the OpenCode 2.0 plugin (which sends
+//! Claude-shaped stdin) and Antigravity (`agy` 1.5.20, camelCase protojson) →
+//! one normalised event. Parsing is lenient (unknown fields are ignored, only
+//! what an event needs is required); a missing required field is `Unparsed`,
+//! which the binary treats like an unavailable daemon and always reports (§3.1).
 use crate::patch;
 use contextdb_model::{Action, ToolClass};
 use serde_json::Value;
@@ -13,6 +13,7 @@ pub enum Harness {
     Claude,
     Codex,
     OpenCode,
+    Agy,
 }
 impl Harness {
     pub fn parse(s: &str) -> Option<Self> {
@@ -20,6 +21,7 @@ impl Harness {
             "claude" => Some(Self::Claude),
             "codex" => Some(Self::Codex),
             "opencode" => Some(Self::OpenCode),
+            "agy" => Some(Self::Agy),
             _ => None,
         }
     }
@@ -28,14 +30,16 @@ impl Harness {
             Self::Claude => "claude",
             Self::Codex => "codex",
             Self::OpenCode => "opencode",
+            Self::Agy => "agy",
         }
     }
 }
-/// The hook events ContextDB installs (ADR 0010 §9), by CLI name.
+/// The hook events ContextDB installs (ADR 0010 §9, ADR 0020 §3), by CLI name.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum EventName {
     SessionStart,
     UserPromptSubmit,
+    PreInvocation,
     PreToolUse,
     PostToolUse,
     SubagentStart,
@@ -45,6 +49,7 @@ pub enum EventName {
     SessionEnd,
 }
 impl EventName {
+    /// The nine Claude Code / Codex hook events (ADR 0010 §9).
     pub const ALL: [Self; 9] = [
         Self::SessionStart,
         Self::UserPromptSubmit,
@@ -61,6 +66,7 @@ impl EventName {
         match self {
             Self::SessionStart => "session-start",
             Self::UserPromptSubmit => "user-prompt-submit",
+            Self::PreInvocation => "pre-invocation",
             Self::PreToolUse => "pre-tool-use",
             Self::PostToolUse => "post-tool-use",
             Self::SubagentStart => "subagent-start",
@@ -70,11 +76,12 @@ impl EventName {
             Self::SessionEnd => "session-end",
         }
     }
-    /// The harness's `hook_event_name` (same in both harnesses).
+    /// The harness's `hook_event_name` / `hookEventName`.
     pub fn wire(self) -> &'static str {
         match self {
             Self::SessionStart => "SessionStart",
             Self::UserPromptSubmit => "UserPromptSubmit",
+            Self::PreInvocation => "PreInvocation",
             Self::PreToolUse => "PreToolUse",
             Self::PostToolUse => "PostToolUse",
             Self::SubagentStart => "SubagentStart",
@@ -85,6 +92,9 @@ impl EventName {
         }
     }
     pub fn from_arg(s: &str) -> Option<Self> {
+        if s == "pre-invocation" {
+            return Some(Self::PreInvocation);
+        }
         Self::ALL.into_iter().find(|e| e.arg() == s)
     }
 }
@@ -94,12 +104,15 @@ pub enum Kind {
         source: String,
     },
     UserPrompt,
+    /// Antigravity `PreInvocation`: drains pending notices and fetches updates.
+    PreInvocation,
     /// An edit, write, patch or shell action (gated, recorded).
     PreTool {
         action: Action,
     },
     PostTool {
         action: Action,
+        ok: bool,
     },
     /// A call to an MCP tool (claimed when it is ContextDB's, §2.3).
     McpCall {
@@ -195,15 +208,111 @@ pub fn classify(harness: Harness, tool: &str, input: &Value) -> Kind {
                 _ => action(ToolClass::Shell, Vec::new(), command),
             }
         }
+        // Antigravity (`agy` CLI, Antigravity 2.0 and IDE; ADR 0020 §1).
+        (Harness::Agy, "edit_file") => {
+            action(ToolClass::Edit, s("Path").into_iter().collect(), None)
+        }
+        (Harness::Agy, "write_file") => {
+            action(ToolClass::Write, s("Path").into_iter().collect(), None)
+        }
+        (Harness::Agy, "replace_file_content" | "multi_replace_file_content") => {
+            action(ToolClass::Edit, s("TargetFile").into_iter().collect(), None)
+        }
+        (Harness::Agy, "write_to_file") => action(
+            ToolClass::Write,
+            s("TargetFile").into_iter().collect(),
+            None,
+        ),
+        (Harness::Agy, "edit_notebook") => action(
+            ToolClass::Notebook,
+            s("AbsolutePath")
+                .or_else(|| s("NotebookPath"))
+                .or_else(|| s("TargetFile"))
+                .or_else(|| s("Path"))
+                .into_iter()
+                .collect(),
+            None,
+        ),
+        (Harness::Agy, "run_command") => action(ToolClass::Shell, Vec::new(), s("CommandLine")),
+        (Harness::Agy, "shell_exec") => action(
+            ToolClass::Shell,
+            Vec::new(),
+            s("CommandLine").or_else(|| s("command")),
+        ),
         _ => return Kind::OtherTool { tool: tool.into() },
     };
     Kind::PreTool { action: a }
+}
+/// Parses one Antigravity (`agy`) protojson camelCase hook stdin object
+/// (ADR 0020 §1, §3).
+fn parse_agy(event: EventName, v: &Value) -> Result<HookEvent, Unparsed> {
+    if let Some(name) = v.get("hookEventName").and_then(Value::as_str)
+        && name != event.wire()
+    {
+        return Err(Unparsed(format!(
+            "hookEventName {name} for {}",
+            event.wire()
+        )));
+    }
+    let tool_call = || {
+        let tc = v
+            .get("toolCall")
+            .filter(|x| x.is_object())
+            .ok_or_else(|| Unparsed("missing toolCall".into()))?;
+        let name = need(tc, "name")?;
+        let args = tc.get("args").cloned().unwrap_or(Value::Null);
+        let id = str_field(tc, "id");
+        Ok((name, args, id))
+    };
+    let mut tool_use_id = None;
+    let kind = match event {
+        EventName::SessionStart => Kind::SessionStart {
+            source: "startup".into(),
+        },
+        EventName::PreInvocation => Kind::PreInvocation,
+        EventName::UserPromptSubmit => Kind::UserPrompt,
+        EventName::PreToolUse => {
+            let (name, args, id) = tool_call()?;
+            tool_use_id = id;
+            classify(Harness::Agy, &name, &args)
+        }
+        EventName::PostToolUse => {
+            let (name, args, id) = tool_call()?;
+            tool_use_id = id;
+            let ok = str_field(v, "error").is_none();
+            match classify(Harness::Agy, &name, &args) {
+                Kind::PreTool { action } => Kind::PostTool { action, ok },
+                other => other,
+            }
+        }
+        EventName::Stop => Kind::Stop,
+        EventName::PreCompact => Kind::PreCompact,
+        EventName::SessionEnd => Kind::SessionEnd {
+            reason: str_field(v, "terminationReason").unwrap_or_else(|| "other".into()),
+        },
+        EventName::SubagentStart | EventName::SubagentStop => {
+            return Err(Unparsed(format!("unsupported agy event {}", event.wire())));
+        }
+    };
+    Ok(HookEvent {
+        harness: Harness::Agy,
+        kind,
+        session: need(v, "conversationId")?,
+        agent_id: None,
+        turn_id: None,
+        tool_use_id,
+        cwd: need(v, "cwd")?,
+        transcript: str_field(v, "transcriptPath"),
+    })
 }
 /// Parses one hook stdin object for `event`.
 pub fn parse(harness: Harness, event: EventName, stdin: &str) -> Result<HookEvent, Unparsed> {
     let v: Value = serde_json::from_str(stdin).map_err(|e| Unparsed(format!("json: {e}")))?;
     if !v.is_object() {
         return Err(Unparsed("stdin is not a JSON object".into()));
+    }
+    if harness == Harness::Agy {
+        return parse_agy(event, &v);
     }
     if let Some(name) = v.get("hook_event_name").and_then(Value::as_str)
         && name != event.wire()
@@ -220,9 +329,10 @@ pub fn parse(harness: Harness, event: EventName, stdin: &str) -> Result<HookEven
             source: str_field(&v, "source").unwrap_or_else(|| "startup".into()),
         },
         EventName::UserPromptSubmit => Kind::UserPrompt,
+        EventName::PreInvocation => Kind::PreInvocation,
         EventName::PreToolUse => classify(harness, &tool()?, &input),
         EventName::PostToolUse => match classify(harness, &tool()?, &input) {
-            Kind::PreTool { action } => Kind::PostTool { action },
+            Kind::PreTool { action } => Kind::PostTool { action, ok: true },
             other => other,
         },
         EventName::SubagentStart => {
@@ -353,6 +463,122 @@ mod tests {
             Kind::OtherTool { .. }
         ));
         assert_eq!(Harness::parse("opencode"), Some(h));
+    }
+    #[test]
+    fn agy_tools_and_camel_case_events() {
+        let h = Harness::Agy;
+        let agy_pre = |tool: &str, args: Value| -> HookEvent {
+            let stdin = json!({
+                "conversationId": "conv-1",
+                "cwd": "/r",
+                "hookEventName": "PreToolUse",
+                "transcriptPath": "/home/u/.gemini/antigravity-cli/brain/conv-1/transcript_full.jsonl",
+                "stepIdx": 4,
+                "toolCall": { "id": "call_1", "name": tool, "args": args },
+            });
+            parse(h, EventName::PreToolUse, &stdin.to_string()).unwrap()
+        };
+        let ev = agy_pre(
+            "edit_file",
+            json!({ "Path": "/r/a.rs", "Target": "x", "Replacement": "y" }),
+        );
+        assert_eq!(ev.session, "conv-1");
+        assert_eq!(ev.tool_use_id.as_deref(), Some("call_1"));
+        assert!(matches!(
+            ev.kind,
+            Kind::PreTool { action } if action.tool == ToolClass::Edit && action.paths == ["/r/a.rs"]
+        ));
+        assert!(matches!(
+            agy_pre("write_file", json!({ "Path": "/r/b.rs", "Content": "" })).kind,
+            Kind::PreTool { action } if action.tool == ToolClass::Write && action.paths == ["/r/b.rs"]
+        ));
+        assert!(matches!(
+            agy_pre("replace_file_content", json!({ "TargetFile": "/r/c.rs" })).kind,
+            Kind::PreTool { action } if action.tool == ToolClass::Edit && action.paths == ["/r/c.rs"]
+        ));
+        assert!(matches!(
+            agy_pre("multi_replace_file_content", json!({ "TargetFile": "/r/d.rs" })).kind,
+            Kind::PreTool { action } if action.tool == ToolClass::Edit && action.paths == ["/r/d.rs"]
+        ));
+        assert!(matches!(
+            agy_pre("write_to_file", json!({ "TargetFile": "/r/e.rs" })).kind,
+            Kind::PreTool { action } if action.tool == ToolClass::Write && action.paths == ["/r/e.rs"]
+        ));
+        assert!(matches!(
+            agy_pre("edit_notebook", json!({ "AbsolutePath": "/r/n.ipynb" })).kind,
+            Kind::PreTool { action } if action.tool == ToolClass::Notebook && action.paths == ["/r/n.ipynb"]
+        ));
+        assert!(matches!(
+            agy_pre("run_command", json!({ "CommandLine": "cargo test" })).kind,
+            Kind::PreTool { action } if action.tool == ToolClass::Shell && action.command.as_deref() == Some("cargo test")
+        ));
+        assert!(matches!(
+            agy_pre("shell_exec", json!({ "command": "ls" })).kind,
+            Kind::PreTool { action } if action.tool == ToolClass::Shell && action.command.as_deref() == Some("ls")
+        ));
+        // Reads, planning, subagents, MCP calls, and Claude tool names stay ungated.
+        for tool in [
+            "read_file",
+            "call_mcp_tool",
+            "invoke_subagent",
+            "update_steps",
+            "Edit",
+            "Bash",
+        ] {
+            assert!(
+                matches!(agy_pre(tool, json!({})).kind, Kind::OtherTool { .. }),
+                "{tool}"
+            );
+        }
+        // PostToolUse reflects empty vs non-empty `error` in `ok`.
+        let post = |err: &str| {
+            let stdin = json!({
+                "conversationId": "conv-1",
+                "cwd": "/r",
+                "hookEventName": "PostToolUse",
+                "error": err,
+                "toolCall": { "id": "call_1", "name": "edit_file", "args": { "Path": "/r/a.rs" } },
+            });
+            parse(h, EventName::PostToolUse, &stdin.to_string())
+                .unwrap()
+                .kind
+        };
+        assert!(matches!(post(""), Kind::PostTool { ok: true, .. }));
+        assert!(matches!(
+            post("target not found"),
+            Kind::PostTool { ok: false, .. }
+        ));
+        // SessionStart, PreInvocation, Stop.
+        let pre_inv = parse(
+            h,
+            EventName::PreInvocation,
+            &json!({ "conversationId": "conv-1", "cwd": "/r", "hookEventName": "PreInvocation", "invocationNum": 1 }).to_string(),
+        )
+        .unwrap();
+        assert_eq!(pre_inv.kind, Kind::PreInvocation);
+        // Bad hookEventName or missing conversationId/toolCall fails cleanly.
+        assert!(
+            parse(
+                h,
+                EventName::PreInvocation,
+                r#"{"conversationId":"c","cwd":"/r","hookEventName":"Stop"}"#
+            )
+            .is_err()
+        );
+        assert!(
+            parse(
+                h,
+                EventName::PreToolUse,
+                r#"{"conversationId":"c","cwd":"/r"}"#
+            )
+            .is_err()
+        );
+        assert!(parse(h, EventName::Stop, r#"{"cwd":"/r"}"#).is_err());
+        assert_eq!(Harness::parse("agy"), Some(Harness::Agy));
+        assert_eq!(
+            EventName::from_arg("pre-invocation"),
+            Some(EventName::PreInvocation)
+        );
     }
     #[test]
     fn unparsed_inputs() {

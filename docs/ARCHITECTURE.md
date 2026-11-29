@@ -23,6 +23,7 @@ flowchart LR
     CC["Claude Code<br/>(+ subagents)"]
     CX["Codex CLI<br/>(+ subagent threads)"]
     OC["OpenCode 2.0<br/>(+ child sessions)"]
+    AG["Antigravity (agy)<br/>(+ child conversations)"]
   end
   subgraph Clients["Per-call client processes"]
     MCP["ctx-mcp<br/>MCP stdio server"]
@@ -41,8 +42,10 @@ flowchart LR
   CC -- "MCP tools" --> MCP
   CX -- "MCP tools" --> MCP
   OC -- "MCP tools (code mode)" --> MCP
+  AG -- "MCP tools (plugin)" --> MCP
   CC -- "command hooks" --> HOOK
   CX -- "command hooks" --> HOOK
+  AG -- "command hooks (plugin)" --> HOOK
   OC -- "plugin hooks" --> PLUG
   PLUG -- "Claude-shaped stdin" --> HOOK
   MCP -- agent.sock --> CTXD
@@ -278,7 +281,7 @@ action:
 - `enforce` denies.
 
 Facts that must not be lost go through the outbox when `ctxd` is
-unreachable (ADR 0010, ADR 0014).
+unreachable (ADR 0010, ADR 0014, ADR 0020).
 
 ```mermaid
 sequenceDiagram
@@ -309,12 +312,15 @@ sequenceDiagram
   - hook events bind by the harness `session_id`;
   - Codex MCP calls bind by the `sessionId`/`threadId` in `_meta`;
   - OpenCode MCP calls bind by `_meta["ai.opencode/sessionID"]`;
+  - Antigravity (`agy`) MCP calls bind by `_meta["antigravity.google/conversation_id"]`;
   - Claude Code MCP calls are claimed through the tool-use id the
     PreToolUse hook saw.
 - **Getting context to the agent.** The briefing (SessionStart) and the
-  changed reads (UserPromptSubmit) are injected as context. OpenCode has no
-  context hook, so its plugin adds them to the system prompt of every model
-  request instead.
+  changed reads (UserPromptSubmit / PreInvocation) are injected as context.
+  OpenCode has no context hook, so its plugin adds them to the system prompt
+  of every model request instead. Antigravity injects `injectSteps` from
+  `SessionStart` and `PreInvocation`, and queues `PreToolUse` warnings and
+  `Stop` drift notices onto the next `PreInvocation`.
 
 ## 8. Code anchors
 
@@ -418,7 +424,7 @@ sequenceDiagram
 | Semantics, gates, the phase plan | [SPEC.md](../SPEC.md), [SEMANTICS.md](SEMANTICS.md) |
 | Durable log, recovery, snapshots | ADR 0006, ADR 0007 |
 | Daemon, sessions, certificates | ADR 0008, ADR 0009 |
-| Hooks and gating | ADR 0010; OpenCode: ADR 0014 |
+| Hooks and gating | ADR 0010; OpenCode: ADR 0014; Antigravity (`agy`): ADR 0020 |
 | File and symbol anchors | ADR 0011, ADR 0012 |
 | Branches, transactions, WHAT_IF | ADR 0013 |
 | Team exchange | ADR 0018; day-to-day commands: [REFERENCE.md](REFERENCE.md), Team exchange |

@@ -405,7 +405,7 @@ pub fn run(harness: Harness, event: EventName, stdin: &str) -> Option<String> {
                 "ContextDB could not read the {} input ({why})",
                 event.wire()
             );
-            return render::render(event, &unavailable_output(event, &cfg, note));
+            return render::render_for(harness, event, &unavailable_output(event, &cfg, note));
         }
     };
     let cwd = PathBuf::from(&ev.cwd);
@@ -430,7 +430,7 @@ pub fn run(harness: Harness, event: EventName, stdin: &str) -> Option<String> {
         ev,
     };
     let out = hook.dispatch();
-    render::render(event, &out)
+    render::render_for(harness, event, &out)
 }
 fn unavailable_output(event: EventName, cfg: &GateConfig, note: String) -> Output {
     if event == EventName::PreToolUse && cfg.fail_closed {
@@ -488,8 +488,8 @@ impl Hook {
                 }
                 found
             }
-            // Written by `ctx hooks install` (neither passes a version).
-            Harness::Codex | Harness::OpenCode => {
+            // Written by `ctx hooks install` (none of these pass a version).
+            Harness::Codex | Harness::OpenCode | Harness::Agy => {
                 std::fs::read_to_string(self.data.join(format!("{}.version", self.harness.name())))
                     .map(|s| s.trim().to_owned())
                     .unwrap_or_default()
@@ -557,14 +557,31 @@ impl Hook {
         match self.ev.kind.clone() {
             Kind::SessionStart { .. } => self.session_start(),
             Kind::UserPrompt => self.user_prompt(),
+            Kind::PreInvocation => self.pre_invocation(),
             Kind::PreTool { mut action } => {
                 self.normalize(&mut action);
-                self.pre_tool(action)
+                let out = self.pre_tool(action);
+                // Antigravity cannot surface non-blocking PreToolUse warnings
+                // directly: queue them for the immediately following
+                // PreInvocation (ADR 0020 §3).
+                if self.harness == Harness::Agy && out.decision != Some(Decision::Deny) {
+                    let msg = if !out.context.is_empty() {
+                        &out.context
+                    } else if !out.reason.is_empty() {
+                        &out.reason
+                    } else {
+                        &out.system
+                    };
+                    if !msg.is_empty() {
+                        self.queue_notice(msg.to_owned());
+                    }
+                }
+                out
             }
             Kind::McpCall { tool } => self.claim(&tool),
-            Kind::PostTool { mut action } => {
+            Kind::PostTool { mut action, ok } => {
                 self.normalize(&mut action);
-                self.append(Fact::Action { action, ok: true });
+                self.append(Fact::Action { action, ok });
                 self.deliver(Duration::from_millis(50), false);
                 Output::default()
             }
@@ -584,9 +601,49 @@ impl Hook {
             }
             Kind::OtherTool { .. } => Output::default(),
             Kind::SubagentStop | Kind::Stop | Kind::PreCompact => {
-                self.drift(Duration::from_millis(500))
+                let out = self.drift(Duration::from_millis(500));
+                if self.harness == Harness::Agy && !out.system.is_empty() {
+                    self.queue_notice(out.system.clone());
+                }
+                out
             }
             Kind::SessionEnd { .. } => self.session_end(),
+        }
+    }
+    /// Queues a notice on this stream for the next `PreInvocation` (ADR 0020 §3).
+    fn queue_notice(&self, msg: String) {
+        const MAX_PENDING: usize = 8;
+        let msg = render::cut_chars(&msg, render::CONTEXT_CHARS);
+        let _ = self.outbox.update_state(&self.stream, |st| {
+            if st.harness.is_empty() {
+                st.harness = self.harness.name().into();
+                st.harness_session = self.ev.session.clone();
+            }
+            if !st.pending_notices.contains(&msg) {
+                if st.pending_notices.len() >= MAX_PENDING {
+                    st.pending_notices.remove(0);
+                }
+                st.pending_notices.push(msg);
+            }
+        });
+    }
+    /// Drains queued notices and combines them with unacked context updates
+    /// for Antigravity's `PreInvocation` hook (ADR 0020 §3).
+    fn pre_invocation(&self) -> Output {
+        let mut notices = Vec::new();
+        let _ = self.outbox.update_state(&self.stream, |st| {
+            notices = std::mem::take(&mut st.pending_notices);
+        });
+        let updates = self.user_prompt();
+        if !updates.context.is_empty() {
+            notices.push(updates.context);
+        }
+        if notices.is_empty() {
+            return Output::default();
+        }
+        Output {
+            context: notices.join("\n"),
+            ..Output::default()
         }
     }
     fn append(&self, fact: Fact) {

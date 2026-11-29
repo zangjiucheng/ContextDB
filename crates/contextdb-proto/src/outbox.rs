@@ -124,6 +124,10 @@ pub struct StreamState {
     /// Drift paths already shown per agent: (undeclared, unrealised). Only
     /// paths new since the last Stop are rendered (P4 audit follow-up 4).
     pub drift_shown: Vec<(Option<String>, Vec<String>, Vec<String>)>,
+    /// Notices queued for harnesses whose PreToolUse/Stop hooks cannot surface
+    /// non-blocking warnings directly (ADR 0020 §3: Antigravity drains these
+    /// on the next PreInvocation).
+    pub pending_notices: Vec<String>,
 }
 impl Wire for StreamState {
     fn encode(&self, o: &mut Vec<u8>) {
@@ -139,6 +143,7 @@ impl Wire for StreamState {
         self.harness_version.encode(o);
         self.warned.encode(o);
         self.drift_shown.encode(o);
+        self.pending_notices.encode(o);
     }
     fn decode(i: &mut Decoder<'_>) -> Result<Self, WireError> {
         Ok(Self {
@@ -163,6 +168,12 @@ impl Wire for StreamState {
                 Wire::decode(i)?
             },
             drift_shown: if i.remaining() == 0 {
+                Vec::new()
+            } else {
+                Wire::decode(i)?
+            },
+            // Added in ADR 0020: earlier state files end above.
+            pending_notices: if i.remaining() == 0 {
                 Vec::new()
             } else {
                 Wire::decode(i)?
@@ -757,13 +768,14 @@ mod tests {
             harness_version: "2.1.316".into(),
             warned: vec![(Some("a".into()), [9; 32])],
             drift_shown: vec![(None, vec!["x".into()], vec![])],
+            pending_notices: vec!["warn: db".into()],
             ..StreamState::default()
         };
         assert_eq!(
             StreamState::from_bytes(&full.canonical_bytes()),
             Ok(full.clone())
         );
-        // 0.2.0 wrote the state without the last three fields.
+        // 0.2.0 wrote the state without the last four fields.
         let mut old = Vec::new();
         full.harness.encode(&mut old);
         full.harness_session.encode(&mut old);
@@ -780,6 +792,7 @@ mod tests {
                 harness_version: String::new(),
                 warned: Vec::new(),
                 drift_shown: Vec::new(),
+                pending_notices: Vec::new(),
                 ..full
             })
         );

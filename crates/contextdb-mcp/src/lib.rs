@@ -398,8 +398,10 @@ fn tools() -> Value {
 /// The session a `tools/call` acts for, from the harness's `_meta` (ADR 0010
 /// §2): Codex sends its thread ids, Claude Code the tool-use id its
 /// PreToolUse hook claimed, OpenCode 2.0 its session id (ADR 0014 §2; a
-/// subagent runs in its own child session). None: no harness binding (use
-/// this server's own session, as in P3).
+/// subagent runs in its own child session), Antigravity (`agy`) its
+/// conversation id (ADR 0020 §2; a subagent runs in its own child
+/// conversation). None: no harness binding (use this server's own session,
+/// as in P3).
 pub fn meta_binding(meta: &Value) -> Option<Binding> {
     let s = |k: &str| {
         meta.get(k)
@@ -421,16 +423,28 @@ pub fn meta_binding(meta: &Value) -> Option<Binding> {
             agent: None,
         });
     }
+    if let Some(session) = s("antigravity.google/conversation_id") {
+        return Some(Binding::Key {
+            harness: "agy".into(),
+            harness_session: session.into(),
+            agent: None,
+        });
+    }
     s("claudecode/toolUseId").map(|id| Binding::Call { id: id.into() })
 }
 /// `ctx_check`'s `action{tool, paths, command}` (SPEC §6.3).
 fn action_of(v: &Value) -> Result<Action, String> {
     let tool = match v.get("tool").and_then(Value::as_str).unwrap_or("") {
-        "edit" | "Edit" | "MultiEdit" => ToolClass::Edit,
-        "write" | "Write" => ToolClass::Write,
-        "notebook" | "NotebookEdit" => ToolClass::Notebook,
+        "edit"
+        | "Edit"
+        | "MultiEdit"
+        | "edit_file"
+        | "replace_file_content"
+        | "multi_replace_file_content" => ToolClass::Edit,
+        "write" | "Write" | "write_file" | "write_to_file" => ToolClass::Write,
+        "notebook" | "NotebookEdit" | "edit_notebook" => ToolClass::Notebook,
         "patch" | "apply_patch" => ToolClass::Patch,
-        "shell" | "Bash" | "PowerShell" => ToolClass::Shell,
+        "shell" | "Bash" | "PowerShell" | "run_command" | "shell_exec" => ToolClass::Shell,
         "" => return Err("action.tool required".into()),
         other => ToolClass::Other(other.into()),
     };

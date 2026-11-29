@@ -566,9 +566,10 @@ pub fn hooks(args: &[String]) -> Result<u8, String> {
         let dir = Path::new(args.get(1).ok_or("usage: ctx hooks flush <dir>")?);
         return flush(dir);
     }
-    let harness = flag(args, "--harness").ok_or("--harness claude|codex|opencode is required")?;
-    if !matches!(harness, "claude" | "codex" | "opencode") {
-        return Err("--harness must be claude, codex or opencode".into());
+    let harness =
+        flag(args, "--harness").ok_or("--harness claude|codex|opencode|agy is required")?;
+    if !matches!(harness, "claude" | "codex" | "opencode" | "agy") {
+        return Err("--harness must be claude, codex, opencode or agy".into());
     }
     let exe = match flag(args, "--ctx-hook") {
         Some(p) => PathBuf::from(p),
@@ -583,6 +584,9 @@ pub fn hooks(args: &[String]) -> Result<u8, String> {
     let project = flag(args, "--project").map(PathBuf::from);
     if harness == "opencode" {
         return opencode_hooks(sub, &exe, project, flag(args, "--dir").map(PathBuf::from));
+    }
+    if harness == "agy" {
+        return agy_hooks(sub, &exe, project, flag(args, "--dir").map(PathBuf::from));
     }
     let base = match &project {
         Some(p) => p.clone(),
@@ -668,7 +672,7 @@ pub fn hooks(args: &[String]) -> Result<u8, String> {
                 strip(h, &exe);
             }
         }
-        _ => return Err("usage: ctx hooks install|uninstall --harness claude|codex|opencode [--project ROOT] [--dir DATA] [--ctx-hook PATH] [--mcp-name NAME]; ctx hooks flush <dir>".into()),
+        _ => return Err("usage: ctx hooks install|uninstall --harness claude|codex|opencode|agy [--project ROOT] [--dir DATA] [--ctx-hook PATH] [--mcp-name NAME]; ctx hooks flush <dir>".into()),
     }
     if let Some(parent) = file.parent() {
         std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
@@ -755,7 +759,177 @@ fn opencode_hooks(
                 println!("no ContextDB plugin in {}", dir.display());
             }
         }
-        _ => return Err("usage: ctx hooks install|uninstall --harness claude|codex|opencode [--project ROOT] [--dir DATA] [--ctx-hook PATH] [--mcp-name NAME]; ctx hooks flush <dir>".into()),
+        _ => return Err("usage: ctx hooks install|uninstall --harness claude|codex|opencode|agy [--project ROOT] [--dir DATA] [--ctx-hook PATH] [--mcp-name NAME]; ctx hooks flush <dir>".into()),
+    }
+    Ok(0)
+}
+/// Tool matcher for Antigravity (`agy` CLI, Antigravity 2.0 and IDE; ADR 0020 §1).
+const AGY_TOOLS: &str = "edit_file|write_file|replace_file_content|multi_replace_file_content|write_to_file|edit_notebook|run_command|shell_exec";
+/// Where `ctx hooks install --harness agy` and `ctx setup --harness agy` write
+/// the Antigravity native plugin (ADR 0020 §4).
+pub fn agy_plugin_dir(project: Option<&Path>) -> Result<PathBuf, String> {
+    Ok(match project {
+        Some(p) => p.join(".agents/plugins/contextdb"),
+        None => home()?.join(".gemini/config/plugins/contextdb"),
+    })
+}
+/// Creates or verifies ContextDB's Antigravity `plugin.json` (ADR 0020 §4).
+/// Refuses to overwrite a foreign plugin whose `name` is not `"contextdb"`.
+pub fn ensure_agy_plugin_manifest(dir: &Path) -> Result<(), String> {
+    let manifest = dir.join("plugin.json");
+    let mut obj = match std::fs::read_to_string(&manifest) {
+        Ok(s) => {
+            let v: Value =
+                serde_json::from_str(&s).map_err(|e| format!("{}: {e}", manifest.display()))?;
+            let Some(m) = v.as_object() else {
+                return Err(format!("{} is not a JSON object", manifest.display()));
+            };
+            if m.get("name").and_then(Value::as_str) != Some("contextdb") {
+                return Err(format!(
+                    "{} exists and is not ContextDB's plugin: not overwritten",
+                    manifest.display()
+                ));
+            }
+            m.clone()
+        }
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => serde_json::Map::new(),
+        Err(e) => return Err(format!("{}: {e}", manifest.display())),
+    };
+    obj.insert("name".into(), json!("contextdb"));
+    obj.insert("version".into(), json!(env!("CARGO_PKG_VERSION")));
+    obj.entry("description".to_owned())
+        .or_insert_with(|| json!("ContextDB MCP server and lifecycle hooks"));
+    std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+    let text = serde_json::to_string_pretty(&Value::Object(obj)).map_err(|e| e.to_string())?;
+    let tmp = manifest.with_extension("json.ctx-tmp");
+    std::fs::write(&tmp, text + "\n").map_err(|e| e.to_string())?;
+    std::fs::rename(&tmp, &manifest).map_err(|e| e.to_string())?;
+    Ok(())
+}
+fn agy_hooks(
+    sub: &str,
+    exe: &str,
+    project: Option<PathBuf>,
+    data: Option<PathBuf>,
+) -> Result<u8, String> {
+    let dir = agy_plugin_dir(project.as_deref())?;
+    let file = dir.join("hooks.json");
+    match sub {
+        "install" => {
+            ensure_agy_plugin_manifest(&dir)?;
+            let mut config: Value = match std::fs::read_to_string(&file) {
+                Ok(s) => {
+                    serde_json::from_str(&s).map_err(|e| format!("{}: {e}", file.display()))?
+                }
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => json!({}),
+                Err(e) => return Err(format!("{}: {e}", file.display())),
+            };
+            let Some(root) = config.as_object_mut() else {
+                return Err(format!("{} is not a JSON object", file.display()));
+            };
+            let quoted = shell_quote(exe)?;
+            let cmd = |ev: &str, timeout: u32| {
+                json!({
+                    "type": "command",
+                    "command": format!("{quoted} agy {ev}"),
+                    "timeout": timeout,
+                })
+            };
+            root.insert(
+                "contextdb".into(),
+                json!({
+                    "SessionStart": [cmd("session-start", 5)],
+                    "PreInvocation": [cmd("pre-invocation", 2)],
+                    "PreToolUse": [{
+                        "matcher": AGY_TOOLS,
+                        "hooks": [cmd("pre-tool-use", 2)],
+                    }],
+                    "PostToolUse": [{
+                        "matcher": AGY_TOOLS,
+                        "hooks": [cmd("post-tool-use", 5)],
+                    }],
+                    "Stop": [cmd("stop", 5)],
+                }),
+            );
+            let text = serde_json::to_string_pretty(&config).map_err(|e| e.to_string())?;
+            let tmp = file.with_extension("json.ctx-tmp");
+            std::fs::write(&tmp, text + "\n").map_err(|e| e.to_string())?;
+            std::fs::rename(&tmp, &file).map_err(|e| e.to_string())?;
+            if let (Some(root), Some(d)) = (&project, &data) {
+                let dot = root.join(".contextdb");
+                std::fs::create_dir_all(&dot).map_err(|e| e.to_string())?;
+                std::fs::write(
+                    dot.join("dir.wire"),
+                    d.to_string_lossy().into_owned().canonical_bytes(),
+                )
+                .map_err(|e| e.to_string())?;
+            }
+            if let Some(d) = &data {
+                Outbox::new(d)
+                    .mark_appenders()
+                    .map_err(|e| format!("outbox marker: {e}"))?;
+                println!(
+                    "Reinstall the hooks of every harness that uses {} (earlier hook binaries do not announce edits).",
+                    d.display()
+                );
+                if let Ok(out) = std::process::Command::new("agy").arg("--version").output() {
+                    let v = String::from_utf8_lossy(&out.stdout);
+                    let v = v
+                        .split_whitespace()
+                        .last()
+                        .unwrap_or("")
+                        .trim_start_matches('v');
+                    let _ = std::fs::write(d.join("agy.version"), v);
+                }
+            }
+            println!("installed ContextDB hooks for agy in {}", file.display());
+            println!("Antigravity loads the plugin when it next starts a session in this project.");
+        }
+        "uninstall" => {
+            let mut config: Value = match std::fs::read_to_string(&file) {
+                Ok(s) => {
+                    serde_json::from_str(&s).map_err(|e| format!("{}: {e}", file.display()))?
+                }
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+                    println!("no ContextDB hooks in {}", file.display());
+                    return Ok(0);
+                }
+                Err(e) => return Err(format!("{}: {e}", file.display())),
+            };
+            let Some(root) = config.as_object_mut() else {
+                return Err(format!("{} is not a JSON object", file.display()));
+            };
+            if root.remove("contextdb").is_none() {
+                println!("no ContextDB hooks in {}", file.display());
+                return Ok(0);
+            }
+            if root.is_empty() {
+                std::fs::remove_file(&file).map_err(|e| e.to_string())?;
+                // Remove the plugin directory if only our plugin.json remains.
+                let entries: Vec<_> = std::fs::read_dir(&dir)
+                    .map_err(|e| e.to_string())?
+                    .filter_map(Result::ok)
+                    .collect();
+                if entries.len() == 1
+                    && entries[0].file_name() == "plugin.json"
+                    && let Ok(s) = std::fs::read_to_string(dir.join("plugin.json"))
+                    && let Ok(v) = serde_json::from_str::<Value>(&s)
+                    && v.get("name").and_then(Value::as_str) == Some("contextdb")
+                {
+                    let _ = std::fs::remove_dir_all(&dir);
+                }
+            } else {
+                let text = serde_json::to_string_pretty(&config).map_err(|e| e.to_string())?;
+                let tmp = file.with_extension("json.ctx-tmp");
+                std::fs::write(&tmp, text + "\n").map_err(|e| e.to_string())?;
+                std::fs::rename(&tmp, &file).map_err(|e| e.to_string())?;
+            }
+            println!(
+                "uninstalled ContextDB hooks for agy from {}",
+                file.display()
+            );
+        }
+        _ => return Err("usage: ctx hooks install|uninstall --harness claude|codex|opencode|agy [--project ROOT] [--dir DATA] [--ctx-hook PATH] [--mcp-name NAME]; ctx hooks flush <dir>".into()),
     }
     Ok(0)
 }
