@@ -374,6 +374,34 @@ pub fn setup(args: &[String]) -> Result<u8, String> {
             Daemon::Detached(how) => println!("  ctxd       {how}"),
         }
     }
+    // Excluded before any harness file is written: a later harness can
+    // fail (a foreign agy plugin.json), and the files already written hold
+    // machine-specific paths.
+    let mut generated = vec![".contextdb/dir.wire"];
+    if harnesses.contains(&"claude") {
+        generated.extend([".mcp.json", ".claude/settings.local.json"]);
+    }
+    if harnesses.contains(&"codex") {
+        generated.extend([".codex/config.toml", ".codex/hooks.json"]);
+    }
+    if harnesses.contains(&"opencode") {
+        generated.extend(["opencode.json", ".opencode/plugins/contextdb/"]);
+    }
+    if harnesses.contains(&"agy") {
+        generated.push(".agents/plugins/contextdb/");
+    }
+    let (added, tracked) = exclude_generated(&project, &generated)?;
+    if !added.is_empty() {
+        println!(
+            "  git        added {} to .git/info/exclude",
+            added.join(" ")
+        );
+    }
+    for f in &tracked {
+        println!(
+            "  warning    {f} is tracked by Git and will hold machine-specific paths; do not commit those lines"
+        );
+    }
     for h in harnesses {
         let (verb, file) = match *h {
             "claude" => (claude_mcp(&project, &mcp, &dir)?, ".mcp.json"),
@@ -400,31 +428,6 @@ pub fn setup(args: &[String]) -> Result<u8, String> {
         .map(|s| s.to_string())
         .collect();
         crate::p4::hooks(&install)?;
-    }
-    let mut generated = vec![".contextdb/dir.wire"];
-    if harnesses.contains(&"claude") {
-        generated.extend([".mcp.json", ".claude/settings.local.json"]);
-    }
-    if harnesses.contains(&"codex") {
-        generated.extend([".codex/config.toml", ".codex/hooks.json"]);
-    }
-    if harnesses.contains(&"opencode") {
-        generated.extend(["opencode.json", ".opencode/plugins/contextdb/"]);
-    }
-    if harnesses.contains(&"agy") {
-        generated.push(".agents/plugins/contextdb/");
-    }
-    let (added, tracked) = exclude_generated(&project, &generated)?;
-    if !added.is_empty() {
-        println!(
-            "  git        added {} to .git/info/exclude",
-            added.join(" ")
-        );
-    }
-    for f in &tracked {
-        println!(
-            "  warning    {f} is tracked by Git and now holds machine-specific paths; do not commit those lines"
-        );
     }
     println!("\nNext:");
     if harnesses.contains(&"claude") {

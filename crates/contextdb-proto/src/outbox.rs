@@ -143,7 +143,12 @@ impl Wire for StreamState {
         self.harness_version.encode(o);
         self.warned.encode(o);
         self.drift_shown.encode(o);
-        self.pending_notices.encode(o);
+        // Written only when non-empty, so a state without queued notices
+        // stays readable by builds before ADR 0020 (they refuse trailing
+        // bytes and would fall back to an empty state).
+        if !self.pending_notices.is_empty() {
+            self.pending_notices.encode(o);
+        }
     }
     fn decode(i: &mut Decoder<'_>) -> Result<Self, WireError> {
         Ok(Self {
@@ -793,9 +798,21 @@ mod tests {
                 warned: Vec::new(),
                 drift_shown: Vec::new(),
                 pending_notices: Vec::new(),
-                ..full
+                ..full.clone()
             })
         );
+        // Without queued notices the state is exactly the 0.4.x layout, so
+        // an older ctx-hook or ctxd still decodes it (no trailing bytes).
+        let quiet = StreamState {
+            pending_notices: Vec::new(),
+            ..full.clone()
+        };
+        let mut v4 = old.clone();
+        quiet.harness_version.encode(&mut v4);
+        quiet.warned.encode(&mut v4);
+        quiet.drift_shown.encode(&mut v4);
+        assert_eq!(quiet.canonical_bytes(), v4);
+        assert_eq!(StreamState::from_bytes(&v4), Ok(quiet));
     }
     #[test]
     fn state_round_trips_and_dirty_lists_streams() {

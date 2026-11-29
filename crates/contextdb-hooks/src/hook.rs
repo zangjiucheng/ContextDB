@@ -376,6 +376,25 @@ pub fn stream_of(data: &Path, harness: Harness, session: &str) -> Stream {
         outbox::stream_id(harness.name(), &format!("{session}\u{0}{generation}"))
     }
 }
+/// Splits queued notices into those shown now and those kept for later.
+/// `used` is the length (chars) already taken by the context updates. Notices
+/// are taken in order, each joined with a newline, while the message stays
+/// within [`render::CONTEXT_CHARS`]; from the first that does not fit on,
+/// the rest are kept, so the order is preserved and nothing is cut.
+fn pack_notices(used: usize, queue: Vec<String>) -> (Vec<String>, Vec<String>) {
+    let mut fits = used;
+    let (mut shown, mut keep) = (Vec::new(), Vec::new());
+    for n in queue {
+        let len = n.chars().count() + usize::from(fits > 0);
+        if keep.is_empty() && fits + len <= render::CONTEXT_CHARS {
+            fits += len;
+            shown.push(n);
+        } else {
+            keep.push(n);
+        }
+    }
+    (shown, keep)
+}
 fn next_generation(data: &Path, harness: Harness, session: &str) {
     let file = generation_file(data, harness, session);
     let g = std::fs::read_to_string(&file)
@@ -395,7 +414,13 @@ pub fn run(harness: Harness, event: EventName, stdin: &str) -> Option<String> {
         Err(adapter::Unparsed(why)) => {
             // Unparsed input follows on_unavailable and is always reported
             // (ADR 0010 §3.1, review M11).
-            let cwd = std::env::current_dir().ok()?;
+            // The input's own `cwd`, when it has one: Antigravity runs hooks
+            // in the plugin directory, which for a user-level plugin is not
+            // inside the repository (ADR 0020 §3).
+            let cwd = serde_json::from_str::<serde_json::Value>(stdin)
+                .ok()
+                .and_then(|v| v.get("cwd")?.as_str().map(PathBuf::from))
+                .or_else(|| std::env::current_dir().ok())?;
             let data = data_dir(repo_roots_cached(&cwd).map(|r| r.main).as_deref())?;
             if !data.exists() {
                 return None;
@@ -629,20 +654,31 @@ impl Hook {
     }
     /// Drains queued notices and combines them with unacked context updates
     /// for Antigravity's `PreInvocation` hook (ADR 0020 §3).
+    ///
+    /// The updates come first: their token is acked by the next call, so they
+    /// must never be the part the injection limit cuts. Notices are drained in
+    /// order only while the whole message still fits; the rest stay queued
+    /// for the next `PreInvocation`.
     fn pre_invocation(&self) -> Output {
-        let mut notices = Vec::new();
-        let _ = self.outbox.update_state(&self.stream, |st| {
-            notices = std::mem::take(&mut st.pending_notices);
-        });
         let updates = self.user_prompt();
+        let mut parts = Vec::new();
+        let mut used = 0;
         if !updates.context.is_empty() {
-            notices.push(updates.context);
+            used = updates.context.chars().count();
+            parts.push(updates.context);
         }
-        if notices.is_empty() {
+        let mut drained = Vec::new();
+        let _ = self.outbox.update_state(&self.stream, |st| {
+            let (shown, keep) = pack_notices(used, std::mem::take(&mut st.pending_notices));
+            drained = shown;
+            st.pending_notices = keep;
+        });
+        parts.extend(drained);
+        if parts.is_empty() {
             return Output::default();
         }
         Output {
-            context: notices.join("\n"),
+            context: parts.join("\n"),
             ..Output::default()
         }
     }
@@ -1173,6 +1209,31 @@ impl Hook {
 mod tests {
     use super::*;
     use contextdb_model::{PendingReason, StaleReason};
+
+    /// ADR 0020 §3: a `PreInvocation` never cuts the context updates (their
+    /// token is acked) or a notice; what does not fit stays queued, in order.
+    #[test]
+    fn agy_notices_never_cut_and_keep_order() {
+        let n = |c: char, len: usize| c.to_string().repeat(len);
+        let queue = vec![n('a', 700), n('b', 700), n('c', 700), n('d', 10)];
+        // Updates of 500 chars: a and b fit (500 + 701 + 701 = 1902), c does
+        // not, and d stays behind c to keep the order.
+        let (shown, keep) = pack_notices(500, queue.clone());
+        assert_eq!(shown, queue[..2]);
+        assert_eq!(keep, queue[2..]);
+        let joined = std::iter::once(n('u', 500))
+            .chain(shown)
+            .collect::<Vec<_>>()
+            .join("\n");
+        assert!(joined.chars().count() <= render::CONTEXT_CHARS);
+        // Without updates the first notice takes no separator.
+        let (shown, keep) = pack_notices(0, vec![n('x', render::CONTEXT_CHARS)]);
+        assert_eq!((shown.len(), keep.len()), (1, 0));
+        // Updates that fill the message leave every notice queued.
+        let (shown, keep) = pack_notices(render::CONTEXT_CHARS, queue.clone());
+        assert!(shown.is_empty());
+        assert_eq!(keep, queue);
+    }
 
     /// A fresh canonical temporary directory (macOS: /var → /private/var).
     fn tmp(name: &str) -> PathBuf {

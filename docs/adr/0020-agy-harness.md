@@ -122,10 +122,15 @@ Claude Code, Codex, and OpenCode.
   non-blocking warning channel (`additionalContext`) nor a non-looping `Stop`
   notice channel, `StreamState` gains a backward-compatible trailing field
   `pending_notices: Vec<String>` (old `.state` files decode with an empty
-  vector). Warnings from `PreToolUse` and drift notices from `Stop` are
-  appended (deduplicated, capped at 8 entries) and drained atomically on the
-  next `PreInvocation`, where Antigravity injects them before the very next
-  model call.
+  vector). The field is written only when non-empty, so a state without
+  queued notices keeps the 0.4.x layout and an older `ctx-hook` or `ctxd`
+  still reads it. Warnings from `PreToolUse` and drift notices from `Stop` are
+  appended (deduplicated, capped at 8 entries) and drained on the next
+  `PreInvocation`, where Antigravity injects them before the very next model
+  call. The injection is limited to 2,000 characters: the context updates
+  come first (their token is acked by the next call, so they are never the
+  part that is cut), then notices in order while the message still fits; the
+  rest stay queued for the following `PreInvocation`.
 - **Harness version.** Written to `<data dir>/agy.version` by
   `ctx hooks install --harness agy` from `agy --version`, matching Codex and
   OpenCode.
@@ -165,6 +170,18 @@ Claude Code, Codex, and OpenCode.
 - In a single-turn non-interactive `agy -p` run, a `Stop` drift notice is
   still delivered to `ctxd` telemetry, while the model-visible notice waits
   for a subsequent turn's `PreInvocation`.
+- `on_unavailable = "closed"` holds while `ctx-hook` runs to completion. If
+  Antigravity kills the hook at its timeout (2 s for `PreToolUse`) before the
+  deny is printed, it sees empty stdout and falls back to its own permission
+  policy; Antigravity has no equivalent of Claude Code's
+  `"onFailure": "block"` that we could find. Codex has the same limit. Keep
+  `timeout_ms` well under the hook timeout when relying on fail-closed.
+- An input `ctx-hook` cannot parse is reported only through a deny
+  (`on_unavailable = "closed"`). In `open` mode Antigravity's `PreToolUse` has
+  no non-blocking channel and the input has no usable session to queue a
+  notice on, so the model is not told. The repository is found from the
+  input's `cwd` when it has one, since Antigravity runs hooks in the plugin
+  directory.
 
 ## 6. Verification
 
@@ -183,8 +200,9 @@ Claude Code, Codex, and OpenCode.
   (unavailable fail-open queued / fail-closed deny), and drift queued from
   `Stop` to `PreInvocation`.
 - **Install & setup (`contextdb-cli`):** unit tests for `agy_mcp`,
-  `ctx hooks install/uninstall --harness agy`, foreign plugin refusal, and
-  `agy plugin validate --strict` on the generated plugin directory.
+  `ctx hooks install/uninstall --harness agy` and foreign plugin refusal.
+  `agy plugin validate --strict` on the generated plugin directory was run by
+  hand in the live check below; no automated test runs it (CI has no `agy`).
 - **Live `agy` 1.5.20 in a scratch repository:** verified with real `ctx`,
   `ctxd`, `ctx-mcp`, and `ctx-hook`:
   - `ctx setup --harness agy --no-service` generated `.agents/plugins/contextdb/`
