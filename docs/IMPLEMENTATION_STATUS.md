@@ -1,6 +1,10 @@
 # Implementation status
 
-**P11 G0 passed** (2026-11-20) ([P11 gate](gates/P11.md), [ADR 0019](adr/0019-p11-lazy-maintenance-gc-scale.md) r0.7 accepted, SPEC v1.11.0). The design covers cascade-bounded lazy maintenance (a commit defers propagation past a work budget; settled reads equal eager; unsettled STRICT reads fail closed), op_log format 7 with mixed-format logs, explicit payload GC with a K1–K5 keep set and offline compaction, and a measured layout ablation. Postgres is out of P11. Nothing is implemented yet; the installed release stays at format 6 / protocol 8.
+**P11 G0 passed** (2026-11-20) ([P11 gate](gates/P11.md), [ADR 0019](adr/0019-p11-lazy-maintenance-gc-scale.md) r0.7 accepted, SPEC v1.11.0). The design covers cascade-bounded lazy maintenance (a commit defers propagation past a work budget; settled reads equal eager; unsettled STRICT reads fail closed), op_log format 7 with mixed-format logs, explicit payload GC with a K1–K5 keep set and offline compaction, and a measured layout ablation. Postgres is out of P11.
+
+**P11 implemented; shipped in v0.5.0 (2026-11-29) with the gate open.** Milestones 1–5 are done: lazy maintenance in the core (PROP1-lazy at 10,000 seeds), the store side with op_log format 7, `ctxd` running lazy by default (protocol 9), payload GC (`ctx gc`, `--apply`, offline `--compact`), and the paged pending arena (layout candidate A3″) with idle catch-up of the spare kernel. G5 and G6 passed by owner decision on 2026-11-29. G6 part A ran a 1M hub cascade through `ctxd`. In part B, three local deployments ran 74.6 h each, and all 12 checkpoints matched an eager replay; only one deployment saw real agent use. G1–G4, G7 and G8 are still pending: fuzz and kill points for format 7 and the GC ledger, the v0.4.1 downgrade golden, mutation coverage of the P11 code, the threat model and an independent implementation review ([P11 gate](gates/P11.md)).
+
+**Antigravity (`agy`)** became the fourth harness in v0.5.0 ([ADR 0020](adr/0020-agy-harness.md)).
 
 **Gate P10 passed (2026-11-18, owner acceptance; SPEC v1.10.1).** Deviations declared by the owner: G4's `team_doc` fuzz ran 17.4 h, G5's `git commit` budget is measured over a trivial hook, and G6 is the bare-remote trial only.
 

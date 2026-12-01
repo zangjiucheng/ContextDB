@@ -9,9 +9,10 @@
 
 When several agents (Claude Code, Codex, OpenCode, Antigravity (`agy`) and their subagents) work in the same repository at once, the decisions, conventions and plans they rely on keep changing. ContextDB stores that context, and the dependencies between items, as an AND/OR justification DAG. When an upstream item is superseded, retracted, or the code it refers to changes, everything downstream is marked **precisely** STALE or PENDING, while conclusions that still have other support are left alone. Before an agent writes a file or runs a command, it checks a certificate that the context it read is still valid.
 
-- **Specification**: [`SPEC.md`](SPEC.md) (v1.10.0, the only normative document; written mainly in Chinese with English systems terminology)
+- **Specification**: [`SPEC.md`](SPEC.md) (v1.11.2, the only normative document; written mainly in Chinese with English systems terminology)
 - **Documentation site**: <https://zangjiucheng.github.io/ContextDB/>
-- **Status**: P0–P10 have passed their gates; see [Phases and status](#phases-and-status)
+- **Release**: [v0.5.0](https://github.com/zangjiucheng/ContextDB/releases/tag/v0.5.0) (2026-11-29): lazy maintenance, payload GC and the Antigravity harness; a one-way store upgrade from 0.4.x, see [CHANGELOG](CHANGELOG.md)
+- **Status**: P0–P10 have passed their gates; P11 is implemented and shipped in v0.5.0, with its gate still open; see [Phases and status](#phases-and-status)
 - **Harnesses**: Claude Code, Codex CLI, OpenCode 2.0 and Antigravity (`agy`), through MCP tools and hooks
 
 ## Why
@@ -43,7 +44,7 @@ The full semantics (SD1–SD21, the kind admission matrix, STALE reason preceden
 
 ## Architecture
 
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) has diagrams of the processes and channels, the crates, a write inside `ctxd`, the data directory, the kernel, hook gating across the three harnesses, and code anchors.
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) has diagrams of the processes and channels, the crates, a write inside `ctxd`, the data directory, the kernel, hook gating across the four harnesses, and code anchors.
 
 ```mermaid
 flowchart LR
@@ -85,6 +86,8 @@ Then approve the project MCP server the next time Claude Code starts, trust the 
 
 What `ctx setup` changes, upgrading, uninstalling and multi-user mode: [Getting started](docs/GETTING_STARTED.md).
 
+**Upgrading from 0.4.x is one way.** 0.5.0 uses IPC protocol 9 and op_log format 7. Install all four binaries together and restart `ctxd` and the agent sessions. After the first commit on 0.5.0, 0.4.x refuses the store, so back up `.contextdb/db` first if you might roll back.
+
 ## Phases and status
 
 Every phase must pass its Verification Gate (G0 spec, G1 build, G2 goldens, G3 oracle / properties / mutation, G4 robustness, G5 performance, G6 scenario / real use, G7 regression, G8 docs, plus an independent review) before the next one starts (SPEC §4).
@@ -103,7 +106,7 @@ Every phase must pass its Verification Gate (G0 spec, G1 build, G2 goldens, G3 o
 | P8 | Retrieval, packing and git mirroring | ✅ passed |
 | P9 | Principals, permissions and security (hard isolation, crypto-shred) | ✅ passed (G6 two-user run skipped by owner decision) |
 | P10 | Git-root team exchange | ✅ [passed](docs/gates/P10.md) (G4 `team_doc` fuzz 17.4 h and G6 bare-remote trial only, by owner decision) |
-| P11 | Cascade-bounded lazy maintenance, payload GC and scale | G0 passed ([design](docs/gates/P11.md)); implementation pending |
+| P11 | Cascade-bounded lazy maintenance, payload GC and scale | implemented, shipped in v0.5.0; [gate](docs/gates/P11.md) open: G0 passed, G5 and G6 passed by owner decision, G1–G4, G7 and G8 pending |
 | P12 | Recursive support (research) | planned |
 
 Evidence for every layer is in [`docs/IMPLEMENTATION_STATUS.md`](docs/IMPLEMENTATION_STATUS.md) and [`docs/gates/`](docs/gates/).
