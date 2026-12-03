@@ -35,9 +35,30 @@ ctx status .contextdb/db                                      # record and sessi
 ctx ui .contextdb/db                                          # read-only context graph viewer at http://127.0.0.1:7787/
 ```
 
-**Upgrade**: run the install command again, then `ctx service restart <dir>` (or `ctx shutdown <dir>` followed by `ctx setup`). `ctxd`, `ctx-mcp` and `ctx-hook` must come from the same build; a protocol mismatch is rejected explicitly. Upgrading from 0.4.x to 0.5.0 is one way: after the first commit on 0.5.0 the store has an op_log format-7 segment, which 0.4.x refuses, so copy `.contextdb/db` aside first if you might roll back (skip the `run/` directory, which holds sockets). **Uninstall**: in each repository run `ctx service uninstall <dir>` and `ctx hooks uninstall --harness … --project …`, then `bash install.sh --uninstall`.
+**Upgrade**: stop `ctxd` and back up `.contextdb/db` first if you might roll back (skip the `run/` directory, which holds sockets). Run the install command again, then `ctx service restart <dir>` (or `ctx shutdown <dir>` followed by `ctx setup`). Install all four binaries from the same build and restart the agent sessions; a protocol mismatch is rejected explicitly. Upgrading from 0.4.x to 0.5.0 is one way: a commit, GC apply or compaction can create the op_log format-7 barrier, after which 0.4.x refuses the store. Downgrading the program requires restoring the earlier backup; truncating history does not restore collected bodies.
+
+**Uninstall**: in each repository run `ctx service uninstall <dir>` and `ctx hooks uninstall --harness … --project …`, then `bash install.sh --uninstall`.
 
 **Releases**: pushing a `v*` tag runs `.github/workflows/release.yml`, which builds `contextdb-<os>-<arch>.tar.gz` for four platforms plus `checksums.txt` and publishes a release. When hosted Actions are unavailable, `scripts/release.sh <tag>` builds both macOS architectures locally and Linux x86_64 on the remote host, then publishes with `gh`.
+
+## Maintenance and retention
+
+Lazy maintenance is enabled by default. A large write may reply
+`settling: true`; certified consumers fail closed until the required state
+settles. Deferred propagation continues on idle slices or read pulls.
+See [lazy settings and responses](REFERENCE.md#lazy-maintenance-p11).
+
+`ctx gc .contextdb/db` is a dry run. Add `--apply` to collect eligible
+payloads through the running daemon; use `--compact` with `ctxd` stopped
+to reclaim disk space. GC does not remove records, dependencies or the
+op_log. A collected historical body reads `collected`; returning it to
+active use needs the bytes again. [Payload GC](REFERENCE.md#payload-gc)
+explains retention, certificate pins, re-staging and rollback.
+
+P11's [acceptance report](gates/P11-report.md) records the verification and
+the owner-accepted performance/dogfood exceptions. The
+[knowledge-curation proposal](epics/knowledge-curation.md) is future work;
+there is no `ctx curate` command in the current release.
 
 ## Viewing the context: `ctx ui`
 

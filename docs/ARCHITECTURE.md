@@ -66,7 +66,7 @@ claims an identity. Each channel may submit only its own kinds of writes
 (SPEC §2.5 A7, ADR 0008 §2):
 
 - only the observer channel writes code anchors and watermarks;
-- only the admin channel records human validations and policy.
+- only the admin channel writes validation records and policy.
 
 ```mermaid
 flowchart TB
@@ -106,7 +106,7 @@ uses only for its paranoid self-checks.
 
 ```mermaid
 flowchart BT
-  model["contextdb-model<br/>ids · 14 Ops · wire"]
+  model["contextdb-model<br/>ids · typed Ops · wire"]
   oracle["contextdb-oracle<br/>InputModel · Jacobi · Kahn"]
   core["contextdb-core<br/>kernel · branches · certificates"]
   store["contextdb-store<br/>op_log · blobs · projections · session log"]
@@ -154,9 +154,11 @@ separate `contextdb-dd` research workspace are left out.
 
 Writes go through a single actor. It commits queued writes as a group:
 
-1. append every batch's frame to the op_log with **one** sync;
-2. only then publish the new epoch's snapshot;
-3. only then acknowledge.
+1. settle any previous frontier before entering the kernel;
+2. append the group's frames to the op_log with **one** sync;
+3. only then publish the new epoch's snapshot;
+4. only then acknowledge. A deferred commit ends the group; later queued
+   writes are resubmitted in order.
 
 Readers hold an epoch-pinned snapshot and never see half a group (ADR 0006,
 ADR 0008 §3).
@@ -174,9 +176,10 @@ sequenceDiagram
   S->>S: resolve session / binding, deps, channel rules
   S->>A: WriteRequest (batch + blobs + client_txn_id)
   A->>St: group of queued writes
+  St->>St: settle prior frontier
   St->>St: idempotency (client_txn_id) and capacity checks
   St->>K: apply batch: staging, admission, cycle check, maintenance
-  K-->>St: CommitResult (epoch, allocations, status_diff)
+  K-->>St: CommitResult (input result; diffs when settled)
   St->>St: blobs to pack, frame to op_log (hash chain), one sync per group
   St-->>A: committed group
   A->>P: publish Snapshot(epoch) via arc-swap
@@ -196,6 +199,9 @@ flowchart LR
   subgraph dir["&lt;data dir&gt; (.contextdb/db)"]
     LOG["log/seg-*.log<br/>op_log: checksummed, hash-chained frames<br/>THE source of truth"]
     BLOBS["blobs/pack-*<br/>self-verifying payload records"]
+    KEYS["keys/keylog-*<br/>one encryption key per content"]
+    GC["gc/ledger<br/>collected key positions and generations"]
+    COMPACT["compact/*.new<br/>offline compaction scratch files"]
     SESS["sessions/seg-*.log<br/>session log: sessions, read ledgers,<br/>certificates, hook facts, telemetry"]
     PROJ["projections(.v3).sqlite<br/>diff_log · head/base history · branches"]
     REC["recall.sqlite<br/>FTS5 over key, kind, scope, payload"]
@@ -206,6 +212,9 @@ flowchart LR
   LOG -- "replay rebuilds" --> PROJ
   LOG -- "replay rebuilds" --> REC
   LOG -- "replay checked against" --> SNAPF
+  KEYS -- "authenticate and decrypt" --> BLOBS
+  GC -- "exclude collected key positions" --> KEYS
+  COMPACT -. "verify, sync, atomic rename" .-> BLOBS
   OUT -- "delivered idempotently per (stream, seq)" --> SESS
 ```
 
@@ -214,8 +223,11 @@ flowchart LR
   family for agent-side records.
 - **Rebuildable.** Everything in SQLite can be dropped and rebuilt
   (`ctx doctor --rebuild`).
-- **Format changes.** A new op_log format is explicit: an older store is
-  refused until `ctx migrate` rewrites it and keeps a backup.
+- **Format compatibility.** Formats 6 and 7 can coexist, in that order,
+  without rewriting old segments. The first format-7 change persists a
+  version barrier before changing GC/key state; old binaries refuse it.
+  Earlier incompatible formats require explicit `ctx migrate` with a
+  backup. A program downgrade after the barrier needs the earlier backup.
 
 ## 6. The kernel
 
@@ -417,7 +429,36 @@ sequenceDiagram
   entries, replayed into the replica), `proposals` and `proposal-blobs`
   (the queue), `announce` (the fence), `publish.lock`.
 
-## 10. Where to read more
+## 10. Lazy maintenance and payload GC
+
+The counting pass and L1/L2 status walk run interleaved by rank. After
+the commit's work budget (1,000,000 units by default), remaining work is
+an in-memory frontier. The store is the only layer that drains it: before
+another kernel entry, on an idle actor slice or for a read's rank pull.
+The frontier is never persisted; reopen replays eagerly.
+
+A deferred frame records the original acknowledgement with
+`settling: true` and empty diffs. Each drain is replayed in order on the
+publication replica. Settlement writes the completed projection rows and
+publishes a new generation, even without advancing the epoch. Changes
+queries stop at the last settled epoch. Unsettled reads withhold derived
+support and certificates fail closed; they never expose a cached positive
+verdict as current.
+
+GC is a store operation, not a kernel transaction. Phase 1 plans outside
+the actor using a published snapshot; phase 2 settles and exclusively
+rechecks newer references, certificate/snapshot pins and key positions.
+The ledger becomes durable before collected bodies disappear from the
+shared reader index and the key log is rewritten. An error after ledger
+append poisons the store until reopen completes recovery. Offline
+compaction reclaims pack space with verified temporary files and atomic
+renames. Graph inputs, the op_log and kernel/derived digests are unchanged.
+
+The contract and retention boundaries are in [ADR 0019](adr/0019-p11-lazy-maintenance-gc-scale.md)
+and the [reference](REFERENCE.md#lazy-maintenance-p11); the
+[P11 report](gates/P11-report.md) records verification and accepted limits.
+
+## 11. Where to read more
 
 | Topic | Document |
 |---|---|
@@ -428,4 +469,5 @@ sequenceDiagram
 | File and symbol anchors | ADR 0011, ADR 0012 |
 | Branches, transactions, WHAT_IF | ADR 0013 |
 | Team exchange | ADR 0018; day-to-day commands: [REFERENCE.md](REFERENCE.md), Team exchange |
+| Lazy propagation, payload GC and downgrade protection | ADR 0019; [REFERENCE.md](REFERENCE.md#lazy-maintenance-p11), [P11 closeout](gates/P11-report.md) |
 | Phase status | [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md), [gates/](gates/) |

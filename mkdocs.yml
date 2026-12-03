@@ -46,6 +46,8 @@ nav:
   - Specification: SPEC.md
   - Semantics to tests: SEMANTICS.md
   - Implementation status: IMPLEMENTATION_STATUS.md
+  - Product roadmap:
+      - Knowledge curation (draft): epics/knowledge-curation.md
   - Event log format: EVENTLOG.md
   - ADRs:
       - 0001 Semantic decisions: adr/0001-semantic-decisions.md
@@ -82,4 +84,8 @@ nav:
       - P9: gates/P9.md
       - P10: gates/P10.md
       - P11: gates/P11.md
+      - P11 closeout report: gates/P11-report.md
+      - P11 implementation review: gates/p11-closeout-review.md
+      - P11 mutation audit: gates/p11-g3-mutation.md
+      - P11 scenario and dogfood: gates/p11-g6-report.md
   - Changelog: CHANGELOG.md

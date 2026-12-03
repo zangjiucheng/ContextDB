@@ -86,7 +86,30 @@ Then approve the project MCP server the next time Claude Code starts, trust the 
 
 What `ctx setup` changes, upgrading, uninstalling and multi-user mode: [Getting started](docs/GETTING_STARTED.md).
 
-**Upgrading from 0.4.x is one way.** 0.5.0 uses IPC protocol 9 and op_log format 7. Install all four binaries together and restart `ctxd` and the agent sessions. After the first commit on 0.5.0, 0.4.x refuses the store, so back up `.contextdb/db` first if you might roll back.
+**Upgrading from 0.4.x is one way.** 0.5.0 uses IPC protocol 9 and op_log format 7. Back up the store with `ctxd` stopped before upgrading, then install all four binaries together and restart `ctxd` and the agent sessions. A commit, GC apply or compaction can introduce the format-7 barrier; once it exists, 0.4.x refuses the store. Program rollback requires the earlier backup.
+
+## Large cascades and payload retention
+
+`ctxd` runs lazy maintenance by default. A large cascade can acknowledge a
+durable commit with `settling: true`, then finish propagation while idle or
+when a read needs it. Certified reads wait up to 50 ms by default and fail
+closed while their dependencies remain unsettled; WHY, DIFF and mirror
+export can answer retryable `Settling`. Configuration and response details:
+[Lazy maintenance](docs/REFERENCE.md#lazy-maintenance-p11).
+
+Payload GC is explicit:
+
+```sh
+ctx gc .contextdb/db                 # dry run: show eligible bodies
+ctx gc .contextdb/db --apply         # collect through ctxd's admin channel
+ctx gc .contextdb/db --compact       # reclaim disk space, with ctxd stopped
+```
+
+GC keeps active records, recent history, held certificates and reader
+snapshots. It preserves the graph and log; an old collected body reads
+`collected` and needs its bytes again before being made active. Copies in
+Git mirrors or backups can remain. See [retention and rollback](docs/REFERENCE.md#payload-gc)
+for keep sets, grace periods and the separate shred guarantee.
 
 ## Phases and status
 
@@ -106,10 +129,16 @@ Every phase must pass its Verification Gate (G0 spec, G1 build, G2 goldens, G3 o
 | P8 | Retrieval, packing and git mirroring | ✅ passed |
 | P9 | Principals, permissions and security (hard isolation, crypto-shred) | ✅ passed (G6 two-user run skipped by owner decision) |
 | P10 | Git-root team exchange | ✅ [passed](docs/gates/P10.md) (G4 `team_doc` fuzz 17.4 h and G6 bare-remote trial only, by owner decision) |
-| P11 | Cascade-bounded lazy maintenance, payload GC and scale | [passed](docs/gates/P11-report.md), 2026-12-03; runtime shipped in v0.5.0; owner-accepted G5/G6 exceptions retained |
+| P11 | Cascade-bounded lazy maintenance, payload GC and scale | [passed](docs/gates/P11-report.md), 2026-12-03; runtime shipped in v0.5.0; owner accepted the inconclusive G5 settle ratio and one real-use G6 deployment |
 | P12 | Recursive support (research) | planned |
 
 Evidence for every layer is in [`docs/IMPLEMENTATION_STATUS.md`](docs/IMPLEMENTATION_STATUS.md) and [`docs/gates/`](docs/gates/).
+
+The next proposed product work is [knowledge curation](docs/epics/knowledge-curation.md):
+classification, duplicate candidates, outdated-source review and conflict
+handling. It is a draft awaiting an ADR and G0 review; the proposed
+`ctx curate` commands are not implemented. P12's recursive-support research
+remains separate.
 
 ## Limits and non-goals
 
@@ -154,8 +183,11 @@ The full list, with what each one contributes, is in SPEC.md's references and th
 | [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) | Building, `check.sh`, heavier verification, the gate process |
 | [`SPEC.md`](SPEC.md) | Normative specification: semantics, architecture, verification, phase plan, interfaces, test catalogue, threat model (mainly Chinese) |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Architecture diagrams: processes, crates, writes, data directory, kernel, hooks, anchors |
-| [`docs/adr/`](docs/adr/) | Design decision records (ADR 0001–0017) |
+| [`docs/adr/`](docs/adr/) | Design decision records (ADR 0001–0020) |
 | [`docs/gates/`](docs/gates/) | Gate evidence, review records and benchmark results per phase |
+| [`docs/gates/P11-report.md`](docs/gates/P11-report.md) | P11 closeout, verification evidence and retained exceptions |
+| [`docs/gates/p11-g6-report.md`](docs/gates/p11-g6-report.md) | Scenario and real-agent dogfood results and limits |
+| [`docs/epics/knowledge-curation.md`](docs/epics/knowledge-curation.md) | Proposed knowledge-curation work; draft, not an implemented feature |
 | [`docs/IMPLEMENTATION_STATUS.md`](docs/IMPLEMENTATION_STATUS.md) | Current implementation and gate status |
 | [`docs/SEMANTICS.md`](docs/SEMANTICS.md) | Mapping from semantic clauses to tests |
 | [`CHANGELOG.md`](CHANGELOG.md) | Change log |
