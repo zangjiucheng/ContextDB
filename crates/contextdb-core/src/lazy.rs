@@ -702,3 +702,86 @@ impl<M: Maintainer, S: StatsSink> Db<M, S> {
         }
     }
 }
+
+#[cfg(test)]
+mod signature_tests {
+    use super::*;
+    #[test]
+    fn queued_members_survive_slices_and_clear_at_pass_end() {
+        let mut db = Db::default();
+        let mut ops: Vec<_> = (0..24)
+            .map(|n| Op::CreateLogical {
+                origin: Origin::Local,
+                key: format!("r{n}"),
+                kind: RecordKind::Fact,
+                scope_lane: "repo".into(),
+                content: [n as u8; 32],
+                adopt_as_base: n == 0,
+            })
+            .collect();
+        for n in 1..24 {
+            ops.push(Op::AddRule {
+                conclusion: RevRef::New(n),
+                incidences: vec![(RevRef::New(0), EdgeKind::Pin)],
+                enabled: true,
+            });
+        }
+        db.commit(&Batch::new(ops)).unwrap();
+        db.commit_lazy(
+            &Batch::new(vec![Op::RetractBase {
+                rev: RevisionId(0).into(),
+            }]),
+            Budget { units: 1, chunk: 1 },
+        )
+        .unwrap();
+        let mut checked = 0;
+        while let Some(f) = &db.frontier {
+            for Reverse((_, r)) in &f.pass.heap {
+                assert!(db.maintainer.is_queued(*r), "{r:?} is in the pending heap");
+                checked += 1;
+            }
+            db.drain(Drain::Units(3));
+        }
+        assert!(checked > 0);
+        for n in 0..24 {
+            assert!(!db.maintainer.is_queued(RevisionId(n)));
+        }
+    }
+    #[test]
+    fn paused_steps_have_distinct_kinds_and_preserve_the_item_offset() {
+        let mut db = Db::default();
+        db.commit(&Batch::new(vec![Op::CreateLogical {
+            origin: Origin::Local,
+            key: "r".into(),
+            kind: RecordKind::Fact,
+            scope_lane: "repo".into(),
+            content: [1; 32],
+            adopt_as_base: true,
+        }]))
+        .unwrap();
+        let after = db.node(RevisionId(0)).unwrap();
+        let cursor = crate::pending::Pending::<u32>::default().take(RevisionId(0));
+        let mut steps = vec![
+            Step::CountInc(cursor, 7),
+            Step::CountRule(cursor, 7),
+            Step::CountOut(7),
+            Step::WalkInc(None, cursor, 7),
+            Step::WalkRule(None, cursor, 7),
+        ];
+        for stage in 0..=2 {
+            steps.push(Step::WalkOut {
+                before: None,
+                after: after.clone(),
+                stage,
+                pos: 7,
+            });
+        }
+        let positions: BTreeSet<_> = steps.iter().map(Step::position).collect();
+        assert_eq!(
+            positions.len(),
+            8,
+            "a signature must distinguish every paused step kind"
+        );
+        assert!(positions.iter().all(|(_, pos)| *pos == 7));
+    }
+}

@@ -9,10 +9,10 @@
 
 When several agents (Claude Code, Codex, OpenCode, Antigravity (`agy`) and their subagents) work in the same repository at once, the decisions, conventions and plans they rely on keep changing. ContextDB stores that context, and the dependencies between items, as an AND/OR justification DAG. When an upstream item is superseded, retracted, or the code it refers to changes, everything downstream is marked **precisely** STALE or PENDING, while conclusions that still have other support are left alone. Before an agent writes a file or runs a command, it checks a certificate that the context it read is still valid.
 
-- **Specification**: [`SPEC.md`](SPEC.md) (v1.11.2, the only normative document; written mainly in Chinese with English systems terminology)
+- **Specification**: [`SPEC.md`](SPEC.md) (v1.11.3, the only normative document; written mainly in Chinese with English systems terminology)
 - **Documentation site**: <https://zangjiucheng.github.io/ContextDB/>
 - **Release**: [v0.5.0](https://github.com/zangjiucheng/ContextDB/releases/tag/v0.5.0) (2026-11-29): lazy maintenance, payload GC and the Antigravity harness; a one-way store upgrade from 0.4.x, see [CHANGELOG](CHANGELOG.md)
-- **Status**: P0–P10 have passed their gates; P11 is implemented and shipped in v0.5.0, with its gate still open; see [Phases and status](#phases-and-status)
+- **Status**: P0–P11 have passed their gates; P11 closed on 2026-12-03 with its recorded owner-accepted G5/G6 exceptions; see [Phases and status](#phases-and-status)
 - **Harnesses**: Claude Code, Codex CLI, OpenCode 2.0 and Antigravity (`agy`), through MCP tools and hooks
 
 ## Why
@@ -106,7 +106,7 @@ Every phase must pass its Verification Gate (G0 spec, G1 build, G2 goldens, G3 o
 | P8 | Retrieval, packing and git mirroring | ✅ passed |
 | P9 | Principals, permissions and security (hard isolation, crypto-shred) | ✅ passed (G6 two-user run skipped by owner decision) |
 | P10 | Git-root team exchange | ✅ [passed](docs/gates/P10.md) (G4 `team_doc` fuzz 17.4 h and G6 bare-remote trial only, by owner decision) |
-| P11 | Cascade-bounded lazy maintenance, payload GC and scale | implemented, shipped in v0.5.0; [gate](docs/gates/P11.md) open: G0 passed, G5 and G6 passed by owner decision, G1–G4, G7 and G8 pending |
+| P11 | Cascade-bounded lazy maintenance, payload GC and scale | [passed](docs/gates/P11-report.md), 2026-12-03; runtime shipped in v0.5.0; owner-accepted G5/G6 exceptions retained |
 | P12 | Recursive support (research) | planned |
 
 Evidence for every layer is in [`docs/IMPLEMENTATION_STATUS.md`](docs/IMPLEMENTATION_STATUS.md) and [`docs/gates/`](docs/gates/).

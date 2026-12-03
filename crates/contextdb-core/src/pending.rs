@@ -181,11 +181,16 @@ mod tests {
         p.push(RevisionId(1), 2);
         p.push(far, 3);
         assert_eq!((p.dir.len(), p.pages.len()), (4, 2));
+        let mut different = p.clone();
+        different.push(far, 4);
+        assert_ne!(p, different, "equality includes lists on nonzero pages");
         let mut c = p.take(far);
+        assert!(!c.is_done(), "a nonempty detached list still has work");
         assert_eq!(
             std::iter::from_fn(|| p.next(&mut c)).collect::<Vec<_>>(),
             [1, 3]
         );
+        assert!(c.is_done(), "consuming the last item completes the cursor");
         let mut c = p.take(RevisionId(1));
         assert_eq!(p.next(&mut c), Some(2));
         p.reset();

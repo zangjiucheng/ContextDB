@@ -91,6 +91,13 @@ doc = false
 bench = false
 
 [[bin]]
+name = "store_log"
+path = "fuzz_targets/store_log.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
 name = "access_doc"
 path = "fuzz_targets/access_doc.rs"
 test = false

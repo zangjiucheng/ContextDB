@@ -5288,3 +5288,6 @@ include!("anchor_checks.rs");
 include!("handoff.rs");
 include!("gc.rs");
 include!("checkpoint.rs");
+
+#[cfg(all(test, not(loom)))]
+mod p11_pull_tests;

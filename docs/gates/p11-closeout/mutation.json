@@ -1,0 +1,4669 @@
+{
+  "initial_mutants": 884,
+  "runs": [
+    {
+      "name": "p11-mutation-core",
+      "total_mutants": 382,
+      "missed": 93,
+      "caught": 227,
+      "timeout": 6,
+      "unviable": 56,
+      "success": 0,
+      "start_time": "2026-12-03T05:55:33.044645273Z",
+      "end_time": "2026-12-03T06:19:40.704157474Z",
+      "cargo_mutants_version": "27.1.0"
+    },
+    {
+      "name": "p11-mutation-core-bridge",
+      "total_mutants": 9,
+      "missed": 1,
+      "caught": 8,
+      "timeout": 0,
+      "unviable": 0,
+      "success": 0,
+      "start_time": "2026-12-03T13:46:30.752728065Z",
+      "end_time": "2026-12-03T13:47:40.025797881Z",
+      "cargo_mutants_version": "27.1.0"
+    },
+    {
+      "name": "p11-mutation-core-close-v2",
+      "total_mutants": 5,
+      "missed": 0,
+      "caught": 5,
+      "timeout": 0,
+      "unviable": 0,
+      "success": 0,
+      "start_time": "2026-12-03T06:17:39.969685637Z",
+      "end_time": null,
+      "cargo_mutants_version": "27.1.0"
+    },
+    {
+      "name": "p11-mutation-core-closure",
+      "total_mutants": 25,
+      "missed": 21,
+      "caught": 4,
+      "timeout": 0,
+      "unviable": 0,
+      "success": 0,
+      "start_time": "2026-12-03T13:56:07.86841756Z",
+      "end_time": "2026-12-03T13:58:45.869096689Z",
+      "cargo_mutants_version": "27.1.0"
+    },
+    {
+      "name": "p11-mutation-core-final",
+      "total_mutants": 94,
+      "missed": 42,
+      "caught": 52,
+      "timeout": 0,
+      "unviable": 0,
+      "success": 0,
+      "start_time": "2026-12-03T06:21:00.832781548Z",
+      "end_time": "2026-12-03T06:33:57.182268477Z",
+      "cargo_mutants_version": "27.1.0"
+    },
+    {
+      "name": "p11-mutation-core-goldens",
+      "total_mutants": 43,
+      "missed": 32,
+      "caught": 11,
+      "timeout": 0,
+      "unviable": 0,
+      "success": 0,
+      "start_time": "2026-12-03T13:46:29.319953835Z",
+      "end_time": "2026-12-03T13:50:46.494611773Z",
+      "cargo_mutants_version": "27.1.0"
+    },
+    {
+      "name": "p11-mutation-daemon",
+      "total_mutants": 194,
+      "missed": 24,
+      "caught": 114,
+      "timeout": 0,
+      "unviable": 56,
+      "success": 0,
+      "start_time": "2026-12-03T05:25:37.335709721Z",
+      "end_time": "2026-12-03T05:44:13.719438871Z",
+      "cargo_mutants_version": "27.1.0"
+    },
+    {
+      "name": "p11-mutation-daemon-close",
+      "total_mutants": 24,
+      "missed": 13,
+      "caught": 11,
+      "timeout": 0,
+      "unviable": 0,
+      "success": 0,
+      "start_time": "2026-12-03T06:02:51.147510882Z",
+      "end_time": "2026-12-03T06:13:31.757166668Z",
+      "cargo_mutants_version": "27.1.0"
+    },
+    {
+      "name": "p11-mutation-daemon-closure",
+      "total_mutants": 1,
+      "missed": 0,
+      "caught": 1,
+      "timeout": 0,
+      "unviable": 0,
+      "success": 0,
+      "start_time": "2026-12-03T13:56:11.206087668Z",
+      "end_time": "2026-12-03T13:57:37.709335602Z",
+      "cargo_mutants_version": "27.1.0"
+    },
+    {
+      "name": "p11-mutation-daemon-goldens",
+      "total_mutants": 13,
+      "missed": 11,
+      "caught": 2,
+      "timeout": 0,
+      "unviable": 0,
+      "success": 0,
+      "start_time": "2026-12-03T13:46:33.629833622Z",
+      "end_time": "2026-12-03T13:51:57.106449422Z",
+      "cargo_mutants_version": "27.1.0"
+    },
+    {
+      "name": "p11-mutation-store",
+      "total_mutants": 308,
+      "missed": 56,
+      "caught": 213,
+      "timeout": 4,
+      "unviable": 35,
+      "success": 0,
+      "start_time": "2026-12-03T05:55:33.715999432Z",
+      "end_time": "2026-12-03T06:25:15.609934279Z",
+      "cargo_mutants_version": "27.1.0"
+    },
+    {
+      "name": "p11-mutation-store-close",
+      "total_mutants": 54,
+      "missed": 21,
+      "caught": 33,
+      "timeout": 0,
+      "unviable": 0,
+      "success": 0,
+      "start_time": "2026-12-03T06:21:49.172438666Z",
+      "end_time": "2026-12-03T06:36:40.030890716Z",
+      "cargo_mutants_version": "27.1.0"
+    },
+    {
+      "name": "p11-mutation-store-closure",
+      "total_mutants": 24,
+      "missed": 14,
+      "caught": 10,
+      "timeout": 0,
+      "unviable": 0,
+      "success": 0,
+      "start_time": "2026-12-03T13:56:09.432506554Z",
+      "end_time": "2026-12-03T13:58:58.643897265Z",
+      "cargo_mutants_version": "27.1.0"
+    },
+    {
+      "name": "p11-mutation-store-goldens",
+      "total_mutants": 60,
+      "missed": 32,
+      "caught": 28,
+      "timeout": 0,
+      "unviable": 0,
+      "success": 0,
+      "start_time": "2026-12-03T13:46:32.056048828Z",
+      "end_time": "2026-12-03T13:52:49.270100229Z",
+      "cargo_mutants_version": "27.1.0"
+    }
+  ],
+  "parts": {
+    "core": {
+      "Unviable": 56,
+      "CaughtMutant": 299,
+      "MissedMutant": 21,
+      "Timeout": 6
+    },
+    "store": {
+      "CaughtMutant": 255,
+      "Unviable": 35,
+      "Timeout": 4,
+      "MissedMutant": 14
+    },
+    "daemon": {
+      "Unviable": 56,
+      "CaughtMutant": 128,
+      "MissedMutant": 10
+    }
+  },
+  "mutants": [
+    [
+      "crates/contextdb-core/src/lib.rs:314:9: replace Db<M, S>::node -> Result<NodeState, TxError> with Ok(Default::default())",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:152:9: replace <impl DerivedView for Db<M, S>>::derived -> &DerivedSnapshot with Box::leak(Box::new(Default::default()))",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:566:9: replace Db<M, S>::watermarks -> &std::collections::BTreeMap<String, Vec<u8>> with Box::leak(Box::new(BTreeMap::new()))",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:566:9: replace Db<M, S>::watermarks -> &std::collections::BTreeMap<String, Vec<u8>> with Box::leak(Box::new(BTreeMap::from_iter([(String::new(), vec![])])))",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:566:9: replace Db<M, S>::watermarks -> &std::collections::BTreeMap<String, Vec<u8>> with Box::leak(Box::new(BTreeMap::from_iter([(String::new(), vec![0])])))",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:566:9: replace Db<M, S>::watermarks -> &std::collections::BTreeMap<String, Vec<u8>> with Box::leak(Box::new(BTreeMap::from_iter([(String::new(), vec![1])])))",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:299:9: replace Db<M, S>::derived_digest -> ContentHash with Default::default()",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:566:9: replace Db<M, S>::watermarks -> &std::collections::BTreeMap<String, Vec<u8>> with Box::leak(Box::new(BTreeMap::from_iter([(\"xyzzy\".into(), vec![])])))",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:566:9: replace Db<M, S>::watermarks -> &std::collections::BTreeMap<String, Vec<u8>> with Box::leak(Box::new(BTreeMap::from_iter([(\"xyzzy\".into(), vec![0])])))",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:317:12: delete ! in Db<M, S>::node",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:566:9: replace Db<M, S>::watermarks -> &std::collections::BTreeMap<String, Vec<u8>> with Box::leak(Box::new(BTreeMap::from_iter([(\"xyzzy\".into(), vec![1])])))",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:284:9: replace Db<M, S>::digest -> ContentHash with Default::default()",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:365:9: replace Db<M, S>::verify_counting_sample -> Result<(), RevisionId> with Ok(())",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:585:9: replace Db<M, S>::current_l0 -> Result<(RevisionId, Option<bool>), TxError> with Ok((Default::default(), None))",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:585:9: replace Db<M, S>::current_l0 -> Result<(RevisionId, Option<bool>), TxError> with Ok((Default::default(), Some(true)))",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:585:9: replace Db<M, S>::current_l0 -> Result<(RevisionId, Option<bool>), TxError> with Ok((Default::default(), Some(false)))",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:598:9: replace Db<M, S>::settled_read -> Result<(), TxError> with Ok(())",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:598:45: replace && with || in Db<M, S>::settled_read",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:598:22: replace < with == in Db<M, S>::settled_read",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:607:9: replace Db<M, S>::why -> Result<Explanation, TxError> with Ok(Default::default())",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:611:9: replace Db<M, S>::why_depth -> Result<Proof, TxError> with Ok(Default::default())",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:621:9: replace Db<M, S>::why_not -> Result<WhyNot, TxError> with Ok(Default::default())",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:642:9: replace Db<M, S>::commit_lazy -> Result<CommitResult, TxError> with Ok(Default::default())",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:683:9: replace Db<M, S>::commit_inner -> Result<CommitResult, TxError> with Ok(Default::default())",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:598:22: replace < with > in Db<M, S>::settled_read",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:721:9: replace Db<M, S>::commit_structural -> Result<CommitResult, TxError> with Ok(Default::default())",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:791:9: replace Db<M, S>::publish -> CommitResult with Default::default()",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:985:9: replace Db<M, S>::commit_mutable -> Result<CommitResult, TxError> with Ok(Default::default())",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:1086:9: replace Db<M, S>::finish -> CommitResult with Default::default()",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:598:48: delete ! in Db<M, S>::settled_read",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/cert.rs:263:9: replace Db<M, S>::summary_at -> Result<Summary, TxError> with Ok(Default::default())",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:598:22: replace < with <= in Db<M, S>::settled_read",
+      "MissedMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:646:17: delete field lazy from struct CommitContext expression in Db<M, S>::commit_lazy",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/cert.rs:440:9: replace Db<M, S>::validate_certificate_at -> Result<Validation, HistoryUnavailable> with Ok(Default::default())",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/cert.rs:515:56: delete ! in Db<M, S>::validate_certificate_at",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:1012:9: replace Db<M, S>::refuse_unsettled -> Result<(), TxError> with Ok(())",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/kernel.rs:258:9: replace Kernel<M, S>::commit_detailed_with -> Result<(CommitResult, Option<MergeReport>), TxError> with Ok((Default::default(), None))",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/kernel.rs:258:9: replace Kernel<M, S>::commit_detailed_with -> Result<(CommitResult, Option<MergeReport>), TxError> with Ok((Default::default(), Some(Default::default())))",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/kernel.rs:270:9: replace Kernel<M, S>::commit_detailed_lazy -> Result<(CommitResult, Option<MergeReport>), TxError> with Ok((Default::default(), None))",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/kernel.rs:270:9: replace Kernel<M, S>::commit_detailed_lazy -> Result<(CommitResult, Option<MergeReport>), TxError> with Ok((Default::default(), Some(Default::default())))",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lib.rs:1092:12: delete ! in Db<M, S>::finish",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/cert.rs:268:31: replace && with || in Db<M, S>::summary_at",
+      "CaughtMutant",
+      "p11-mutation-core-closure"
+    ],
+    [
+      "crates/contextdb-core/src/cert.rs:268:12: delete ! in Db<M, S>::summary_at",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/kernel.rs:275:9: replace Kernel<M, S>::frontier -> Option<(BranchId, Epoch)> with None",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/kernel.rs:289:9: replace Kernel<M, S>::drain -> Option<(BranchId, Settled)> with Some((Default::default(), Default::default()))",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/kernel.rs:318:9: replace Kernel<M, S>::commit_with -> Result<CommitResult, TxError> with Ok(Default::default())",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/kernel.rs:275:9: replace Kernel<M, S>::frontier -> Option<(BranchId, Epoch)> with Some((Default::default(), Default::default()))",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/kernel.rs:326:9: replace Kernel<M, S>::commit_detailed -> Result<(CommitResult, Option<MergeReport>), TxError> with Ok((Default::default(), None))",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/kernel.rs:280:9: replace Kernel<M, S>::frontier_signature -> Option<ContentHash> with None",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/kernel.rs:332:9: replace Kernel<M, S>::what_if_detailed -> Result<(CommitResult, Option<MergeReport>), TxError> with Ok((Default::default(), None))",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/kernel.rs:326:9: replace Kernel<M, S>::commit_detailed -> Result<(CommitResult, Option<MergeReport>), TxError> with Ok((Default::default(), Some(Default::default())))",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/kernel.rs:332:9: replace Kernel<M, S>::what_if_detailed -> Result<(CommitResult, Option<MergeReport>), TxError> with Ok((Default::default(), Some(Default::default())))",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/kernel.rs:342:9: replace Kernel<M, S>::what_if_detailed_with -> Result<(CommitResult, Option<MergeReport>), TxError> with Ok((Default::default(), Some(Default::default())))",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/kernel.rs:342:9: replace Kernel<M, S>::what_if_detailed_with -> Result<(CommitResult, Option<MergeReport>), TxError> with Ok((Default::default(), None))",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/kernel.rs:280:9: replace Kernel<M, S>::frontier_signature -> Option<ContentHash> with Some(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/kernel.rs:347:9: replace Kernel<M, S>::what_if -> Result<CommitResult, TxError> with Ok(Default::default())",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/kernel.rs:355:9: replace Kernel<M, S>::what_if_with -> Result<CommitResult, TxError> with Ok(Default::default())",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/kernel.rs:366:9: replace Kernel<M, S>::run -> Result<(CommitResult, Option<MergeReport>), TxError> with Ok((Default::default(), None))",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/kernel.rs:366:9: replace Kernel<M, S>::run -> Result<(CommitResult, Option<MergeReport>), TxError> with Ok((Default::default(), Some(Default::default())))",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/kernel.rs:289:9: replace Kernel<M, S>::drain -> Option<(BranchId, Settled)> with None",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/kernel.rs:605:9: replace Kernel<M, S>::commit_ops -> Result<CommitResult, TxError> with Ok(Default::default())",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:20:23: replace << with >>",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/kernel.rs:458:18: replace match guard merges == 1 with true in Kernel<M, S>::run",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/kernel.rs:458:18: replace match guard merges == 1 with false in Kernel<M, S>::run",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/kernel.rs:458:25: replace == with != in Kernel<M, S>::run",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:24:29: replace << with >>",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:40:9: replace Cursor::is_done -> bool with true",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:40:9: replace Cursor::is_done -> bool with false",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:40:16: replace == with != in Cursor::is_done",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:46:9: replace Pending<T>::slot -> u32 with 0",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:46:9: replace Pending<T>::slot -> u32 with 1",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:47:25: replace match guard p != 0 with true in Pending<T>::slot",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:47:25: replace match guard p != 0 with false in Pending<T>::slot",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:46:30: replace / with % in Pending<T>::slot",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:46:30: replace / with * in Pending<T>::slot",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:47:27: replace != with == in Pending<T>::slot",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:47:57: replace - with + in Pending<T>::slot",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:47:57: replace - with / in Pending<T>::slot",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:47:66: replace % with / in Pending<T>::slot",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:47:66: replace % with + in Pending<T>::slot",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:52:9: replace Pending<T>::push with ()",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:54:21: replace >= with < in Pending<T>::push",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:54:14: replace / with % in Pending<T>::push",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:54:14: replace / with * in Pending<T>::push",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:55:38: replace + with - in Pending<T>::push",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:55:38: replace + with * in Pending<T>::push",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:55:31: replace / with % in Pending<T>::push",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:55:31: replace / with * in Pending<T>::push",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:57:36: replace / with % in Pending<T>::push",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:57:36: replace / with * in Pending<T>::push",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:58:18: replace == with != in Pending<T>::push",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:59:33: replace / with % in Pending<T>::push",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:59:33: replace / with * in Pending<T>::push",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:62:75: replace - with + in Pending<T>::push",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:62:75: replace - with / in Pending<T>::push",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:62:84: replace % with / in Pending<T>::push",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:62:84: replace % with + in Pending<T>::push",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:70:9: replace Pending<T>::take -> Cursor with Default::default()",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:62:95: replace + with - in Pending<T>::push",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:62:95: replace + with * in Pending<T>::push",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:64:69: replace - with + in Pending<T>::push",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:64:69: replace - with / in Pending<T>::push",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:74:56: replace - with + in Pending<T>::take",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:74:56: replace - with / in Pending<T>::take",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:74:39: replace / with % in Pending<T>::take",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:74:39: replace / with * in Pending<T>::take",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:75:38: replace % with / in Pending<T>::take",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:75:38: replace % with + in Pending<T>::take",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:84:9: replace Pending<T>::next -> Option<T> with Some(Default::default())",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:90:9: replace Pending<T>::list -> impl Iterator<Item = T>+'_ with ::std::iter::once(Default::default())",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:77:51: replace - with + in Pending<T>::take",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:77:51: replace - with / in Pending<T>::take",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:84:9: replace Pending<T>::next -> Option<T> with None",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:90:9: replace Pending<T>::list -> impl Iterator<Item = T>+'_ with ::std::iter::empty()",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:91:30: replace == with != in Pending<T>::list",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:103:9: replace Pending<T>::is_empty -> bool with true",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:103:9: replace Pending<T>::is_empty -> bool with false",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:105:55: replace == with != in Pending<T>::is_empty",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:110:9: replace Pending<T>::reset with ()",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:124:9: replace <impl PartialEq for Pending<T>>::eq -> bool with true",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:124:9: replace <impl PartialEq for Pending<T>>::eq -> bool with false",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:125:37: replace * with + in <impl PartialEq for Pending<T>>::eq",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:125:37: replace * with / in <impl PartialEq for Pending<T>>::eq",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:126:27: replace + with - in <impl PartialEq for Pending<T>>::eq",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:126:27: replace + with * in <impl PartialEq for Pending<T>>::eq",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:199:9: replace LayerColumns::mark_incidence -> Option<RevisionId> with None",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:253:9: replace LayerColumns::take_pending_inc -> Cursor with Default::default()",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:199:9: replace LayerColumns::mark_incidence -> Option<RevisionId> with Some(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:256:9: replace LayerColumns::take_pending_rule -> Cursor with Default::default()",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:208:9: replace LayerColumns::mark_rule -> Option<RevisionId> with None",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:208:9: replace LayerColumns::mark_rule -> Option<RevisionId> with Some(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:259:9: replace LayerColumns::next_pending_inc -> Option<IncId> with Some(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:259:9: replace LayerColumns::next_pending_inc -> Option<IncId> with None",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:262:9: replace LayerColumns::next_pending_rule -> Option<RuleId> with None",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:262:9: replace LayerColumns::next_pending_rule -> Option<RuleId> with Some(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:266:9: replace LayerColumns::end_pass with ()",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:279:16: replace += with -= in LayerColumns::drain_incidence",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:279:9: replace LayerColumns::drain_incidence with ()",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:279:16: replace += with *= in LayerColumns::drain_incidence",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:287:21: replace |= with &= in LayerColumns::drain_incidence",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:287:26: replace << with >> in LayerColumns::drain_incidence",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:290:16: replace != with == in LayerColumns::drain_incidence",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:293:51: replace == with != in LayerColumns::drain_incidence",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:293:47: replace & with | in LayerColumns::drain_incidence",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:293:47: replace & with ^ in LayerColumns::drain_incidence",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:293:38: replace >> with << in LayerColumns::drain_incidence",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:293:74: replace == with != in LayerColumns::drain_incidence",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:293:70: replace & with | in LayerColumns::drain_incidence",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:293:70: replace & with ^ in LayerColumns::drain_incidence",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:293:61: replace >> with << in LayerColumns::drain_incidence",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:294:24: replace != with == in LayerColumns::drain_incidence",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:304:24: replace += with -= in LayerColumns::drain_incidence",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:310:9: replace LayerColumns::drain_rule with ()",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:304:24: replace += with *= in LayerColumns::drain_incidence",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:310:16: replace += with -= in LayerColumns::drain_rule",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:310:16: replace += with *= in LayerColumns::drain_rule",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:316:48: replace && with || in LayerColumns::drain_rule",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:316:28: replace && with || in LayerColumns::drain_rule",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:316:80: replace == with != in LayerColumns::drain_rule",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/layers.rs:327:9: replace LayerColumns::node with ()",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:121:9: replace Step::position -> (u8, usize) with (0, 0)",
+      "CaughtMutant",
+      "p11-mutation-core-goldens"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:121:9: replace Step::position -> (u8, usize) with (0, 1)",
+      "CaughtMutant",
+      "p11-mutation-core-goldens"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:121:9: replace Step::position -> (u8, usize) with (1, 0)",
+      "CaughtMutant",
+      "p11-mutation-core-goldens"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:121:9: replace Step::position -> (u8, usize) with (1, 1)",
+      "CaughtMutant",
+      "p11-mutation-core-goldens"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:127:52: replace + with - in Step::position",
+      "CaughtMutant",
+      "p11-mutation-core-goldens"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:127:52: replace + with * in Step::position",
+      "CaughtMutant",
+      "p11-mutation-core-goldens"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:134:9: replace Frontier<S>::cursor -> Option<usize> with None",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:134:9: replace Frontier<S>::cursor -> Option<usize> with Some(0)",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:134:9: replace Frontier<S>::cursor -> Option<usize> with Some(1)",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:170:9: replace Db<M, S>::begin_pass -> Option<Done> with Some(Default::default())",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:144:9: replace Frontier<S>::is_empty -> bool with true",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:144:9: replace Frontier<S>::is_empty -> bool with false",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:170:9: replace Db<M, S>::begin_pass -> Option<Done> with None",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:188:15: replace += with -= in Db<M, S>::begin_pass",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:188:15: replace += with *= in Db<M, S>::begin_pass",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:193:19: replace += with -= in Db<M, S>::begin_pass",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:221:9: replace Db<M, S>::has_frontier -> bool with true",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:193:19: replace += with *= in Db<M, S>::begin_pass",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:221:9: replace Db<M, S>::has_frontier -> bool with false",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:225:9: replace Db<M, S>::frontier_epoch -> Option<Epoch> with None",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:225:9: replace Db<M, S>::frontier_epoch -> Option<Epoch> with Some(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:229:9: replace Db<M, S>::cursor -> Option<usize> with None",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:229:9: replace Db<M, S>::cursor -> Option<usize> with Some(0)",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:233:9: replace Db<M, S>::frontier_units -> Option<u64> with None",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:229:9: replace Db<M, S>::cursor -> Option<usize> with Some(1)",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:233:9: replace Db<M, S>::frontier_units -> Option<u64> with Some(0)",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:233:9: replace Db<M, S>::frontier_units -> Option<u64> with Some(1)",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:268:9: replace Db<M, S>::drain -> Option<Settled> with Some(Default::default())",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:240:9: replace Db<M, S>::frontier_signature -> Option<ContentHash> with Some(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:240:9: replace Db<M, S>::frontier_signature -> Option<ContentHash> with None",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:284:9: replace Db<M, S>::rank -> Option<usize> with None",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:284:9: replace Db<M, S>::rank -> Option<usize> with Some(0)",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/pending.rs:98:24: replace == with != in Pending<T>::list",
+      "Timeout",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:284:9: replace Db<M, S>::rank -> Option<usize> with Some(1)",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:284:20: replace < with == in Db<M, S>::rank",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:284:20: replace < with > in Db<M, S>::rank",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:284:20: replace < with <= in Db<M, S>::rank",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:291:9: replace Db<M, S>::settled -> bool with true",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:291:9: replace Db<M, S>::settled -> bool with false",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:297:22: replace >= with < in Db<M, S>::settled",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:300:50: replace < with > in Db<M, S>::settled",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:300:50: replace < with == in Db<M, S>::settled",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:310:9: replace Db<M, S>::withheld -> NodeState with Default::default()",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:300:50: replace < with <= in Db<M, S>::settled",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:303:67: replace || with && in Db<M, S>::settled",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:304:57: replace == with != in Db<M, S>::settled",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:310:76: replace == with != in Db<M, S>::withheld",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:346:9: replace Db<M, S>::advance -> bool with true",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:346:9: replace Db<M, S>::advance -> bool with false",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:347:78: replace >= with < in Db<M, S>::advance",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:347:70: replace - with + in Db<M, S>::advance",
+      "CaughtMutant",
+      "p11-mutation-core-goldens"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:347:70: replace - with / in Db<M, S>::advance",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:360:39: replace match guard w < c with true in Db<M, S>::advance",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:360:39: replace match guard w < c with false in Db<M, S>::advance",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:360:41: replace < with == in Db<M, S>::advance",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:360:41: replace < with > in Db<M, S>::advance",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:360:41: replace < with <= in Db<M, S>::advance",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:375:9: replace Db<M, S>::count_pop -> Paused with Default::default()",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:399:9: replace Db<M, S>::walk_pop -> Paused with Default::default()",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:364:45: replace > with == in Db<M, S>::advance",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:364:45: replace > with < in Db<M, S>::advance",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:364:45: replace > with >= in Db<M, S>::advance",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:400:17: replace += with -= in Db<M, S>::walk_pop",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:408:33: replace < with == in Db<M, S>::walk_pop",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:400:17: replace += with *= in Db<M, S>::walk_pop",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:427:13: replace && with || in Db<M, S>::walk_pop",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:408:33: replace < with > in Db<M, S>::walk_pop",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:439:9: replace Db<M, S>::chunk -> Option<Paused> with Some(Default::default())",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:408:33: replace < with <= in Db<M, S>::walk_pop",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:439:9: replace Db<M, S>::chunk -> Option<Paused> with None",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:440:54: replace >= with < in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:440:46: replace - with + in Db<M, S>::chunk",
+      "MissedMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:440:46: replace - with / in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:455:29: replace += with -= in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:455:29: replace += with *= in Db<M, S>::chunk",
+      "MissedMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:456:36: replace && with || in Db<M, S>::chunk",
+      "MissedMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:467:29: replace += with -= in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:456:39: delete ! in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:467:29: replace += with *= in Db<M, S>::chunk",
+      "MissedMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:468:36: replace && with || in Db<M, S>::chunk",
+      "MissedMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:468:39: delete ! in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core-goldens"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:473:24: delete ! in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:482:31: replace < with == in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:482:31: replace < with > in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:482:31: replace < with <= in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:492:29: replace += with -= in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:493:36: replace && with || in Db<M, S>::chunk",
+      "MissedMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:493:43: replace < with == in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:493:43: replace < with > in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:493:43: replace < with <= in Db<M, S>::chunk",
+      "MissedMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:504:29: replace += with -= in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:504:29: replace += with *= in Db<M, S>::chunk",
+      "MissedMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:505:36: replace && with || in Db<M, S>::chunk",
+      "MissedMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:505:39: delete ! in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:515:29: replace += with -= in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:515:29: replace += with *= in Db<M, S>::chunk",
+      "MissedMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:516:36: replace && with || in Db<M, S>::chunk",
+      "MissedMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:516:39: delete ! in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core-goldens"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:528:29: replace || with && in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:527:29: replace || with && in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:526:29: replace || with && in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:526:42: replace != with == in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:525:35: replace != with == in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:527:42: replace != with == in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:268:9: replace Db<M, S>::drain -> Option<Settled> with None",
+      "Timeout",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:528:63: replace != with == in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:530:24: delete ! in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:549:25: delete match arm 0 | 2 in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:550:30: replace match guard self.tables.heads[logical.index()] == r with true in Db<M, S>::chunk",
+      "MissedMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:550:30: replace match guard self.tables.heads[logical.index()] == r with false in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:550:65: replace == with != in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:556:31: replace < with == in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:556:31: replace < with > in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:556:31: replace < with <= in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:568:29: replace && with || in Db<M, S>::chunk",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:561:33: replace += with -= in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:561:33: replace += with *= in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:562:42: replace == with != in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:572:37: replace += with -= in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:572:37: replace += with *= in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:574:29: replace += with -= in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:575:36: replace && with || in Db<M, S>::chunk",
+      "MissedMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:575:43: replace < with == in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core-closure"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:575:43: replace < with > in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core-closure"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:575:43: replace < with <= in Db<M, S>::chunk",
+      "MissedMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:585:30: replace == with != in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:592:38: replace + with - in Db<M, S>::chunk",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:602:40: replace && with || in Db<M, S>::counted",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:602:9: replace Db<M, S>::counted with ()",
+      "MissedMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:602:22: replace < with == in Db<M, S>::counted",
+      "MissedMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:602:22: replace < with > in Db<M, S>::counted",
+      "MissedMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:602:22: replace < with <= in Db<M, S>::counted",
+      "MissedMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:605:21: replace += with -= in Db<M, S>::counted",
+      "MissedMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:605:21: replace += with *= in Db<M, S>::counted",
+      "MissedMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:616:9: replace Db<M, S>::walked with ()",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:629:9: replace Db<M, S>::complete -> Done with Default::default()",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:616:28: replace != with == in Db<M, S>::walked",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:663:9: replace Db<M, S>::patch_snapshot with ()",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:669:18: replace < with == in Db<M, S>::patch_snapshot",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:669:18: replace < with > in Db<M, S>::patch_snapshot",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:669:18: replace < with <= in Db<M, S>::patch_snapshot",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/txn.rs:638:5: replace apply -> Result<(), TxError> with Ok(())",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/txn.rs:1114:5: replace live_again -> Result<(), TxError> with Ok(())",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/txn.rs:1121:77: replace && with || in live_again",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/txn.rs:1121:48: replace && with || in live_again",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/txn.rs:1121:38: replace && with || in live_again",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/txn.rs:1121:18: replace != with == in live_again",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:492:29: replace += with *= in Db<M, S>::chunk",
+      "Timeout",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/kernel_merge.rs:458:9: replace Kernel<M, S>::merge -> Result<(CommitResult, MergeReport), TxError> with Ok((Default::default(), Default::default()))",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/txn.rs:1121:41: delete ! in live_again",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/txn.rs:1121:80: delete ! in live_again",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/kernel_view.rs:267:9: replace BranchView<'a, M, S>::settled -> bool with false",
+      "CaughtMutant",
+      "p11-mutation-core-bridge"
+    ],
+    [
+      "crates/contextdb-core/src/kernel_view.rs:267:9: replace BranchView<'a, M, S>::settled -> bool with true",
+      "CaughtMutant",
+      "p11-mutation-core-bridge"
+    ],
+    [
+      "crates/contextdb-core/src/kernel_view.rs:271:9: replace BranchView<'a, M, S>::rank -> Option<usize> with None",
+      "CaughtMutant",
+      "p11-mutation-core-bridge"
+    ],
+    [
+      "crates/contextdb-core/src/kernel_view.rs:271:9: replace BranchView<'a, M, S>::rank -> Option<usize> with Some(0)",
+      "CaughtMutant",
+      "p11-mutation-core-bridge"
+    ],
+    [
+      "crates/contextdb-core/src/kernel_view.rs:271:9: replace BranchView<'a, M, S>::rank -> Option<usize> with Some(1)",
+      "CaughtMutant",
+      "p11-mutation-core-bridge"
+    ],
+    [
+      "crates/contextdb-core/src/kernel_view.rs:274:9: replace BranchView<'a, M, S>::cursor -> Option<usize> with None",
+      "CaughtMutant",
+      "p11-mutation-core-bridge"
+    ],
+    [
+      "crates/contextdb-core/src/kernel_view.rs:274:9: replace BranchView<'a, M, S>::cursor -> Option<usize> with Some(0)",
+      "CaughtMutant",
+      "p11-mutation-core-bridge"
+    ],
+    [
+      "crates/contextdb-core/src/kernel_view.rs:274:9: replace BranchView<'a, M, S>::cursor -> Option<usize> with Some(1)",
+      "CaughtMutant",
+      "p11-mutation-core-bridge"
+    ],
+    [
+      "crates/contextdb-core/src/kernel_view.rs:277:9: replace BranchView<'a, M, S>::frontier_epoch -> Option<Epoch> with None",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:68:9: replace Counting::queue with ()",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/kernel_view.rs:277:9: replace BranchView<'a, M, S>::frontier_epoch -> Option<Epoch> with Some(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:71:20: replace += with -= in Counting::queue",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:71:20: replace += with *= in Counting::queue",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:90:9: replace Counting::incidence with ()",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:92:20: replace += with -= in Counting::incidence",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:100:9: replace Counting::rule with ()",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:102:20: replace += with -= in Counting::rule",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:92:20: replace += with *= in Counting::incidence",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:102:20: replace += with *= in Counting::rule",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:126:9: replace Pass::top -> Option<usize> with None",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:144:9: replace Counting::begin -> Pass with Default::default()",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:126:9: replace Pass::top -> Option<usize> with Some(0)",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:126:9: replace Pass::top -> Option<usize> with Some(1)",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:219:9: replace Counting::pop -> Option<RevisionId> with None",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:220:16: replace += with -= in Counting::pop",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:220:16: replace += with *= in Counting::pop",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:226:22: replace < with == in Counting::pop",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:226:22: replace < with > in Counting::pop",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:238:9: replace Counting::take_pending_inc -> Cursor with Default::default()",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:241:9: replace Counting::take_pending_rule -> Cursor with Default::default()",
+      "Unviable",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:226:22: replace < with <= in Counting::pop",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:244:9: replace Counting::next_pending_inc -> Option<IncId> with None",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:574:29: replace += with *= in Db<M, S>::chunk",
+      "Timeout",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:244:9: replace Counting::next_pending_inc -> Option<IncId> with Some(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:247:9: replace Counting::next_pending_rule -> Option<RuleId> with None",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:247:9: replace Counting::next_pending_rule -> Option<RuleId> with Some(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:258:9: replace Counting::drain_incidence with ()",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:258:16: replace += with -= in Counting::drain_incidence",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:264:13: replace && with || in Counting::drain_incidence",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:258:16: replace += with *= in Counting::drain_incidence",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:264:39: replace || with && in Counting::drain_incidence",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/lazy.rs:592:38: replace + with * in Db<M, S>::chunk",
+      "Timeout",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:264:22: replace != with == in Counting::drain_incidence",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:264:72: replace == with != in Counting::drain_incidence",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:290:9: replace Counting::drain_rule with ()",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:267:16: replace != with == in Counting::drain_incidence",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:290:16: replace += with -= in Counting::drain_rule",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:290:16: replace += with *= in Counting::drain_rule",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:293:30: replace && with || in Counting::drain_rule",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:293:61: replace == with != in Counting::drain_rule",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:294:16: replace != with == in Counting::drain_rule",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:318:9: replace Counting::conclude -> bool with true",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:318:9: replace Counting::conclude -> bool with false",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:328:29: replace || with && in Counting::conclude",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:328:62: replace > with == in Counting::conclude",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:328:62: replace > with < in Counting::conclude",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:328:62: replace > with >= in Counting::conclude",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:329:16: replace == with != in Counting::conclude",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:350:9: replace Counting::fan_out with ()",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:350:16: replace += with -= in Counting::fan_out",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:350:16: replace += with *= in Counting::fan_out",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:359:16: replace += with *= in Counting::fan_out",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:359:16: replace += with -= in Counting::fan_out",
+      "CaughtMutant",
+      "p11-mutation-core-final"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:363:9: replace Counting::end -> Maintenance with Default::default()",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:373:20: delete ! in Counting::end",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:400:9: replace <impl Maintainer for Counting>::counting -> Option<&mut Counting> with None",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:400:9: replace <impl Maintainer for Counting>::counting -> Option<&mut Counting> with Some(Box::leak(Box::new(Default::default())))",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:403:9: replace <impl Maintainer for Counting>::is_queued -> bool with true",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:403:9: replace <impl Maintainer for Counting>::is_queued -> bool with false",
+      "CaughtMutant",
+      "p11-mutation-core-goldens"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:447:9: replace <impl Maintainer for Counting>::update -> Maintenance with Default::default()",
+      "CaughtMutant",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-core/src/engine/counting.rs:219:9: replace Counting::pop -> Option<RevisionId> with Some(Default::default())",
+      "Timeout",
+      "p11-mutation-core"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:29:61: replace + with -",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:29:61: replace + with *",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:29:57: replace + with *",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:29:57: replace + with -",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:29:53: replace + with -",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:29:53: replace + with *",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:29:49: replace + with -",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:29:49: replace + with *",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:29:36: replace + with -",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:29:45: replace + with -",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:29:45: replace + with *",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:29:41: replace + with -",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:29:41: replace + with *",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:29:36: replace + with *",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:42:5: replace check -> [u8; 8] with [0; 8]",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:42:5: replace check -> [u8; 8] with [1; 8]",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:61:5: replace parse -> Vec<LedgerEntry> with vec![Default::default()]",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:47:5: replace record -> Vec<u8> with vec![]",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:47:5: replace record -> Vec<u8> with vec![0]",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:47:5: replace record -> Vec<u8> with vec![1]",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:61:5: replace parse -> Vec<LedgerEntry> with vec![]",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:65:51: replace == with != in parse",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:66:20: replace + with - in parse",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:69:24: replace match guard check(&r[4..RECORD - 8]) == r[RECORD - 8..] with true in parse",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:69:24: replace match guard check(&r[4..RECORD - 8]) == r[RECORD - 8..] with false in parse",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:68:31: replace + with - in parse",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:68:31: replace + with * in parse",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:69:49: replace == with != in parse",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:69:43: replace - with + in parse",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:69:43: replace - with / in parse",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:69:61: replace - with + in parse",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:69:61: replace - with / in parse",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:70:68: replace + with - in parse",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:70:68: replace + with * in parse",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:81:26: replace + with - in parse",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:89:5: replace path -> PathBuf with Default::default()",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:101:9: replace Ledger::generation -> u64 with 0",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:101:9: replace Ledger::generation -> u64 with 1",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:107:9: replace Ledger::contents -> BTreeSet<ContentHash> with BTreeSet::new()",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:107:9: replace Ledger::contents -> BTreeSet<ContentHash> with BTreeSet::from_iter([Default::default()])",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:111:9: replace Ledger::named -> std::collections::HashSet<(ContentHash, KeyPos)> with HashSet::new()",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:111:9: replace Ledger::named -> std::collections::HashSet<(ContentHash, KeyPos)> with HashSet::from_iter([(Default::default(), Default::default())])",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:118:5: replace load -> io::Result<Ledger> with Ok(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:119:8: delete ! in load",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:66:20: replace + with * in parse",
+      "Timeout",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:131:5: replace max_cutoff -> Result<Option<Epoch>, StoreError> with Ok(None)",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:131:5: replace max_cutoff -> Result<Option<Epoch>, StoreError> with Ok(Some(Default::default()))",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:195:5: replace decoded -> StoreError with Default::default()",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:198:5: replace unknown -> StoreError with Default::default()",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:183:5: replace compact -> Result<CompactReport, StoreError> with Ok(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:216:9: replace Named::frame -> Result<(), StoreError> with Ok(())",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:202:5: replace content_of -> Result<ContentHash, StoreError> with Ok(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:81:26: replace + with * in parse",
+      "Timeout",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:83:27: replace + with - in parse",
+      "Timeout",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:83:27: replace + with * in parse",
+      "Timeout",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:225:17: delete match arm Op::ResolveArtifact{note:Some(n), ..} in Named::frame",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:222:17: delete match arm Op::OpenArtifact{payload_hash, ..} in Named::frame",
+      "MissedMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:244:12: delete ! in Named::frame",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:228:17: delete match arm Op::RecordValidation{meta:Some(m), ..} in Named::frame",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:255:17: delete match arm Op::CreateLogical{content, ..} | Op::AddRevision{content, ..} in Named::frame",
+      "MissedMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:258:17: delete match arm Op::MirrorAttach{head, ..} in Named::frame",
+      "MissedMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:261:17: delete match arm Op::SetHead{new, ..} in Named::frame",
+      "MissedMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:262:17: delete match arm Op::AssertBase{rev} | Op::RetractBase{rev} in Named::frame",
+      "CaughtMutant",
+      "p11-mutation-store-goldens"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:323:5: replace gc_plan -> Result<GcPlan, StoreError> with Ok(Default::default())",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:263:17: delete match arm Op::AddRule{conclusion, incidences, ..} in Named::frame",
+      "MissedMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:271:17: delete match arm Op::Rebind{from, to, ..} in Named::frame",
+      "MissedMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:300:9: replace Named::nested -> BTreeSet<ContentHash> with BTreeSet::new()",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:300:9: replace Named::nested -> BTreeSet<ContentHash> with BTreeSet::from_iter([Default::default()])",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:323:11: replace > with == in gc_plan",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:323:48: replace || with && in gc_plan",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:323:24: replace || with && in gc_plan",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:323:11: replace > with >= in gc_plan",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:323:11: replace > with < in gc_plan",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:323:42: replace != with == in gc_plan",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:323:58: replace > with < in gc_plan",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:323:58: replace > with == in gc_plan",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:323:58: replace > with >= in gc_plan",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:347:57: replace > with == in gc_plan",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:347:57: replace > with < in gc_plan",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:347:57: replace > with >= in gc_plan",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:355:53: replace && with || in gc_plan",
+      "CaughtMutant",
+      "p11-mutation-store-closure"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:356:63: replace && with || in gc_plan",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:355:56: delete ! in gc_plan",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:356:43: replace && with || in gc_plan",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:356:26: delete ! in gc_plan",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:356:46: delete ! in gc_plan",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/keys.rs:37:44: replace + with -",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/gc.rs:356:66: delete ! in gc_plan",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/keys.rs:37:44: replace + with *",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/keys.rs:77:5: replace header -> Vec<u8> with vec![]",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/keys.rs:91:5: replace parse_header -> Option<(Kind, Epoch, u64)> with Some((Default::default(), Default::default(), 0))",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/keys.rs:91:5: replace parse_header -> Option<(Kind, Epoch, u64)> with Some((Default::default(), Default::default(), 1))",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/keys.rs:77:5: replace header -> Vec<u8> with vec![0]",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/keys.rs:77:5: replace header -> Vec<u8> with vec![1]",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/keys.rs:81:13: replace == with != in header",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/keys.rs:91:5: replace parse_header -> Option<(Kind, Epoch, u64)> with None",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/keys.rs:92:9: delete match arm 0 in parse_header",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/keys.rs:93:9: delete match arm 1 in parse_header",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/keys.rs:94:9: delete match arm 2 in parse_header",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/keys.rs:98:20: replace - with + in parse_header",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/keys.rs:98:20: replace - with / in parse_header",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/keys.rs:99:31: replace || with && in parse_header",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/keys.rs:99:15: replace != with == in parse_header",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/keys.rs:99:52: replace != with == in parse_header",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/keys.rs:102:56: replace + with - in parse_header",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/keys.rs:102:56: replace + with * in parse_header",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/keys.rs:103:27: replace == with != in parse_header",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/keys.rs:121:5: replace parse -> Vec<(ContentHash, Key, u64)> with vec![]",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/keys.rs:121:5: replace parse -> Vec<(ContentHash, Key, u64)> with vec![(Default::default(), Default::default(), 0)]",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/keys.rs:121:5: replace parse -> Vec<(ContentHash, Key, u64)> with vec![(Default::default(), Default::default(), 1)]",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/keys.rs:162:5: replace load -> io::Result<KeyLog> with Ok(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/keys.rs:181:15: replace >= with < in load",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/log.rs:168:9: replace LogRow::decode_format -> Result<Self, WireError> with Ok(Default::default())",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/log.rs:133:9: replace LogRow::encode_body_format -> Vec<u8> with vec![]",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/log.rs:133:9: replace LogRow::encode_body_format -> Vec<u8> with vec![0]",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/log.rs:509:5: replace scan_with_formats -> std::io::Result<Scan<R>> with Ok(Scan::new())",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/log.rs:509:5: replace scan_with_formats -> std::io::Result<Scan<R>> with Ok(Scan::from_iter([Default::default()]))",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/log.rs:509:5: replace scan_with_formats -> std::io::Result<Scan<R>> with Ok(Scan::new(Default::default()))",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/log.rs:133:9: replace LogRow::encode_body_format -> Vec<u8> with vec![1]",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/log.rs:153:19: replace >= with < in LogRow::encode_body_format",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/log.rs:194:19: replace >= with < in LogRow::decode_format",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/log.rs:473:5: replace scan -> std::io::Result<Scan> with Ok(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/log.rs:509:5: replace scan_with_formats -> std::io::Result<Scan<R>> with Ok(Scan::from(Default::default()))",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/log.rs:545:69: replace || with && in scan_with_formats",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/log.rs:545:46: replace || with && in scan_with_formats",
+      "CaughtMutant",
+      "p11-mutation-store-goldens"
+    ],
+    [
+      "crates/contextdb-store/src/log.rs:545:31: replace != with == in scan_with_formats",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/log.rs:545:61: replace != with == in scan_with_formats",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/log.rs:545:86: replace < with == in scan_with_formats",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/log.rs:662:5: replace readable_frames -> (Vec<LogRow>, bool) with (vec![Default::default()], true)",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/log.rs:662:5: replace readable_frames -> (Vec<LogRow>, bool) with (vec![Default::default()], false)",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/log.rs:545:86: replace < with > in scan_with_formats",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/log.rs:545:86: replace < with <= in scan_with_formats",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/log.rs:662:5: replace readable_frames -> (Vec<LogRow>, bool) with (vec![], true)",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/log.rs:662:5: replace readable_frames -> (Vec<LogRow>, bool) with (vec![], false)",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/log.rs:663:15: replace < with == in readable_frames",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:462:9: replace Store<D>::open -> Result<(Self, OpenReport), StoreError> with Ok((Default::default(), Default::default()))",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/log.rs:663:15: replace < with > in readable_frames",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/log.rs:663:15: replace < with <= in readable_frames",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/log.rs:671:64: replace + with - in readable_frames",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/log.rs:671:64: replace + with * in readable_frames",
+      "MissedMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:688:25: replace == with != in Store<D>::open",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:690:28: replace == with != in Store<D>::open",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:692:20: delete ! in Store<D>::open",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:844:9: replace Store<D>::txn_status -> Result<TxnStatus, StoreError> with Ok(Default::default())",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:861:9: replace Store<D>::read_row -> Result<LogRow, StoreError> with Ok(Default::default())",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:692:43: replace != with == in Store<D>::open",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:692:26: replace || with && in Store<D>::open",
+      "CaughtMutant",
+      "p11-mutation-store-goldens"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:923:9: replace Store<D>::commit_group_with -> Vec<Result<CommitResult, StoreError>> with vec![Ok(Default::default())]",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:785:39: replace || with && in Store<D>::open",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:785:12: delete ! in Store<D>::open",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1108:21: replace && with || in Store<D>::commit_group_with",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:923:9: replace Store<D>::commit_group_with -> Vec<Result<CommitResult, StoreError>> with vec![]",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1031:37: delete ! in Store<D>::commit_group_with",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:976:21: delete match arm 0 in Store<D>::commit_group_with",
+      "CaughtMutant",
+      "p11-mutation-store-closure"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1155:9: replace Store<D>::append -> std::io::Result<(usize, u64)> with Ok((0, 0))",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1155:9: replace Store<D>::append -> std::io::Result<(usize, u64)> with Ok((0, 1))",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1156:29: replace >= with < in Store<D>::append",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1082:42: replace != with == in Store<D>::commit_group_with",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1155:9: replace Store<D>::append -> std::io::Result<(usize, u64)> with Ok((1, 0))",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1155:9: replace Store<D>::append -> std::io::Result<(usize, u64)> with Ok((1, 1))",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1156:52: replace || with && in Store<D>::append",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1156:64: replace < with == in Store<D>::append",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1156:64: replace < with > in Store<D>::append",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1172:9: replace Store<D>::roll_over -> std::io::Result<(usize, u64)> with Ok((0, 0))",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1156:64: replace < with <= in Store<D>::append",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1172:9: replace Store<D>::roll_over -> std::io::Result<(usize, u64)> with Ok((0, 1))",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1172:9: replace Store<D>::roll_over -> std::io::Result<(usize, u64)> with Ok((1, 0))",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1172:9: replace Store<D>::roll_over -> std::io::Result<(usize, u64)> with Ok((1, 1))",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1181:34: replace != with == in Store<D>::roll_over",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1184:34: replace - with + in Store<D>::roll_over",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1184:34: replace - with / in Store<D>::roll_over",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1192:9: replace Store<D>::version_barrier -> std::io::Result<()> with Ok(())",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1196:67: replace + with - in Store<D>::version_barrier",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1192:58: replace >= with < in Store<D>::version_barrier",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1196:67: replace + with * in Store<D>::version_barrier",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1238:9: replace Store<D>::keys_need_purge -> std::io::Result<bool> with Ok(true)",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1238:9: replace Store<D>::keys_need_purge -> std::io::Result<bool> with Ok(false)",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1238:32: replace && with || in Store<D>::keys_need_purge",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1238:52: replace < with == in Store<D>::keys_need_purge",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1238:52: replace < with > in Store<D>::keys_need_purge",
+      "MissedMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1238:52: replace < with <= in Store<D>::keys_need_purge",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1269:24: replace == with != in Store<D>::rewrite_keys",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1242:32: replace && with || in Store<D>::keys_need_purge",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1242:35: delete ! in Store<D>::keys_need_purge",
+      "CaughtMutant",
+      "p11-mutation-store-goldens"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1267:9: replace Store<D>::rewrite_keys -> std::io::Result<()> with Ok(())",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1489:9: replace Store<D>::append_keys -> std::io::Result<Vec<keys::KeyPos>> with Ok(vec![Default::default()])",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1323:34: delete ! in Store<D>::rewrite_keys",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1337:9: replace Store<D>::put_blobs -> Result<(), StoreError> with Ok(())",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1367:9: replace Store<D>::stage_blobs -> Result<(), StoreError> with Ok(())",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1489:9: replace Store<D>::append_keys -> std::io::Result<Vec<keys::KeyPos>> with Ok(vec![])",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1501:31: replace += with -= in Store<D>::append_keys",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1501:31: replace += with *= in Store<D>::append_keys",
+      "MissedMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1508:23: replace += with -= in Store<D>::append_keys",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1508:23: replace += with *= in Store<D>::append_keys",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1667:9: replace Store<D>::changes -> Result<ChangePage, StoreError> with Ok(Default::default())",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1606:9: replace Store<D>::catch_up_projections -> Result<Epoch, StoreError> with Ok(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1621:29: replace > with == in Store<D>::catch_up_projections",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1621:29: replace > with < in Store<D>::catch_up_projections",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1621:29: replace > with >= in Store<D>::catch_up_projections",
+      "MissedMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1672:37: replace - with + in Store<D>::changes",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1672:37: replace - with / in Store<D>::changes",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1678:25: replace || with && in Store<D>::changes",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1678:18: replace > with == in Store<D>::changes",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1678:18: replace > with < in Store<D>::changes",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1678:18: replace > with >= in Store<D>::changes",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1678:28: delete ! in Store<D>::changes",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1684:48: replace + with - in Store<D>::changes",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1684:48: replace + with * in Store<D>::changes",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1708:27: replace < with == in Store<D>::changes",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1753:9: replace Store<D>::impact_exact -> Result<CommitResult, StoreError> with Ok(Default::default())",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1767:9: replace Store<D>::what_if_detailed -> Result<(CommitResult, Option<MergeReport>), StoreError> with Ok((Default::default(), None))",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1767:9: replace Store<D>::what_if_detailed -> Result<(CommitResult, Option<MergeReport>), StoreError> with Ok((Default::default(), Some(Default::default())))",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1708:27: replace < with > in Store<D>::changes",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1708:27: replace < with <= in Store<D>::changes",
+      "CaughtMutant",
+      "p11-mutation-store-closure"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1718:9: replace Store<D>::replace_kernel -> Result<Kernel, StoreError> with Ok(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1727:45: replace && with || in Store<D>::replace_kernel",
+      "MissedMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1780:9: replace Store<D>::drain -> Result<Option<Epoch>, StoreError> with Ok(None)",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1780:9: replace Store<D>::drain -> Result<Option<Epoch>, StoreError> with Ok(Some(Default::default()))",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1797:17: delete field l0_flips from struct CommitResult expression in Store<D>::drain",
+      "MissedMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1815:9: replace Store<D>::settle -> Result<(), StoreError> with Ok(())",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1798:17: delete field status_diff from struct CommitResult expression in Store<D>::drain",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1820:9: replace Store<D>::take_settled -> bool with true",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1820:9: replace Store<D>::take_settled -> bool with false",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1824:9: replace Store<D>::frontier_epoch -> Option<Epoch> with None",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1824:9: replace Store<D>::frontier_epoch -> Option<Epoch> with Some(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1840:9: replace Store<D>::take_steps -> Vec<Step> with vec![Default::default()]",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1828:9: replace Store<D>::lazy -> Option<Budget> with None",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1828:9: replace Store<D>::lazy -> Option<Budget> with Some(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1835:9: replace Store<D>::record_steps with ()",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1840:9: replace Store<D>::take_steps -> Vec<Step> with vec![]",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1845:9: replace Store<D>::checksum_at -> Result<ContentHash, StoreError> with Ok(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1865:9: replace Store<D>::snapshot -> Result<Epoch, StoreError> with Ok(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1883:9: replace <impl BlobPresence for StorePresence<'_>>::contains -> bool with false",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1883:9: replace <impl BlobPresence for StorePresence<'_>>::contains -> bool with true",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1887:9: replace <impl BlobPresence for StorePresence<'_>>::collected -> bool with true",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1912:5: replace read_payload -> Payload with Default::default()",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1887:9: replace <impl BlobPresence for StorePresence<'_>>::collected -> bool with false",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1898:9: replace <impl BlobPresence for DryPresence<'_>>::contains -> bool with false",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1901:9: replace <impl BlobPresence for DryPresence<'_>>::collected -> bool with true",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1964:5: replace read_frame -> Result<(LogRow, ContentHash), StoreError> with Ok((Default::default(), Default::default()))",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1901:9: replace <impl BlobPresence for DryPresence<'_>>::collected -> bool with false",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1920:21: replace match guard p.collected.contains(hash) with true in read_payload",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1920:21: replace match guard p.collected.contains(hash) with false in read_payload",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1978:32: replace - with + in read_frame",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1978:32: replace - with / in read_frame",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1980:17: replace != with == in read_frame",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1980:30: replace - with + in read_frame",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:1980:30: replace - with / in read_frame",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:2024:9: replace LogReader<D>::packs -> &RwLock<PackIndex> with Box::leak(Box::new(RwLock::new()))",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:2024:9: replace LogReader<D>::packs -> &RwLock<PackIndex> with Box::leak(Box::new(RwLock::from_iter([Default::default()])))",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:2016:9: replace LogReader<D>::is_collected -> bool with true",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:2016:9: replace LogReader<D>::is_collected -> bool with false",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:2024:9: replace LogReader<D>::packs -> &RwLock<PackIndex> with Box::leak(Box::new(RwLock::from(Default::default())))",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:2037:9: replace LogReader<D>::read_row -> Result<LogRow, StoreError> with Ok(Default::default())",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:2021:9: replace LogReader<D>::gc_generation -> Result<u64, StoreError> with Ok(0)",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:2021:9: replace LogReader<D>::gc_generation -> Result<u64, StoreError> with Ok(1)",
+      "CaughtMutant",
+      "p11-mutation-store-close"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:2024:9: replace LogReader<D>::packs -> &RwLock<PackIndex> with Box::leak(Box::new(RwLock::new(Default::default())))",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:42:9: replace Store<D>::presence -> StorePresence<'_> with Default::default()",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:23:12: delete ! in remove_leftovers",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:50:9: replace Store<D>::gc_ledger -> &[LedgerEntry] with Vec::leak(vec![Default::default()])",
+      "Unviable",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store.rs:2031:9: replace LogReader<D>::checksum_at -> Result<ContentHash, StoreError> with Ok(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:21:5: replace remove_leftovers -> std::io::Result<()> with Ok(())",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:32:12: delete ! in remove_leftovers",
+      "MissedMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:50:9: replace Store<D>::gc_ledger -> &[LedgerEntry] with Vec::leak(Vec::new())",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:55:9: replace Store<D>::format7_dir -> std::io::Result<std::path::PathBuf> with Ok(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:57:12: delete ! in Store<D>::format7_dir",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:84:9: replace Store<D>::gc_apply -> Result<GcReport, StoreError> with Ok(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:87:31: replace || with && in Store<D>::gc_apply",
+      "CaughtMutant",
+      "p11-mutation-store-goldens"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:87:17: replace < with == in Store<D>::gc_apply",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:87:17: replace < with > in Store<D>::gc_apply",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:87:42: replace > with == in Store<D>::gc_apply",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:87:17: replace < with <= in Store<D>::gc_apply",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:87:42: replace > with >= in Store<D>::gc_apply",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:87:42: replace > with < in Store<D>::gc_apply",
+      "CaughtMutant",
+      "p11-mutation-store-goldens"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:91:28: replace + with - in Store<D>::gc_apply",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:91:28: replace + with * in Store<D>::gc_apply",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:104:17: replace || with && in Store<D>::gc_apply",
+      "CaughtMutant",
+      "p11-mutation-store-closure"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:103:17: replace || with && in Store<D>::gc_apply",
+      "CaughtMutant",
+      "p11-mutation-store-closure"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:102:17: replace || with && in Store<D>::gc_apply",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:109:47: replace && with || in Store<D>::gc_apply",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:109:29: delete ! in Store<D>::gc_apply",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:109:50: delete ! in Store<D>::gc_apply",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:112:60: replace == with != in Store<D>::gc_apply",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:112:25: replace && with || in Store<D>::gc_apply",
+      "CaughtMutant",
+      "p11-mutation-store-goldens"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:118:13: delete field now from struct GcReport expression in Store<D>::gc_apply",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:119:13: delete field rechecked_out from struct GcReport expression in Store<D>::gc_apply",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:119:50: replace - with + in Store<D>::gc_apply",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:126:73: replace + with - in Store<D>::gc_apply",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:119:50: replace - with / in Store<D>::gc_apply",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:126:73: replace + with * in Store<D>::gc_apply",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:173:9: replace Store<D>::compact_packs -> Result<CompactReport, StoreError> with Ok(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:178:13: delete field ledger_before from struct CompactReport expression in Store<D>::compact_packs",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:214:29: replace || with && in Store<D>::compact_packs",
+      "MissedMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:214:21: replace != with == in Store<D>::compact_packs",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:214:38: replace != with == in Store<D>::compact_packs",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:221:39: replace += with -= in Store<D>::compact_packs",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:221:39: replace += with *= in Store<D>::compact_packs",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:222:36: replace += with -= in Store<D>::compact_packs",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:222:36: replace += with *= in Store<D>::compact_packs",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:223:36: replace += with -= in Store<D>::compact_packs",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:223:36: replace += with *= in Store<D>::compact_packs",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:223:51: replace - with + in Store<D>::compact_packs",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:223:51: replace - with / in Store<D>::compact_packs",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:242:9: replace Store<D>::rewrite_ledger -> std::io::Result<()> with Ok(())",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:246:20: delete ! in Store<D>::rewrite_ledger",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:277:5: replace compact -> Result<CompactReport, StoreError> with Ok(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:278:9: delete field create from struct OpenOptions expression in compact",
+      "CaughtMutant",
+      "p11-mutation-store-closure"
+    ],
+    [
+      "crates/contextdb-store/src/store/collect.rs:291:33: replace != with == in compact",
+      "CaughtMutant",
+      "p11-mutation-store"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:52:9: replace HeldEpochs::hold -> Hold with Default::default()",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:64:9: replace HeldEpochs::lock -> std::sync::MutexGuard<'_, std::collections::BTreeMap<Epoch, usize>> with MutexGuard::from(BTreeMap::new())",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:64:9: replace HeldEpochs::lock -> std::sync::MutexGuard<'_, std::collections::BTreeMap<Epoch, usize>> with MutexGuard::from_iter([BTreeMap::from_iter([(Default::default(), 0)])])",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:64:9: replace HeldEpochs::lock -> std::sync::MutexGuard<'_, std::collections::BTreeMap<Epoch, usize>> with MutexGuard::new(BTreeMap::from_iter([(Default::default(), 0)]))",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:64:9: replace HeldEpochs::lock -> std::sync::MutexGuard<'_, std::collections::BTreeMap<Epoch, usize>> with MutexGuard::from(BTreeMap::from_iter([(Default::default(), 0)]))",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:64:9: replace HeldEpochs::lock -> std::sync::MutexGuard<'_, std::collections::BTreeMap<Epoch, usize>> with MutexGuard::from_iter([BTreeMap::from_iter([(Default::default(), 1)])])",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:64:9: replace HeldEpochs::lock -> std::sync::MutexGuard<'_, std::collections::BTreeMap<Epoch, usize>> with MutexGuard::new(BTreeMap::from_iter([(Default::default(), 1)]))",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:64:9: replace HeldEpochs::lock -> std::sync::MutexGuard<'_, std::collections::BTreeMap<Epoch, usize>> with MutexGuard::from(BTreeMap::from_iter([(Default::default(), 1)]))",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:64:9: replace HeldEpochs::lock -> std::sync::MutexGuard<'_, std::collections::BTreeMap<Epoch, usize>> with MutexGuard::new(BTreeMap::new())",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:64:9: replace HeldEpochs::lock -> std::sync::MutexGuard<'_, std::collections::BTreeMap<Epoch, usize>> with MutexGuard::new()",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:64:9: replace HeldEpochs::lock -> std::sync::MutexGuard<'_, std::collections::BTreeMap<Epoch, usize>> with MutexGuard::from_iter([BTreeMap::new()])",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:52:48: replace += with *= in HeldEpochs::hold",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:76:9: replace <impl Drop for Hold>::drop with ()",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:52:48: replace += with -= in HeldEpochs::hold",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:60:9: replace HeldEpochs::held -> Option<Epoch> with None",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:60:9: replace HeldEpochs::held -> Option<Epoch> with Some(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:78:16: replace -= with /= in <impl Drop for Hold>::drop",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:78:16: replace -= with += in <impl Drop for Hold>::drop",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:288:9: replace ActorHandle<D>::held -> Epoch with Default::default()",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:298:9: replace ActorHandle<D>::wait_generation -> u64 with 0",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:298:9: replace ActorHandle<D>::wait_generation -> u64 with 1",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:298:40: replace > with >= in ActorHandle<D>::wait_generation",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:298:40: replace > with == in ActorHandle<D>::wait_generation",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:305:9: replace ActorHandle<D>::wait_published -> (Epoch, u64) with (Default::default(), 0)",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:305:9: replace ActorHandle<D>::wait_published -> (Epoch, u64) with (Default::default(), 1)",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:293:40: replace > with == in ActorHandle<D>::wait_epoch",
+      "CaughtMutant",
+      "p11-mutation-daemon-close"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:306:39: replace + with * in ActorHandle<D>::wait_published",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:293:40: replace > with < in ActorHandle<D>::wait_epoch",
+      "CaughtMutant",
+      "p11-mutation-daemon-close"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:293:9: replace ActorHandle<D>::wait_epoch -> Epoch with Default::default()",
+      "CaughtMutant",
+      "p11-mutation-daemon-close"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:298:40: replace > with < in ActorHandle<D>::wait_generation",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:79:19: replace == with != in <impl Drop for Hold>::drop",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:306:39: replace + with - in ActorHandle<D>::wait_published",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:437:9: replace <impl contextdb_team::catchup::Writer for ActorWriter<'_, D>>::commit -> Result<CommitResult, StoreError> with Ok(Default::default())",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:293:40: replace > with >= in ActorHandle<D>::wait_epoch",
+      "CaughtMutant",
+      "p11-mutation-daemon-close"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:502:5: replace spawn_with_teams -> Result<ActorHandle<D>, StoreError> with Ok(ActorHandle::new())",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:502:5: replace spawn_with_teams -> Result<ActorHandle<D>, StoreError> with Ok(ActorHandle::from_iter([Default::default()]))",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:502:5: replace spawn_with_teams -> Result<ActorHandle<D>, StoreError> with Ok(ActorHandle::new(Default::default()))",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:502:5: replace spawn_with_teams -> Result<ActorHandle<D>, StoreError> with Ok(ActorHandle::from(Default::default()))",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:566:9: replace Actor<D>::run -> Option<mpsc::Sender<()>> with Some(Sender::new())",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:566:9: replace Actor<D>::run -> Option<mpsc::Sender<()>> with Some(Sender::from_iter([()]))",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:566:9: replace Actor<D>::run -> Option<mpsc::Sender<()>> with Some(Sender::new(()))",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:332:9: replace ActorHandle<D>::pull -> bool with true",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:566:9: replace Actor<D>::run -> Option<mpsc::Sender<()>> with Some(Sender::from(()))",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:335:48: replace > with == in ActorHandle<D>::pull",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:332:9: replace ActorHandle<D>::pull -> bool with false",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:308:15: delete ! in ActorHandle<D>::wait_published",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:335:48: replace > with >= in ActorHandle<D>::pull",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:566:9: replace Actor<D>::run -> Option<mpsc::Sender<()>> with None",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:335:48: replace > with < in ActorHandle<D>::pull",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:603:16: delete ! in Actor<D>::run",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:571:24: delete ! in Actor<D>::run",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:571:47: delete ! in Actor<D>::run",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:574:27: replace match guard busy with true in Actor<D>::run",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:571:44: replace || with && in Actor<D>::run",
+      "CaughtMutant",
+      "p11-mutation-daemon-close"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:585:40: replace && with || in Actor<D>::run",
+      "MissedMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:629:9: replace Actor<D>::pending -> bool with true",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:619:43: replace && with || in Actor<D>::run",
+      "MissedMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:619:21: replace && with || in Actor<D>::run",
+      "MissedMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:642:9: replace Actor<D>::handle with ()",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:636:51: replace <= with > in Actor<D>::publish_changes",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:635:9: replace Actor<D>::publish_changes with ()",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:646:9: replace Actor<D>::answer with ()",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:649:48: replace == with != in Actor<D>::answer",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:855:9: replace Actor<D>::commit -> Vec<WriteRequest> with vec![]",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:855:9: replace Actor<D>::commit -> Vec<WriteRequest> with vec![Default::default()]",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:910:57: replace > with == in Actor<D>::commit",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:681:58: replace > with == in Actor<D>::answer",
+      "MissedMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:681:58: replace > with < in Actor<D>::answer",
+      "MissedMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:681:58: replace > with >= in Actor<D>::answer",
+      "MissedMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:910:57: replace > with >= in Actor<D>::commit",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:911:30: replace == with != in Actor<D>::commit",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:966:58: replace + with - in Actor<D>::publish",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:910:57: replace > with < in Actor<D>::commit",
+      "MissedMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:571:68: replace || with && in Actor<D>::run",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:930:9: replace Actor<D>::publish with ()",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:574:27: replace match guard busy with false in Actor<D>::run",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:966:58: replace + with * in Actor<D>::publish",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:983:9: replace Actor<D>::catch_up with ()",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:636:29: replace && with || in Actor<D>::publish_changes",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:944:20: delete ! in Actor<D>::publish",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:990:24: delete ! in Actor<D>::catch_up",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:629:9: replace Actor<D>::pending -> bool with false",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:1014:9: replace Actor<D>::reclaim -> Option<Kernel> with None",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:1015:60: replace >= with < in Actor<D>::reclaim",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:87:9: replace MirrorError::code -> &'static str with \"\"",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:87:9: replace MirrorError::code -> &'static str with \"xyzzy\"",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:97:9: replace MirrorError::detail -> String with String::new()",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:97:9: replace MirrorError::detail -> String with \"xyzzy\".into()",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:328:5: replace render -> Rendered with Default::default()",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:405:13: delete match arm Ok((_, Payload::Available(b))) in render",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:454:9: replace Cache::open -> Result<Self> with Ok(Default::default())",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:406:13: delete match arm Ok((c, Payload::Unavailable(Unavailable::Collected))) in render",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:498:9: replace Cache::clean -> Result<Option<(String, CleanMark)>> with Ok(Some((String::new(), Default::default())))",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:498:9: replace Cache::clean -> Result<Option<(String, CleanMark)>> with Ok(Some((\"xyzzy\".into(), Default::default())))",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:498:9: replace Cache::clean -> Result<Option<(String, CleanMark)>> with Ok(None)",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:522:9: replace Cache::set_clean -> Result<()> with Ok(())",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:864:9: replace Repo::cat_batch -> Result<Vec<Option<Vec<u8>>>> with Ok(vec![])",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:864:9: replace Repo::cat_batch -> Result<Vec<Option<Vec<u8>>>> with Ok(vec![None])",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:1027:5: replace replay -> bool with false",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:864:9: replace Repo::cat_batch -> Result<Vec<Option<Vec<u8>>>> with Ok(vec![Some(vec![])])",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:1032:17: replace == with != in replay",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:864:9: replace Repo::cat_batch -> Result<Vec<Option<Vec<u8>>>> with Ok(vec![Some(vec![0])])",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:864:9: replace Repo::cat_batch -> Result<Vec<Option<Vec<u8>>>> with Ok(vec![Some(vec![1])])",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:887:33: replace + with - in Repo::cat_batch",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:887:33: replace + with * in Repo::cat_batch",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:1004:9: replace Actor<D>::replay -> bool with false",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:888:30: replace == with != in Repo::cat_batch",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:895:9: replace Repo::history_blobs -> Result<Vec<Vec<u8>>> with Ok(vec![])",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:895:9: replace Repo::history_blobs -> Result<Vec<Vec<u8>>> with Ok(vec![vec![]])",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:895:9: replace Repo::history_blobs -> Result<Vec<Vec<u8>>> with Ok(vec![vec![0]])",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:895:9: replace Repo::history_blobs -> Result<Vec<Vec<u8>>> with Ok(vec![vec![1]])",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:901:9: replace Repo::blobs_at -> Result<Vec<Option<Vec<u8>>>> with Ok(vec![])",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:901:9: replace Repo::blobs_at -> Result<Vec<Option<Vec<u8>>>> with Ok(vec![None])",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:901:9: replace Repo::blobs_at -> Result<Vec<Option<Vec<u8>>>> with Ok(vec![Some(vec![])])",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:1004:9: replace Actor<D>::replay -> bool with true",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:901:9: replace Repo::blobs_at -> Result<Vec<Option<Vec<u8>>>> with Ok(vec![Some(vec![0])])",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:901:9: replace Repo::blobs_at -> Result<Vec<Option<Vec<u8>>>> with Ok(vec![Some(vec![1])])",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:903:26: replace != with == in Repo::blobs_at",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:1014:9: replace Mirror<'a, D>::render_now -> Result<Rendered> with Ok(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:1039:9: replace Mirror<'a, D>::render_at -> Result<Option<Rendered>> with Ok(None)",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:1014:9: replace Actor<D>::reclaim -> Option<Kernel> with Some(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:1057:44: replace - with + in Mirror<'a, D>::render_at",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:1039:9: replace Mirror<'a, D>::render_at -> Result<Option<Rendered>> with Ok(Some(Default::default()))",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:1068:9: replace Mirror<'a, D>::validate -> Result<Tip> with Ok(Default::default())",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:1143:9: replace Mirror<'a, D>::clean_mark -> Result<CleanMark> with Ok(Default::default())",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/actor.rs:1027:5: replace replay -> bool with true",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:1160:13: replace && with || in Mirror<'a, D>::payload_gone",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:1159:13: replace && with || in Mirror<'a, D>::payload_gone",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:1158:13: replace && with || in Mirror<'a, D>::payload_gone",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:1057:44: replace - with / in Mirror<'a, D>::render_at",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:1058:57: replace || with && in Mirror<'a, D>::render_at",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:1058:46: replace != with == in Mirror<'a, D>::render_at",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:1058:66: replace != with == in Mirror<'a, D>::render_at",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:1153:9: replace Mirror<'a, D>::payload_gone -> Result<bool> with Ok(true)",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:771:5: replace need -> Option<Need> with Some(Default::default())",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:1153:9: replace Mirror<'a, D>::payload_gone -> Result<bool> with Ok(false)",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:1159:30: replace >= with < in Mirror<'a, D>::payload_gone",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:788:5: replace need_heads -> Option<Need> with Some(Default::default())",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:1160:27: replace == with != in Mirror<'a, D>::payload_gone",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:1196:9: replace Mirror<'a, D>::rebuild -> Result<MirrorReport> with Ok(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:797:5: replace need_all -> Option<Need> with Some(Default::default())",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:806:5: replace settling -> Response with Default::default()",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:1253:9: replace Mirror<'a, D>::export -> Result<MirrorReport> with Ok(Default::default())",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:813:5: replace read_err -> Response with Default::default()",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/mirror.rs:1158:18: replace == with != in Mirror<'a, D>::payload_gone",
+      "MissedMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:1031:9: replace Service<D>::mirror -> Response with Default::default()",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:771:5: replace need -> Option<Need> with None",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:774:21: delete ! in need",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:788:5: replace need_heads -> Option<Need> with None",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:797:5: replace need_all -> Option<Need> with None",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:1150:9: replace Service<D>::with_recall -> Result<Self, Response> with Ok(Default::default())",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:1568:9: replace Service<D>::handle_unredacted -> (Epoch, Response) with (Default::default(), Default::default())",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:1605:45: replace match guard code == \"Unsettled\" with true in Service<D>::handle_unredacted",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:814:9: delete match arm (TxError::Unsettled, Some((_, epoch))) in read_err",
+      "MissedMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:1627:9: replace Service<D>::dispatch_at -> Response with Default::default()",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:1605:50: replace == with != in Service<D>::handle_unredacted",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:1783:31: replace != with == in Service<D>::dispatch_at",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:2988:9: replace Service<D>::pulled -> (Arc<Snapshot<D>>, T) with (Arc::new(Snapshot::new()), Default::default())",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:2988:9: replace Service<D>::pulled -> (Arc<Snapshot<D>>, T) with (Arc::new(Snapshot::from_iter([Default::default()])), Default::default())",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:2988:9: replace Service<D>::pulled -> (Arc<Snapshot<D>>, T) with (Arc::new(Snapshot::new(Default::default())), Default::default())",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:2988:9: replace Service<D>::pulled -> (Arc<Snapshot<D>>, T) with (Arc::new(Snapshot::from(Default::default())), Default::default())",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:1052:13: delete match arm MirrorAction::Export{..} in Service<D>::mirror",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:2988:39: replace + with * in Service<D>::pulled",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:809:5: replace settling_detail -> String with String::new()",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:809:5: replace settling_detail -> String with \"xyzzy\".into()",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:1605:45: replace match guard code == \"Unsettled\" with false in Service<D>::handle_unredacted",
+      "MissedMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:3020:9: replace Service<D>::explain -> Response with Default::default()",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:1790:31: replace != with == in Service<D>::dispatch_at",
+      "CaughtMutant",
+      "p11-mutation-daemon-close"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:2988:39: replace + with - in Service<D>::pulled",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:1121:9: replace Service<D>::set_export_settle with ()",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:3005:19: delete ! in Service<D>::pulled",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:3056:9: replace Service<D>::settle_session -> Arc<Snapshot<D>> with Arc::new(Snapshot::new())",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:2996:20: replace || with && in Service<D>::pulled",
+      "CaughtMutant",
+      "p11-mutation-daemon-goldens"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:3056:9: replace Service<D>::settle_session -> Arc<Snapshot<D>> with Arc::new(Snapshot::from_iter([Default::default()]))",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:3056:9: replace Service<D>::settle_session -> Arc<Snapshot<D>> with Arc::new(Snapshot::new(Default::default()))",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:3056:9: replace Service<D>::settle_session -> Arc<Snapshot<D>> with Arc::new(Snapshot::from(Default::default()))",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:3087:9: replace Service<D>::commit -> Response with Default::default()",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:2997:20: delete ! in Service<D>::pulled",
+      "CaughtMutant",
+      "p11-mutation-daemon-goldens"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:3230:9: replace Service<D>::commit_ops -> Response with Default::default()",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:3462:9: replace Service<D>::recall_found -> RecallFound with Default::default()",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:3627:9: replace Service<D>::recall -> Response with Default::default()",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:3023:31: replace match guard !db.authorizes(id.principal, l) with true in Service<D>::explain",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:3023:31: replace match guard !db.authorizes(id.principal, l) with false in Service<D>::explain",
+      "CaughtMutant",
+      "p11-mutation-daemon-close"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:3023:31: delete ! in Service<D>::explain",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:3834:9: replace Service<D>::read -> Response with Default::default()",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:4063:9: replace Service<D>::record -> Response with Default::default()",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:4171:9: replace Service<D>::supersede -> Response with Default::default()",
+      "Unviable",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:3870:12: delete ! in Service<D>::read",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:3042:9: replace Service<D>::read_wait -> Duration with Default::default()",
+      "CaughtMutant",
+      "p11-mutation-daemon-close"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:2159:50: replace >= with < in Service<D>::dispatch_at",
+      "CaughtMutant",
+      "p11-mutation-daemon"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:3060:66: replace == with != in Service<D>::settle_session",
+      "CaughtMutant",
+      "p11-mutation-daemon-closure"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:3627:35: replace > with == in Service<D>::recall",
+      "CaughtMutant",
+      "p11-mutation-daemon-close"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:3627:35: replace > with < in Service<D>::recall",
+      "CaughtMutant",
+      "p11-mutation-daemon-close"
+    ],
+    [
+      "crates/contextdb-daemon/src/service.rs:3627:35: replace > with >= in Service<D>::recall",
+      "CaughtMutant",
+      "p11-mutation-daemon-close"
+    ]
+  ],
+  "survivor_arguments": {
+    "crates/contextdb-core/src/lib.rs:598:22: replace < with <= in Db<M, S>::settled_read": "C1",
+    "crates/contextdb-core/src/lazy.rs:440:46: replace - with + in Db<M, S>::chunk": "C2",
+    "crates/contextdb-core/src/lazy.rs:455:29: replace += with *= in Db<M, S>::chunk": "C3",
+    "crates/contextdb-core/src/lazy.rs:456:36: replace && with || in Db<M, S>::chunk": "C2",
+    "crates/contextdb-core/src/lazy.rs:467:29: replace += with *= in Db<M, S>::chunk": "C3",
+    "crates/contextdb-core/src/lazy.rs:468:36: replace && with || in Db<M, S>::chunk": "C2",
+    "crates/contextdb-core/src/lazy.rs:493:36: replace && with || in Db<M, S>::chunk": "C2",
+    "crates/contextdb-core/src/lazy.rs:493:43: replace < with <= in Db<M, S>::chunk": "C2",
+    "crates/contextdb-core/src/lazy.rs:504:29: replace += with *= in Db<M, S>::chunk": "C3",
+    "crates/contextdb-core/src/lazy.rs:505:36: replace && with || in Db<M, S>::chunk": "C2",
+    "crates/contextdb-core/src/lazy.rs:515:29: replace += with *= in Db<M, S>::chunk": "C3",
+    "crates/contextdb-core/src/lazy.rs:516:36: replace && with || in Db<M, S>::chunk": "C2",
+    "crates/contextdb-core/src/lazy.rs:550:30: replace match guard self.tables.heads[logical.index()] == r with true in Db<M, S>::chunk": "C4",
+    "crates/contextdb-core/src/lazy.rs:575:36: replace && with || in Db<M, S>::chunk": "C2",
+    "crates/contextdb-core/src/lazy.rs:575:43: replace < with <= in Db<M, S>::chunk": "C2",
+    "crates/contextdb-core/src/lazy.rs:602:9: replace Db<M, S>::counted with ()": "C5",
+    "crates/contextdb-core/src/lazy.rs:602:22: replace < with == in Db<M, S>::counted": "C5",
+    "crates/contextdb-core/src/lazy.rs:602:22: replace < with > in Db<M, S>::counted": "C5",
+    "crates/contextdb-core/src/lazy.rs:602:22: replace < with <= in Db<M, S>::counted": "C5",
+    "crates/contextdb-core/src/lazy.rs:605:21: replace += with -= in Db<M, S>::counted": "C5",
+    "crates/contextdb-core/src/lazy.rs:605:21: replace += with *= in Db<M, S>::counted": "C5",
+    "crates/contextdb-store/src/gc.rs:222:17: delete match arm Op::OpenArtifact{payload_hash, ..} in Named::frame": "S1",
+    "crates/contextdb-store/src/gc.rs:255:17: delete match arm Op::CreateLogical{content, ..} | Op::AddRevision{content, ..} in Named::frame": "S1",
+    "crates/contextdb-store/src/gc.rs:258:17: delete match arm Op::MirrorAttach{head, ..} in Named::frame": "S1",
+    "crates/contextdb-store/src/gc.rs:261:17: delete match arm Op::SetHead{new, ..} in Named::frame": "S1",
+    "crates/contextdb-store/src/gc.rs:263:17: delete match arm Op::AddRule{conclusion, incidences, ..} in Named::frame": "S1",
+    "crates/contextdb-store/src/gc.rs:271:17: delete match arm Op::Rebind{from, to, ..} in Named::frame": "S1",
+    "crates/contextdb-store/src/log.rs:671:64: replace + with * in readable_frames": "S2",
+    "crates/contextdb-store/src/store.rs:1238:52: replace < with > in Store<D>::keys_need_purge": "S3",
+    "crates/contextdb-store/src/store.rs:1501:31: replace += with *= in Store<D>::append_keys": "S4",
+    "crates/contextdb-store/src/store.rs:1621:29: replace > with >= in Store<D>::catch_up_projections": "S5",
+    "crates/contextdb-store/src/store.rs:1727:45: replace && with || in Store<D>::replace_kernel": "S6",
+    "crates/contextdb-store/src/store.rs:1797:17: delete field l0_flips from struct CommitResult expression in Store<D>::drain": "S7",
+    "crates/contextdb-store/src/store/collect.rs:32:12: delete ! in remove_leftovers": "S8",
+    "crates/contextdb-store/src/store/collect.rs:214:29: replace || with && in Store<D>::compact_packs": "S9",
+    "crates/contextdb-daemon/src/actor.rs:585:40: replace && with || in Actor<D>::run": "D1",
+    "crates/contextdb-daemon/src/actor.rs:619:43: replace && with || in Actor<D>::run": "D1",
+    "crates/contextdb-daemon/src/actor.rs:619:21: replace && with || in Actor<D>::run": "D1",
+    "crates/contextdb-daemon/src/actor.rs:681:58: replace > with == in Actor<D>::answer": "D2",
+    "crates/contextdb-daemon/src/actor.rs:681:58: replace > with < in Actor<D>::answer": "D2",
+    "crates/contextdb-daemon/src/actor.rs:681:58: replace > with >= in Actor<D>::answer": "D2",
+    "crates/contextdb-daemon/src/actor.rs:910:57: replace > with < in Actor<D>::commit": "D3",
+    "crates/contextdb-daemon/src/mirror.rs:1158:18: replace == with != in Mirror<'a, D>::payload_gone": "D4",
+    "crates/contextdb-daemon/src/service.rs:814:9: delete match arm (TxError::Unsettled, Some((_, epoch))) in read_err": "D5",
+    "crates/contextdb-daemon/src/service.rs:1605:45: replace match guard code == \"Unsettled\" with false in Service<D>::handle_unredacted": "D5"
+  },
+  "counts": {
+    "caught": 682,
+    "unviable": 147,
+    "audited_timeout": 10,
+    "waived": 45,
+    "unexplained": 0
+  },
+  "proof_policy": "Only completed runs contribute proving outcomes; partial runs retained for provenance only."
+}

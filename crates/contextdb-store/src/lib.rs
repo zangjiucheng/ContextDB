@@ -55,7 +55,10 @@ pub fn plaintext_pack_record(bytes: &[u8]) -> Vec<u8> {
 /// what they accept.
 #[doc(hidden)]
 pub fn fuzz_record_parsers(data: &[u8]) {
-    let _ = keys::parse_header(data);
+    if let Some((kind, purged, collected)) = keys::parse_header(data) {
+        let encoded = keys::header(kind, purged, collected);
+        assert_eq!(data.get(..encoded.len()), Some(encoded.as_slice()));
+    }
     for e in gc::parse(data) {
         assert_eq!(gc::parse(&gc::record(&e)), vec![e]);
     }
@@ -71,6 +74,46 @@ pub fn fuzz_record_parsers(data: &[u8]) {
             Some(n) => {
                 let pt = pack::open_sealed(&map[&hash], &hash, &n, body).expect("accepted");
                 assert_eq!(*blake3::hash(&pt).as_bytes(), hash);
+            }
+        }
+    }
+}
+
+/// Fuzz support (ADR 0019 §9 G4): format-6/7 log rows and their nested
+/// batch, result, ack and trailer decoders. Accepted rows round-trip in
+/// their own format; arbitrary nested blobs may still fail to decode.
+#[doc(hidden)]
+pub fn fuzz_log_records(data: &[u8]) {
+    use contextdb_model::Wire;
+    for format in [6, 7] {
+        if let Ok(row) = log::LogRow::decode_format(data, format) {
+            assert_eq!(row.encode_body_format(format), data);
+            if let Ok(batch) = row.batch() {
+                assert_eq!(
+                    contextdb_model::Batch::from_bytes_with(
+                        &batch.canonical_bytes(),
+                        contextdb_model::DecodeLimits::DURABLE,
+                    ),
+                    Ok(batch)
+                );
+            }
+            for result in [row.result(), row.acked()].into_iter().flatten() {
+                assert_eq!(
+                    contextdb_model::CommitResult::from_bytes_with(
+                        &result.canonical_bytes(),
+                        contextdb_model::DecodeLimits::DURABLE,
+                    ),
+                    Ok(result)
+                );
+            }
+            if let Ok(Some(trailer)) = row.trailer() {
+                assert_eq!(
+                    contextdb_model::ResultTrailer::from_bytes_with(
+                        &trailer.canonical_bytes(),
+                        contextdb_model::DecodeLimits::DURABLE,
+                    ),
+                    Ok(trailer)
+                );
             }
         }
     }

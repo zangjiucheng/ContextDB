@@ -1,6 +1,6 @@
 # ContextDB — Project Specification
 
-> Version: 1.11.2 · Date: 2026-11-26 · Status: **normative**（本文件是唯一权威 spec）
+> Version: 1.11.3 · Date: 2026-12-03 · Status: **normative**（本文件是唯一权威 spec）
 > 语言：中文为主，保留 English systems terminology
 > 取代：`docs/research/` 下的 `ContextDB_RESEARCH.md` v0.1、`IMPLEMENTATION_PLAN.md`、`PROJECT_PLAN.md`（归档为背景与证据，**不具规范性**；本文件自足，不依赖它们定义任何义务）
 
@@ -813,7 +813,7 @@ P0 → P1 → P2 → P3 → P4 → P5a → P5b ─┬→ P7 → P8
 
 ### P11 — Eager / lazy 混合维护与规模
 
-**G0 passed（2026-11-20）**：ADR 0019 r0.7 accepted；[gate 记录](docs/gates/P11.md)。这里只通过设计门，不表示实现已完成。
+**Gate P11 passed（2026-12-03）**：G0–G8 与非实现者的实施复核完成；ADR 0019 r0.7 accepted（G0，2026-11-20）；[gate 记录](docs/gates/P11.md)、[收口报告](docs/gates/P11-report.md)。保留 owner 于 2026-11-29 接受的两项偏离：G5 store settle ratio 证据不确定；G6 只有一个部署有真实 agent 读写。此次收口补齐验证与文档，不改变格式 7 / protocol 9，也不声称新的发布或部署。
 
 **目标**：在严格读取仍 fail-closed 的前提下降低维护成本，支持更大规模。
 
@@ -1453,6 +1453,12 @@ shrink 后的失败写入 `proptest-regressions/` 并升级为 golden。
 | fetch 后丢通知而读取旧 CERTIFIED | prepared durable announce+daemon ACK，启动先监听再读文件，pending/in-flight即lag；绕过hooks有默认2秒采样窗口 | P10 |
 | 团队正文或 shred 历史泄露 | Git team objects为明文，仓库读者均可见；root/其他clone/备份不在local purge保证内；需compaction、prune、各方gc；非mirror持有同正文时不自动local shred | P10 |
 | 团队管理员或host拒绝服务 | 巨大对象下载、垃圾entry、持续CAS竞争、ref删除与过期generation可能停导；移除member前赢CAS的entry仍有效；fence失败可能中止fetch | P10 文档化 |
+| 延迟传播期间消费旧的正面状态 | frontier 上的节点由 settled 判定保护；STRICT 读取与证书按 §6.4 的暂时负面聚合 fail closed；WHY、DIFF 与镜像导出超时返回 `Settling`；只有 store 能 drain，写入前强制 settle | P11 |
+| GC 后旧证书仍被误认为持有正文 | ctxd 当前持有的证书与 reader snapshot 由 K4/K5 保留；未被会话持有的旧证书不保证正文可用，历史或 pinned 读取可返回 `Collected`；证书证明版本与依赖，不保证永久保存正文 | P11 |
+| GC 被误当成敏感数据删除 | GC 是可重新写入的空间回收，不改变拓扑、op_log、状态与 digest；Git 镜像、已导出的正文、备份及副本可能保留原文；敏感删除仍使用 P9 shred 的既有边界 | P11 文档化 |
+| 回滚越过 GC 或旧二进制打开已回收的 store | 回退 head/base/规则成员须重新提供字节，否则 `MissingBlob`；doctor 截断低于 GC cutoff 需 `--force`，不恢复正文；格式 7 版本屏障先持久化，旧 reader 以 `FormatTooNew` 拒绝，降级只能恢复升级前备份 | P11 |
+| 利用回收历史伪造镜像正文 | 仅对 collected 正文从 Git 取字节，同时校验 BLAKE3 与完整 front matter；修改为 `MirrorModified`；shred 仍为 `PayloadGone`，GC generation 参与干净缓存标记 | P11 |
+| GC / compact 中断令应保留正文丢失 | K1–K5 两阶段复查；key position 区分重新写入；ledger 追加后错误即 poison，重开重做；离线 compact 校验、sync、原子 rename，并要求重放不改变 digest | P11 |
 
 **精度边界**：版本一致性 ≠ 语义真理；证明链 ≠ 来源独立性（多条 derivation 可共享同一错误证据，数量不等于置信度）；更新传播 ≠ 自动重新决策；普通 query ≠ action safety；不使用 action gate 的 client 不在保证范围内。
 
@@ -1557,6 +1563,7 @@ shrink 后的失败写入 `proptest-regressions/` 并升级为 golden。
 
 | 版本 | 日期 | 变更 |
 |---|---|---|
+| 1.11.3 | 2026-12-03 | P11 收口：G1–G4、G7、G8 与非实现者实施复核通过，完整证据见 `docs/gates/P11-report.md`；新增混合格式 PROP10、故障注入、实际 v0.4.1 降级探针、fuzz 与 mutation 收口；§10 补齐 lazy / GC / 旧证书 / 回滚 / 镜像威胁边界。保留 owner 于 2026-11-29 接受的 G5 settle ratio 不确定与 G6 单个真实使用部署偏离；G5/G6 不重新计时或伪造新测量。无运行时语义、格式或协议变更。 |
 | 1.11.2 | 2026-11-26 | 补齐 P11 G6（owner 授权维护 agent 确定）：经 ctxd 的 1M hub 级联与隔离 GC 端到端场景；至少两个本机实际部署各 ≥72 小时、跨 ≥3 个真实 agent 活动日的 lazy dogfood；同 epoch / op_log 前缀的证书、kernel 与 derived digest 对独立 eager 重放核对。定义通过条件与证据口径，不表示已执行、已部署或 G6 通过。 |
 | 1.11.1 | 2026-11-25 | P11 里程碑 1–3 实现后的澄清（非语义变更）：hook gate 与 pre-push 检查的 pull 期限 250 ms、镜像导出 30 s（owner 决定）；DIFF 与历史读在 frontier epoch 上 pull 后超时为 `Settling{epoch}`；`[maintenance]` 配置位于 `<data>/ctxd.toml`；E 定为 1,000,000 单位（O1，见 `docs/gates/P11.md`）。 |
 | 1.11.0 | 2026-11-20 | P11 G0（ADR 0019 r0.7 accepted，owner 决定 D1–D4、O1–O5）：cascade-bounded lazy 维护收窄 §P11 的逐节点选择——提交工作量超过预算 `E` 才推迟剩余部分，frontier 不持久化，settled 由有界反向 PK 搜索判定，只有 store 续做（I-L1），dry run 与 rebuild 一律 eager（SD14a、§3.4、§6.1 契约 17）；推迟的提交回复 `settling: true`，diff 在 settle 后进入 `diff_log`，`ctx_changes` 只覆盖已 settle 的 epoch（SD8.4、§6.3）；证书校验的 lazy 契约：settled 时与 eager 全字段相等，只由输入决定的结果类别与原因相同，其余为已确认结果的暂时负面聚合，永不为正面（§6.4）；op_log 格式 7（`settling` 帧、格式 6/7 混合日志、版本屏障）与 protocol 9；payload GC：keep set K1–K5、两阶段 `ctx gc --apply`、`gc/ledger` 与 kind-2 key-log 头、ledger 追加后错误即 poison、`Unavailable(Collected)`、离线 `ctx gc --compact`（§7）；回收内容上的 §6.2 Op 返回 `MissingBlob`（团队追平豁免）；E4 修订：GC 不报告 `PayloadGone`，回收正文按哈希与 front matter 校验；新错误 `Unsettled`、`Settling{epoch}`、`ProjectionsBehind`；Postgres 移出 P11；Gate P11 的 G2–G8 按 ADR 0019 §9 改写（G3 按校验契约解读、G5 初始预算）；T61、T67、T107 扩展，新增 PROP1-lazy、PROP20。实现与 G1–G8 尚未开始；安装版仍为格式 6 / protocol 8 |

@@ -437,6 +437,8 @@ keep_epochs = 10000    # keep every body the last N epochs named; at least 100
 
 **Truncation.** `ctx doctor <data dir> --truncate-before <epoch>` below the highest GC cutoff needs `--force`: at that epoch a collected payload may have been live.
 
+**Retention and rollback.** A certificate outside the sessions and handoffs held by `ctxd` does not pin its payloads forever; an old certificate can still identify a revision whose body reads `collected`. GC is space reclamation: mirrors, exports and backups can retain copies. Use `ctx shred` for sensitive deletion within its documented scope. After a commit, GC apply or compaction creates the format-7 barrier, 0.4.x refuses the store; rolling back the program requires restoring an upgrade-time backup. Truncating history does not recreate collected bytes.
+
 ### G6 checkpoints
 
 Two commands for P11 G6 evidence ([docs/gates/p11-g6/README.md](gates/p11-g6/README.md)).

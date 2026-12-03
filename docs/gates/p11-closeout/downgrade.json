@@ -1,0 +1,61 @@
+{
+  "utc": "2026-12-03T05:24:00.149058+00:00",
+  "binary_version": "ctx 0.4.1",
+  "binary_sha256": "858e7b49c8501b06ded625c45f6e1b8b6c6edf5d96e50c3f9a3326d7ca522130",
+  "cases": [
+    {
+      "case": "control",
+      "exit_code": 0,
+      "output": "epoch=2 replayed=2 snapshot=None projection_watermark=0 self_checked=2\n",
+      "before": {
+        "keys/keylog-00000001": "3b92b88559fc503b21f75e83e646a1f27d0b57c51ad99a2ff714c9dba940c81c",
+        "blobs/pack-00000001": "a7ffb4ef1aead64a54002d8ade9353671aa8eb4ce1a222dcb43eb2215a2e4c24",
+        "log/seg-00000000000000000001.log": "443660595492518c1d960605a6f0406c6dd71f52ba29c1a468943d9bb4646ce8"
+      },
+      "after": {
+        "keys/keylog-00000001": "3b92b88559fc503b21f75e83e646a1f27d0b57c51ad99a2ff714c9dba940c81c",
+        "blobs/pack-00000001": "a7ffb4ef1aead64a54002d8ade9353671aa8eb4ce1a222dcb43eb2215a2e4c24",
+        "log/seg-00000000000000000001.log": "443660595492518c1d960605a6f0406c6dd71f52ba29c1a468943d9bb4646ce8"
+      },
+      "passed": true
+    },
+    {
+      "case": "gc",
+      "exit_code": 2,
+      "output": "ctx: open: FormatTooNew(7)\n",
+      "before": {
+        "keys/keylog-00000002": "2de8427bf6a3decc2b1b6ec89f7fb0490e7e0092b82710b3f260b4c606f8f6c1",
+        "gc/ledger": "cd72d0ffabaa5feb44cc1da754eae3c2779f2e171434bc532fffb4fc0ebf59f4",
+        "blobs/pack-00000001": "fc484385cd5b536af9868e967a97a9ec987e036c80b13a1881b50947583f2a27",
+        "log/seg-00000000000000000001.log": "443660595492518c1d960605a6f0406c6dd71f52ba29c1a468943d9bb4646ce8",
+        "log/seg-00000000000000000003.log": "194ac5394c92ea05d98b89b8644fe6640db6416e8f5098033041e63be3ed7e1d"
+      },
+      "after": {
+        "keys/keylog-00000002": "2de8427bf6a3decc2b1b6ec89f7fb0490e7e0092b82710b3f260b4c606f8f6c1",
+        "gc/ledger": "cd72d0ffabaa5feb44cc1da754eae3c2779f2e171434bc532fffb4fc0ebf59f4",
+        "blobs/pack-00000001": "fc484385cd5b536af9868e967a97a9ec987e036c80b13a1881b50947583f2a27",
+        "log/seg-00000000000000000001.log": "443660595492518c1d960605a6f0406c6dd71f52ba29c1a468943d9bb4646ce8",
+        "log/seg-00000000000000000003.log": "194ac5394c92ea05d98b89b8644fe6640db6416e8f5098033041e63be3ed7e1d"
+      },
+      "passed": true
+    },
+    {
+      "case": "compact",
+      "exit_code": 2,
+      "output": "ctx: open: FormatTooNew(7)\n",
+      "before": {
+        "keys/keylog-00000001": "2d3bf30795e700057da4d50459ac180e75672d1be3b1cfa71ec79661f6f293d8",
+        "blobs/pack-00000001": "68c15a4b1b13d35c5cc61cdeac48a5f6913323073b87a956b8d6bc742bade1e1",
+        "log/seg-00000000000000000001.log": "443660595492518c1d960605a6f0406c6dd71f52ba29c1a468943d9bb4646ce8",
+        "log/seg-00000000000000000003.log": "194ac5394c92ea05d98b89b8644fe6640db6416e8f5098033041e63be3ed7e1d"
+      },
+      "after": {
+        "keys/keylog-00000001": "2d3bf30795e700057da4d50459ac180e75672d1be3b1cfa71ec79661f6f293d8",
+        "blobs/pack-00000001": "68c15a4b1b13d35c5cc61cdeac48a5f6913323073b87a956b8d6bc742bade1e1",
+        "log/seg-00000000000000000001.log": "443660595492518c1d960605a6f0406c6dd71f52ba29c1a468943d9bb4646ce8",
+        "log/seg-00000000000000000003.log": "194ac5394c92ea05d98b89b8644fe6640db6416e8f5098033041e63be3ed7e1d"
+      },
+      "passed": true
+    }
+  ]
+}

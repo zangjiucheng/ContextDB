@@ -258,6 +258,7 @@ impl History {
 fn t67_gc_keeps_k1_to_k4_collects_the_rest_and_compacts() {
     let disk = SimDisk::new();
     let mut s = open(&disk);
+    assert_eq!(s.log_reader().gc_generation().unwrap(), 0);
     let h = History::build(&mut s);
     let before = branches(&s);
     let p = plan(&s, h.cutoff);
@@ -273,6 +274,13 @@ fn t67_gc_keeps_k1_to_k4_collects_the_rest_and_compacts() {
     assert_eq!(sorted(&r.collected), collected);
     assert_eq!((r.generation, r.rechecked_out, r.now), (1, 1, Epoch(9)));
     assert_eq!(s.gc_ledger().len(), 3);
+    assert_eq!(s.log_reader().gc_generation().unwrap(), 1);
+    assert!(!s.log_reader().is_collected(&h.c("a2")));
+    assert!(!s.log_reader().is_collected(&[0xf8; 32]));
+    assert_eq!(
+        s.log_reader().read_blob(&[0xf8; 32]),
+        Payload::Unavailable(Unavailable::Missing)
+    );
     let kept = [
         "a0", "a2", "c1", "c2", "p0", "p1", "d0", "d1", "dx", "f", "doc", "m", "n",
     ];
@@ -386,6 +394,152 @@ fn t67_gc_keeps_k1_to_k4_collects_the_rest_and_compacts() {
     assert_eq!((again.segments_rewritten, again.records_dropped), (0, 0));
 }
 
+#[test]
+fn replaced_validation_metadata_remains_readable_past_the_gc_window() {
+    let disk = SimDisk::new();
+    let mut s = open(&disk);
+    let h = History::build(&mut s);
+    let source = revision(&s, &h.c("a2"));
+    let conclusion = revision(&s, &h.c("f"));
+    let rule = s
+        .commit(&Batch::new(vec![Op::AddRule {
+            conclusion: conclusion.into(),
+            incidences: vec![(source.into(), EdgeKind::Sem)],
+            enabled: true,
+        }]))
+        .unwrap()
+        .allocations
+        .new_rules[0];
+    let logical = s
+        .kernel()
+        .unwrap()
+        .branch(MAIN)
+        .unwrap()
+        .revision_logical(source)
+        .unwrap();
+    let mut metas = Vec::new();
+    for text in [
+        b"original validation".as_slice(),
+        b"replacement validation".as_slice(),
+    ] {
+        let meta = s.put_blob(text).unwrap();
+        s.commit(&Batch::new(vec![Op::RecordValidation {
+            rule: rule.into(),
+            curvec_seen: vec![(logical, source)],
+            verdict: Verdict::Verified,
+            validator: "admin".into(),
+            meta: Some(meta),
+            if_absent: false,
+        }]))
+        .unwrap();
+        metas.push((meta, text));
+    }
+    let cutoff = s.epoch();
+    collect(&mut s, cutoff, &[]);
+    for (meta, text) in &metas {
+        assert!(is(read(&s, meta), text));
+    }
+    drop(s);
+    gc::compact(disk.clone(), dir()).unwrap();
+    let reopened = open(&disk);
+    for (meta, text) in &metas {
+        assert!(is(read(&reopened, meta), text));
+    }
+}
+
+#[test]
+fn phase_two_rechecks_late_references_and_pins() {
+    let disk = SimDisk::new();
+    let mut s = open(&disk);
+    let h = History::build(&mut s);
+    let original = plan(&s, s.epoch());
+    // This retract is an input-level no-op: only the op, not net_delta,
+    // names a1. K3 must still retain it for the new log window.
+    let old = revision(&s, &h.c("a1"));
+    let result = s
+        .commit(&Batch::new(vec![Op::RetractBase { rev: old.into() }]))
+        .unwrap();
+    assert!(result.net_delta.base_flips.is_empty());
+    s.commit(&Batch::new(vec![Op::OpenArtifact {
+        ty: ArtifactType::PendingReview,
+        target: revision(&s, &h.c("f")).into(),
+        payload_hash: h.c("c0"),
+    }]))
+    .unwrap();
+    let now = s.epoch();
+    let report = s
+        .gc_apply(&original, &[h.c("p0")].into(), now, &review_meta)
+        .unwrap();
+    assert_eq!(report.collected, vec![h.c("orphan")]);
+    assert_eq!(report.rechecked_out, original.candidates.len() - 1);
+    for name in ["a1", "c0", "p0"] {
+        assert!(is(read(&s, &h.c(name)), h.bytes(name)), "{name}");
+    }
+    // Phase 1 also needs the op-only K3 reference, independent of the
+    // phase-2 check above.
+    let fresh = plan(&s, original.e0);
+    assert!(!fresh.candidates.iter().any(|c| c.content == h.c("a1")));
+}
+
+#[test]
+fn phase_two_preserves_a_new_key_position_after_collect_and_restage() {
+    let disk = SimDisk::new();
+    let mut s = open(&disk);
+    let h = History::build(&mut s);
+    let original = plan(&s, s.epoch());
+    let held = s.epoch();
+    s.gc_apply(&original, &BTreeSet::new(), held, &review_meta)
+        .unwrap();
+    s.put_blob(h.bytes("a1")).unwrap();
+    let report = s
+        .gc_apply(&original, &BTreeSet::new(), held, &review_meta)
+        .unwrap();
+    assert!(report.collected.is_empty());
+    assert_eq!(report.rechecked_out, original.candidates.len());
+    assert!(is(read(&s, &h.c("a1")), h.bytes("a1")));
+}
+
+#[test]
+fn phase_two_refuses_a_future_plan_and_a_reader_older_than_its_cutoff() {
+    for future in [false, true] {
+        let disk = SimDisk::new();
+        let mut s = open(&disk);
+        History::build(&mut s);
+        let mut p = plan(&s, s.epoch());
+        let held = if future {
+            p.e0 = Epoch(p.e0.0 + 1);
+            s.epoch()
+        } else {
+            Epoch(p.cutoff.0 - 1)
+        };
+        assert_eq!(
+            s.gc_apply(&p, &BTreeSet::new(), held, &review_meta),
+            Err(StoreError::PlanOutdated)
+        );
+        assert!(s.gc_ledger().is_empty());
+    }
+}
+
+#[test]
+fn compact_refuses_an_absent_store() {
+    let disk = SimDisk::new();
+    assert!(gc::compact(disk.clone(), dir()).is_err());
+    assert!(!disk.exists(&dir().join("log")));
+}
+
+#[test]
+fn a_key_without_an_authenticated_pack_body_is_not_a_gc_candidate() {
+    let disk = SimDisk::new();
+    let (key, _) = encrypted_payload_files(b"incomplete staged payload");
+    disk.create_dir_all(&dir().join("keys")).unwrap();
+    disk.write_new(&dir().join("keys/keylog-00000001"), &key)
+        .unwrap();
+    let s = open(&disk);
+    let hash = *blake3::hash(b"incomplete staged payload").as_bytes();
+    assert_eq!(read(&s, &hash), Payload::Unavailable(Unavailable::Missing));
+    assert!(plan(&s, Epoch(0)).candidates.is_empty());
+}
+
 /// Builds the T67 history and plans at its cutoff.
 fn setup() -> (SimDisk, Store<SimDisk>, History, GcPlan) {
     let disk = SimDisk::new();
@@ -393,6 +547,37 @@ fn setup() -> (SimDisk, Store<SimDisk>, History, GcPlan) {
     let h = History::build(&mut s);
     let p = plan(&s, h.cutoff);
     (disk, s, h, p)
+}
+
+#[test]
+fn phase_one_checks_its_kernel_epoch_and_accepts_an_older_log_prefix() {
+    let (_disk, store, h, _) = setup();
+    let log = store.log_reader();
+    let old = log.replay_kernel_to(Epoch(8)).unwrap();
+    assert!(gc::gc_plan(&old, &log, Epoch(8), h.cutoff, &review_meta).is_ok());
+    assert_eq!(
+        gc::gc_plan(&old, &log, Epoch(9), h.cutoff, &review_meta),
+        Err(StoreError::PlanOutdated)
+    );
+    assert_eq!(
+        gc::gc_plan(
+            store.kernel().unwrap(),
+            &log,
+            Epoch(9),
+            Epoch(10),
+            &review_meta
+        ),
+        Err(StoreError::PlanOutdated)
+    );
+    let mut future = Kernel::import(store.kernel().unwrap().export()).unwrap();
+    future
+        .commit(&Batch::new(vec![create("future", h.c("f"))]))
+        .unwrap();
+    assert_eq!(future.epoch(), Epoch(10));
+    assert_eq!(
+        gc::gc_plan(&future, &log, Epoch(10), h.cutoff, &review_meta),
+        Err(StoreError::PlanOutdated)
+    );
 }
 /// Which of the history's contents read `Collected`; every other one
 /// reads back.
@@ -448,8 +633,12 @@ fn a_failure_before_the_ledger_changes_nothing() {
 /// old generation or the new one.
 #[test]
 fn a_crash_after_the_ledger_reopens_to_the_same_collected_set() {
+    let runs = std::env::var("CONTEXTDB_P11_CRASH_RUNS")
+        .ok()
+        .and_then(|n| n.parse::<u64>().ok())
+        .unwrap_or(4);
     for step in [Some(0u8), Some(1), Some(2), Some(3), Some(4), None] {
-        for seed in 0..4u64 {
+        for seed in 0..runs {
             for fate in [TailFate::Torn, TailFate::ZeroFill, TailFate::OutOfOrder] {
                 let (disk, mut s, h, p) = setup();
                 let names = |d: &SimDisk| -> BTreeSet<String> {
@@ -476,6 +665,16 @@ fn a_crash_after_the_ledger_reopens_to_the_same_collected_set() {
                 for d in [durable, disk.restart()] {
                     let s = open(&d);
                     assert_eq!(collected_set(&s, &h), full(), "{step:?} {seed} {fate:?}");
+                    for name in full() {
+                        let mut record = b"CXKY".to_vec();
+                        record.extend_from_slice(&h.c(name));
+                        for (file, bytes) in files_under(&d, "keys") {
+                            assert!(
+                                !bytes.windows(record.len()).any(|w| w == record),
+                                "collected key {name} remains in {file}: {step:?}"
+                            );
+                        }
+                    }
                     drop(s);
                     // A second open has nothing left to apply.
                     let s = open(&d);
@@ -484,6 +683,88 @@ fn a_crash_after_the_ledger_reopens_to_the_same_collected_set() {
             }
         }
     }
+    eprintln!("P11 GC key rewrite: 6 steps × {runs} seeds × 3 tail fates");
+}
+
+/// G4: fail every occurrence of each durable operation during collection
+/// and offline compaction, including rename and both directory syncs.
+/// All kept bytes survive either tail outcome and a second reopen.
+#[test]
+fn collection_and_compaction_io_failures_preserve_kept_payloads() {
+    let mut injected = 0usize;
+    let steps = std::env::var("CONTEXTDB_P11_IO_STEPS")
+        .ok()
+        .and_then(|n| n.parse::<u32>().ok())
+        .unwrap_or(64);
+    assert!(
+        steps >= 8,
+        "the mutation slice must still inject real failures"
+    );
+    for compact in [false, true] {
+        for op in [
+            "append",
+            "write_new",
+            "sync",
+            "sync_dir",
+            "rename",
+            "remove",
+        ] {
+            let mut last_failure = None;
+            for nth in 0..steps {
+                let (disk, mut s, h, p) = setup();
+                let before = branches(&s);
+                if compact {
+                    s.gc_apply(&p, &BTreeSet::new(), s.epoch(), &review_meta)
+                        .unwrap();
+                }
+                disk.fail_nth(op, nth);
+                let result = if compact {
+                    drop(s);
+                    gc::compact(disk.clone(), dir()).map(|_| ())
+                } else {
+                    let r = s
+                        .gc_apply(&p, &BTreeSet::new(), s.epoch(), &review_meta)
+                        .map(|_| ());
+                    drop(s);
+                    r
+                };
+                if result.is_err() {
+                    injected += 1;
+                    last_failure = Some(nth);
+                }
+                for fate in [TailFate::Torn, TailFate::ZeroFill, TailFate::OutOfOrder] {
+                    let crashed = disk.crash(fate, nth as u64);
+                    for _ in 0..2 {
+                        let s = open(&crashed);
+                        assert_eq!(branches(&s), before, "{compact} {op} {nth} {fate:?}");
+                        for name in [
+                            "a0", "a2", "c1", "c2", "p1", "d0", "d1", "dx", "f", "doc", "m", "n",
+                        ] {
+                            assert!(
+                                is(read(&s, &h.c(name)), h.bytes(name)),
+                                "kept {name}: {compact} {op} {nth} {fate:?}"
+                            );
+                        }
+                        let actual = collected_set(&s, &h);
+                        assert!(actual.is_subset(&full()));
+                        if compact {
+                            assert_eq!(actual, full());
+                        }
+                    }
+                }
+            }
+            if steps >= 64 {
+                assert!(
+                    last_failure.is_none_or(|n| n < steps - 4),
+                    "increase injection bound: {op}"
+                );
+            }
+        }
+    }
+    assert!(injected > 0);
+    eprintln!(
+        "P11 GC/compact: {steps} positions per op, {injected} I/O failures, 3 tail fates, 2 opens each"
+    );
 }
 
 /// The ledger's own sync fails after a complete append: poisoned, and a

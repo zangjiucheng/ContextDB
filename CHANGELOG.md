@@ -1,12 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- **Gate P11 closed (2026-12-03; SPEC v1.11.3).** macOS/Linux build checks, gate-count properties, mixed format-6/7 recovery, mutation, fuzz, crash injection and the real v0.4.1 downgrade probe passed. The non-implementing review, threat model and scenario/dogfood report are recorded in the [closeout report](docs/gates/P11-report.md). The owner's G5 inconclusive settle-ratio acceptance and G6 single real-use deployment exception remain explicit. This is verification/documentation closeout; the v0.5.0 runtime, format 7 and protocol 9 are unchanged.
+
 ## 0.5.0 — 2026-11-29
 
 Lazy maintenance, payload GC and the Antigravity harness.
 
 **Upgrade (one way).** This release has IPC protocol 9 and op_log format 7. Install the four binaries together, then restart `ctxd` and the agent sessions. The first commit after the upgrade starts a format-7 segment, and from then on 0.4.x refuses the store, so back up `.contextdb/db` before upgrading if you might roll back. Format-6 segments are kept as they are; there is no migration step.
 
-**Gate status.** P11 has not passed its gate. G0, G5 and G6 have passed; G5 and G6 by owner decision, see below. G1–G4, G7 and G8 are still open: the fuzz targets and kill points for format 7 and the GC ledger, the v0.4.1 downgrade golden, mutation coverage of the P11 code, the threat model and an independent implementation review ([gate](docs/gates/P11.md)).
+**Gate status at release.** P11 shipped with G1–G4, G7 and G8 open; G0, G5 and G6 had passed, G5 and G6 by owner decision. The remaining gate layers closed on 2026-12-03 ([report](docs/gates/P11-report.md)).
 
 - **Antigravity (`agy`) is a fourth harness** (ADR 0020).
   - `ctx setup --harness agy` writes a native plugin to `.agents/plugins/contextdb/`; `--harness all` now includes it. The plugin holds `plugin.json`, `mcp_config.json` with `ctx-mcp`, and `hooks.json` with `ctx-hook agy <event>`.

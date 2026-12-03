@@ -114,6 +114,33 @@ fn dump(dir: &Path) -> Vec<String> {
 fn changes(s: &Store<StdDisk>) -> ChangePage {
     s.changes(MAIN, Epoch(0), PAGE).unwrap()
 }
+
+#[test]
+fn repair_frame_listing_resynchronizes_and_distinguishes_an_empty_tail() {
+    let dir = tmp("repair-frames");
+    let mut s = open(&dir, None);
+    let batch = create(&mut s, "record");
+    s.commit(&batch).unwrap();
+    let row = s.log_reader().read_row(Epoch(1)).unwrap();
+    for format in [6, 7] {
+        let frame = log::frame_format(&row, format).0;
+        assert_eq!(log::readable_frames(&[], 0, format), (Vec::new(), false));
+        let (rows, unreadable) = log::readable_frames(&frame, 0, format);
+        assert_eq!(rows.len(), 1);
+        assert!(!unreadable);
+        let mut damaged = vec![0; 11];
+        damaged.extend_from_slice(&frame);
+        damaged.extend_from_slice(&[0; 7]);
+        damaged.extend_from_slice(&frame);
+        damaged.push(0);
+        let (rows, unreadable) = log::readable_frames(&damaged, 0, format);
+        assert!(unreadable);
+        assert_eq!(rows.len(), 2);
+        assert!(rows.iter().all(|r| r.epoch == Epoch(1)));
+    }
+    drop(s);
+    std::fs::remove_dir_all(dir).unwrap();
+}
 /// An eager store given `batches` after the hub: what a lazy store must
 /// equal once it settles.
 fn eager(name: &str, batches: &[Batch]) -> (PathBuf, Store<StdDisk>) {
@@ -143,6 +170,25 @@ fn lazy_ack_persists_the_ack_and_settles_to_the_eager_state() {
     let acked = s.commit(&toggle(false)).unwrap();
     let e = acked.epoch;
     assert_eq!(s.frontier_epoch(), Some(e));
+    assert_eq!(s.lazy(), Some(small()));
+    let kernel = s.kernel().unwrap();
+    assert_eq!(kernel.frontier(), Some((MAIN, e)));
+    assert_eq!(kernel.branch(MAIN).unwrap().frontier_epoch(), Some(e));
+    let view = kernel.branch(MAIN).unwrap();
+    assert!(view.settled(RevisionId(1)));
+    assert!(!view.settled(RevisionId((N - 1) as u32)));
+    assert_eq!(view.cursor(), view.db().cursor());
+    assert!(view.cursor().is_some());
+    for r in [
+        RevisionId(0),
+        RevisionId((N - 1) as u32),
+        RevisionId(u32::MAX),
+    ] {
+        assert_eq!(view.rank(r), view.db().rank(r));
+    }
+    let signature = kernel.frontier_signature().unwrap();
+    assert_ne!(signature, [0; 32]);
+    assert_eq!(kernel.clone().frontier_signature(), Some(signature));
     assert!(acked.l0_flips.is_empty() && acked.status_diff.is_empty());
     assert_eq!(
         acked,
@@ -168,7 +214,13 @@ fn lazy_ack_persists_the_ack_and_settles_to_the_eager_state() {
     assert!(s.take_settled());
     assert!(!s.take_settled());
     assert_eq!(s.frontier_epoch(), None);
+    assert_eq!(s.kernel().unwrap().frontier_signature(), None);
+    assert_eq!(
+        s.kernel().unwrap().branch(MAIN).unwrap().frontier_epoch(),
+        None
+    );
     assert_eq!(s.projection_watermark(), e);
+    assert_eq!(s.kernel().unwrap().branch(MAIN).unwrap().cursor(), None);
     assert_eq!(changes(&s), changes(&eager_store));
     assert_eq!(dump(&dir), dump(&eager_dir));
     // The frame keeps what was acknowledged.
@@ -312,6 +364,139 @@ fn a_format_6_segment_after_a_format_7_one_is_refused() {
             fault: log::FrameFault::SegmentHeader,
         })
     ));
+}
+
+#[test]
+fn individually_wrong_segment_epoch_or_previous_checksum_is_refused() {
+    for wrong_epoch in [false, true] {
+        let dir = tmp(if wrong_epoch {
+            "segment-epoch"
+        } else {
+            "segment-checksum"
+        });
+        let mut s = open(&dir, None);
+        let batch = create(&mut s, "a");
+        s.commit(&batch).unwrap();
+        let sum = s.checksum_at(Epoch(1)).unwrap();
+        drop(s);
+        let header = log::segment_header_with(
+            &log::OP_LOG,
+            if wrong_epoch { 3 } else { 2 },
+            if wrong_epoch { sum } else { [9; 32] },
+            7,
+        );
+        std::fs::write(dir.join("log").join(log::segment_name(Epoch(2))), header).unwrap();
+        assert!(matches!(
+            Store::open(StdDisk::default(), &dir, &options(&dir, None)),
+            Err(StoreError::ChainBroken {
+                epoch: Epoch(2),
+                fault: log::FrameFault::SegmentHeader
+            })
+        ));
+    }
+}
+
+#[test]
+fn replay_compares_the_result_and_trailer_independently() {
+    for wrong_result in [false, true] {
+        let dir = tmp(if wrong_result {
+            "wrong-result"
+        } else {
+            "wrong-trailer"
+        });
+        let mut s = open(&dir, None);
+        let batch = create(&mut s, "a");
+        s.commit(&batch).unwrap();
+        let mut row = s.read_row(Epoch(1)).unwrap();
+        let mut result = row.result().unwrap();
+        let mut trailer = row.trailer().unwrap().unwrap();
+        if wrong_result {
+            result.allocations.new_logicals.clear();
+        } else {
+            trailer.branch = BranchId(7);
+        }
+        row.result_blob = log::encode_result(&result, &trailer);
+        row.acked_result = None;
+        drop(s);
+        let mut bytes = log::segment_header(Epoch(1), log::GENESIS);
+        bytes.extend(log::frame(&row).0);
+        std::fs::write(dir.join("log").join(log::segment_name(Epoch(1))), bytes).unwrap();
+        assert!(matches!(
+            Store::open(StdDisk::default(), &dir, &options(&dir, None)),
+            Err(StoreError::ReplayDivergence { epoch: Epoch(1) })
+        ));
+    }
+}
+
+#[test]
+fn change_pages_keep_whole_epochs_and_report_the_last_page_exactly() {
+    let dir = tmp("change-pages");
+    let mut s = open(&dir, None);
+    let mut ops = Vec::new();
+    for key in ["a", "b", "c"] {
+        ops.extend(create(&mut s, key).ops);
+    }
+    s.commit(&Batch::new(ops)).unwrap();
+    let ChangePage::Rows {
+        rows,
+        reached,
+        more,
+    } = s.changes(MAIN, Epoch(0), 1).unwrap()
+    else {
+        panic!("missing first epoch")
+    };
+    assert_eq!((rows.len(), reached, more), (3, Epoch(1), false));
+    let next = create(&mut s, "d");
+    s.commit(&next).unwrap();
+    let ChangePage::Rows {
+        rows,
+        reached,
+        more,
+    } = s.changes(MAIN, Epoch(0), 1).unwrap()
+    else {
+        panic!("missing first page")
+    };
+    assert_eq!((rows.len(), reached, more), (3, Epoch(1), true));
+    let ChangePage::Rows {
+        rows,
+        reached,
+        more,
+    } = s.changes(MAIN, Epoch(1), 1).unwrap()
+    else {
+        panic!("missing last page")
+    };
+    assert_eq!((rows.len(), reached, more), (1, Epoch(2), false));
+    let ChangePage::Rows {
+        rows,
+        reached,
+        more,
+    } = s.changes(MAIN, Epoch(2), 1).unwrap()
+    else {
+        panic!("missing empty page")
+    };
+    assert_eq!((rows.len(), reached, more), (0, Epoch(2), false));
+    assert!(matches!(
+        s.changes(MAIN, Epoch(3), 1),
+        Ok(ChangePage::Truncated { earliest: Epoch(2) })
+    ));
+}
+
+#[test]
+fn commit_preparation_can_verify_the_genesis_checksum() {
+    let dir = tmp("prepare-genesis");
+    let mut s = open(&dir, None);
+    let batch = create(&mut s, "a");
+    let write = Write {
+        batch,
+        client_hash: None,
+    };
+    let mut called = false;
+    let result = s.commit_group_with(&[write], &mut |_, _, checksum, batch| {
+        called = true;
+        assert_eq!(checksum(Epoch(0)), Some(log::GENESIS));
+        Ok(batch.clone())
+    });
+    assert!(called && result[0].is_ok());
 }
 
 #[test]

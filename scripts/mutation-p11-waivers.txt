@@ -1,0 +1,47 @@
+# P11-specific exact survivor waivers. Arguments: docs/gates/p11-g3-mutation.md.
+# Match normalized path and description, never all mutations of a function.
+crates/contextdb\-core/src/lib\.rs:\ replace\ <\ with\ <=\ in\ Db<M,\ S>::settled_read  # C1: docs/gates/p11-g3-mutation.md
+crates/contextdb\-core/src/lazy\.rs:\ replace\ \-\ with\ \+\ in\ Db<M,\ S>::chunk  # C2: docs/gates/p11-g3-mutation.md
+crates/contextdb\-core/src/lazy\.rs:\ replace\ \+=\ with\ \*=\ in\ Db<M,\ S>::chunk  # C3: docs/gates/p11-g3-mutation.md
+crates/contextdb\-core/src/lazy\.rs:\ replace\ \&\&\ with\ \|\|\ in\ Db<M,\ S>::chunk  # C2: docs/gates/p11-g3-mutation.md
+crates/contextdb\-core/src/lazy\.rs:\ replace\ \+=\ with\ \*=\ in\ Db<M,\ S>::chunk  # C3: docs/gates/p11-g3-mutation.md
+crates/contextdb\-core/src/lazy\.rs:\ replace\ \&\&\ with\ \|\|\ in\ Db<M,\ S>::chunk  # C2: docs/gates/p11-g3-mutation.md
+crates/contextdb\-core/src/lazy\.rs:\ replace\ \&\&\ with\ \|\|\ in\ Db<M,\ S>::chunk  # C2: docs/gates/p11-g3-mutation.md
+crates/contextdb\-core/src/lazy\.rs:\ replace\ <\ with\ <=\ in\ Db<M,\ S>::chunk  # C2: docs/gates/p11-g3-mutation.md
+crates/contextdb\-core/src/lazy\.rs:\ replace\ \+=\ with\ \*=\ in\ Db<M,\ S>::chunk  # C3: docs/gates/p11-g3-mutation.md
+crates/contextdb\-core/src/lazy\.rs:\ replace\ \&\&\ with\ \|\|\ in\ Db<M,\ S>::chunk  # C2: docs/gates/p11-g3-mutation.md
+crates/contextdb\-core/src/lazy\.rs:\ replace\ \+=\ with\ \*=\ in\ Db<M,\ S>::chunk  # C3: docs/gates/p11-g3-mutation.md
+crates/contextdb\-core/src/lazy\.rs:\ replace\ \&\&\ with\ \|\|\ in\ Db<M,\ S>::chunk  # C2: docs/gates/p11-g3-mutation.md
+crates/contextdb\-core/src/lazy\.rs:\ replace\ match\ guard\ self\.tables\.heads\[logical\.index\(\)\]\ ==\ r\ with\ true\ in\ Db<M,\ S>::chunk  # C4: docs/gates/p11-g3-mutation.md
+crates/contextdb\-core/src/lazy\.rs:\ replace\ \&\&\ with\ \|\|\ in\ Db<M,\ S>::chunk  # C2: docs/gates/p11-g3-mutation.md
+crates/contextdb\-core/src/lazy\.rs:\ replace\ <\ with\ <=\ in\ Db<M,\ S>::chunk  # C2: docs/gates/p11-g3-mutation.md
+crates/contextdb\-core/src/lazy\.rs:\ replace\ Db<M,\ S>::counted\ with\ \(\)  # C5: docs/gates/p11-g3-mutation.md
+crates/contextdb\-core/src/lazy\.rs:\ replace\ <\ with\ ==\ in\ Db<M,\ S>::counted  # C5: docs/gates/p11-g3-mutation.md
+crates/contextdb\-core/src/lazy\.rs:\ replace\ <\ with\ >\ in\ Db<M,\ S>::counted  # C5: docs/gates/p11-g3-mutation.md
+crates/contextdb\-core/src/lazy\.rs:\ replace\ <\ with\ <=\ in\ Db<M,\ S>::counted  # C5: docs/gates/p11-g3-mutation.md
+crates/contextdb\-core/src/lazy\.rs:\ replace\ \+=\ with\ \-=\ in\ Db<M,\ S>::counted  # C5: docs/gates/p11-g3-mutation.md
+crates/contextdb\-core/src/lazy\.rs:\ replace\ \+=\ with\ \*=\ in\ Db<M,\ S>::counted  # C5: docs/gates/p11-g3-mutation.md
+crates/contextdb\-store/src/gc\.rs:\ delete\ match\ arm\ Op::OpenArtifact\{payload_hash,\ \.\.\}\ in\ Named::frame  # S1: docs/gates/p11-g3-mutation.md
+crates/contextdb\-store/src/gc\.rs:\ delete\ match\ arm\ Op::CreateLogical\{content,\ \.\.\}\ \|\ Op::AddRevision\{content,\ \.\.\}\ in\ Named::frame  # S1: docs/gates/p11-g3-mutation.md
+crates/contextdb\-store/src/gc\.rs:\ delete\ match\ arm\ Op::MirrorAttach\{head,\ \.\.\}\ in\ Named::frame  # S1: docs/gates/p11-g3-mutation.md
+crates/contextdb\-store/src/gc\.rs:\ delete\ match\ arm\ Op::SetHead\{new,\ \.\.\}\ in\ Named::frame  # S1: docs/gates/p11-g3-mutation.md
+crates/contextdb\-store/src/gc\.rs:\ delete\ match\ arm\ Op::AddRule\{conclusion,\ incidences,\ \.\.\}\ in\ Named::frame  # S1: docs/gates/p11-g3-mutation.md
+crates/contextdb\-store/src/gc\.rs:\ delete\ match\ arm\ Op::Rebind\{from,\ to,\ \.\.\}\ in\ Named::frame  # S1: docs/gates/p11-g3-mutation.md
+crates/contextdb\-store/src/log\.rs:\ replace\ \+\ with\ \*\ in\ readable_frames  # S2: docs/gates/p11-g3-mutation.md
+crates/contextdb\-store/src/store\.rs:\ replace\ <\ with\ >\ in\ Store<D>::keys_need_purge  # S3: docs/gates/p11-g3-mutation.md
+crates/contextdb\-store/src/store\.rs:\ replace\ \+=\ with\ \*=\ in\ Store<D>::append_keys  # S4: docs/gates/p11-g3-mutation.md
+crates/contextdb\-store/src/store\.rs:\ replace\ >\ with\ >=\ in\ Store<D>::catch_up_projections  # S5: docs/gates/p11-g3-mutation.md
+crates/contextdb\-store/src/store\.rs:\ replace\ \&\&\ with\ \|\|\ in\ Store<D>::replace_kernel  # S6: docs/gates/p11-g3-mutation.md
+crates/contextdb\-store/src/store\.rs:\ delete\ field\ l0_flips\ from\ struct\ CommitResult\ expression\ in\ Store<D>::drain  # S7: docs/gates/p11-g3-mutation.md
+crates/contextdb\-store/src/store/collect\.rs:\ delete\ !\ in\ remove_leftovers  # S8: docs/gates/p11-g3-mutation.md
+crates/contextdb\-store/src/store/collect\.rs:\ replace\ \|\|\ with\ \&\&\ in\ Store<D>::compact_packs  # S9: docs/gates/p11-g3-mutation.md
+crates/contextdb\-daemon/src/actor\.rs:\ replace\ \&\&\ with\ \|\|\ in\ Actor<D>::run  # D1: docs/gates/p11-g3-mutation.md
+crates/contextdb\-daemon/src/actor\.rs:\ replace\ \&\&\ with\ \|\|\ in\ Actor<D>::run  # D1: docs/gates/p11-g3-mutation.md
+crates/contextdb\-daemon/src/actor\.rs:\ replace\ \&\&\ with\ \|\|\ in\ Actor<D>::run  # D1: docs/gates/p11-g3-mutation.md
+crates/contextdb\-daemon/src/actor\.rs:\ replace\ >\ with\ ==\ in\ Actor<D>::answer  # D2: docs/gates/p11-g3-mutation.md
+crates/contextdb\-daemon/src/actor\.rs:\ replace\ >\ with\ <\ in\ Actor<D>::answer  # D2: docs/gates/p11-g3-mutation.md
+crates/contextdb\-daemon/src/actor\.rs:\ replace\ >\ with\ >=\ in\ Actor<D>::answer  # D2: docs/gates/p11-g3-mutation.md
+crates/contextdb\-daemon/src/actor\.rs:\ replace\ >\ with\ <\ in\ Actor<D>::commit  # D3: docs/gates/p11-g3-mutation.md
+crates/contextdb\-daemon/src/mirror\.rs:\ replace\ ==\ with\ !=\ in\ Mirror<'a,\ D>::payload_gone  # D4: docs/gates/p11-g3-mutation.md
+crates/contextdb\-daemon/src/service\.rs:\ delete\ match\ arm\ \(TxError::Unsettled,\ Some\(\(_,\ epoch\)\)\)\ in\ read_err  # D5: docs/gates/p11-g3-mutation.md
+crates/contextdb\-daemon/src/service\.rs:\ replace\ match\ guard\ code\ ==\ "Unsettled"\ with\ false\ in\ Service<D>::handle_unredacted  # D5: docs/gates/p11-g3-mutation.md

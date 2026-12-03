@@ -1,7 +1,7 @@
 //! P11 milestone-1 goldens (ADR 0019 §9 G2): slice boundaries, settledness
 //! of unrelated nodes and the chain S bound, P-1 through a Sem head, and
 //! I-L1's refusal of kernel entries with a frontier.
-use contextdb_core::{Budget, CHUNK, Db, Drain, SEARCH, summarize};
+use contextdb_core::{Budget, CHUNK, CommitStats, Counting, Db, Drain, SEARCH, summarize};
 use contextdb_model::*;
 
 fn create(key: &str, content: u8, base: bool) -> Op {
@@ -64,6 +64,7 @@ fn a_hub_cascade_pauses_in_fan_out_and_leaves_unrelated_nodes_settled() {
     // R5: seeding, then E units plus at most one chunk (and one node's
     // witness scan, which is not counted).
     let seeding = 2; // the hub's push and its walk seed
+    assert!(db.frontier_units().unwrap() >= seeding + 3);
     assert!(db.frontier_units().unwrap() <= seeding + 3 + 2 + 2);
     assert!(db.settled(unrelated));
     assert_eq!(summary(&db, unrelated), Summary::Certified);
@@ -93,6 +94,202 @@ fn a_hub_cascade_pauses_in_fan_out_and_leaves_unrelated_nodes_settled() {
             Summary::Stale(StaleReason::Unsupported)
         );
     }
+}
+
+#[test]
+fn rank_covers_existing_revisions_and_refuses_unknown_ones() {
+    let db = hub(4);
+    let hub_rank = db.rank(RevisionId(0)).unwrap();
+    for r in 1..=4 {
+        assert!(db.rank(RevisionId(r)).unwrap() > hub_rank);
+    }
+    assert!(db.rank(RevisionId(5)).is_some()); // unrelated base
+    assert_eq!(db.rank(RevisionId(6)), None);
+    assert_eq!(db.rank(RevisionId(u32::MAX)), None);
+    assert_eq!(
+        db.verify_counting_sample(&[RevisionId(0), RevisionId(5)]),
+        Ok(())
+    );
+    assert_eq!(
+        db.verify_counting_sample(&[RevisionId(6)]),
+        Err(RevisionId(6))
+    );
+}
+
+#[test]
+fn an_unsettled_anchor_reports_structural_unknown_before_observation_lag() {
+    let mut db = Db::default();
+    let mut batch = Batch::new(vec![Op::CreateLogical {
+        origin: Origin::Local,
+        key: "code:repo/file".into(),
+        kind: RecordKind::CodeAnchor,
+        scope_lane: "code:repo".into(),
+        content: [9; 32],
+        adopt_as_base: true,
+    }]);
+    batch.channel = Channel::Observer;
+    db.commit_lazy(&batch, Budget { units: 1, chunk: 1 })
+        .unwrap();
+    assert!(!db.settled(RevisionId(0)));
+    let live = std::collections::BTreeMap::new();
+    assert_eq!(
+        db.summary_at(RevisionId(0), &live).unwrap(),
+        Summary::Pending(PendingReason::StructuralUnknown)
+    );
+    db.drain(Drain::Full).unwrap();
+    assert_eq!(
+        db.summary_at(RevisionId(0), &live).unwrap(),
+        Summary::Pending(PendingReason::ObservationLag)
+    );
+}
+
+#[test]
+fn digests_and_frontier_diagnostics_distinguish_state_and_progress() {
+    let mut db = hub(20);
+    let before = (db.digest(), db.derived_digest());
+    let mut eager = db.clone();
+    eager.commit(&retract(0)).unwrap();
+    db.commit_lazy(&retract(0), Budget { units: 1, chunk: 1 })
+        .unwrap();
+    let mut seen = std::collections::BTreeSet::new();
+    let mut previous_cursor = 0;
+    let mut units = 0;
+    while db.has_frontier() {
+        for r in (0..db.revision_count() as u32).map(RevisionId) {
+            if db.settled(r) {
+                assert_eq!(db.node(r).unwrap(), eager.node(r).unwrap(), "settled {r:?}");
+            }
+        }
+        let cursor = db.cursor().unwrap();
+        assert!(cursor >= previous_cursor);
+        assert!((0..db.revision_count() as u32).any(|r| db.rank(RevisionId(r)) == Some(cursor)));
+        previous_cursor = cursor;
+        let current = db.frontier_units().unwrap();
+        assert!(current > units);
+        units = current;
+        let signature = db.frontier_signature().unwrap();
+        assert_ne!(signature, [0; 32]);
+        assert!(
+            seen.insert(signature),
+            "a progressing frontier must have a different signature"
+        );
+        assert_eq!(db.clone().frontier_signature(), Some(signature));
+        let budget = [1, 5, 13][seen.len() % 3];
+        db.drain(Drain::Units(budget));
+        if let Some(after) = db.frontier_units() {
+            assert!(after - current >= budget);
+            assert!(
+                after - current <= budget + 1 + 8,
+                "fan-out overran a slice: {}",
+                after - current
+            );
+        }
+    }
+    assert!(previous_cursor > 1);
+    assert_eq!(db.cursor(), None);
+    assert_eq!(db.frontier_units(), None);
+    assert_eq!(db.frontier_signature(), None);
+    assert_ne!(db.digest(), before.0);
+    assert_ne!(db.derived_digest(), before.1);
+}
+
+#[test]
+fn cascade_work_unit_goldens() {
+    use contextdb_testkit::{Shape, shape};
+    // ADR §3.2's pop/push/mark/drain unit model, pinned on small fixed
+    // graphs. Comparing lazy with eager alone cannot detect a shared
+    // under-count which would invalidate the acknowledgement budget.
+    for (kind, expected) in [
+        (Shape::Hub, 277),
+        (Shape::Chain, 303),
+        (Shape::MultiSupport { p_alt: 0.3 }, 452),
+    ] {
+        let mut db = Db::<Counting, CommitStats>::new();
+        for b in shape(kind, 24, 42).batches {
+            db.commit(&b).unwrap();
+        }
+        for on in [false, true] {
+            let batch = Batch::new(vec![if on {
+                Op::AssertBase {
+                    rev: RevisionId(0).into(),
+                }
+            } else {
+                Op::RetractBase {
+                    rev: RevisionId(0).into(),
+                }
+            }]);
+            db.commit(&batch).unwrap();
+            assert_eq!(db.stats().units, expected, "{kind:?}, on={on}");
+        }
+    }
+}
+
+#[test]
+fn a_wide_fan_in_respects_every_drain_budget() {
+    wide_fan_in(false);
+    wide_fan_in(true);
+}
+
+fn wide_fan_in(alternatives: bool) {
+    const PREMISES: u16 = 64;
+    let mut db = Db::<Counting, CommitStats>::new();
+    let mut ops: Vec<Op> = (0..PREMISES)
+        .map(|n| create(&format!("base-{n}"), 0, true))
+        .collect();
+    ops.push(create("conclusion", 0, false));
+    let rules: Vec<Vec<_>> = if alternatives {
+        (0..PREMISES)
+            .map(|n| vec![(RevRef::New(n), EdgeKind::Pin)])
+            .collect()
+    } else {
+        vec![
+            (0..PREMISES)
+                .map(|n| (RevRef::New(n), EdgeKind::Pin))
+                .collect(),
+        ]
+    };
+    for incidences in rules {
+        ops.push(Op::AddRule {
+            conclusion: RevRef::New(PREMISES),
+            incidences,
+            enabled: true,
+        });
+    }
+    db.commit(&Batch::new(ops)).unwrap();
+    let mut eager = db.clone();
+    let retract = Batch::new(
+        (0..u32::from(PREMISES))
+            .map(|r| Op::RetractBase {
+                rev: RevisionId(r).into(),
+            })
+            .collect(),
+    );
+    eager.commit(&retract).unwrap();
+    db.commit_lazy(&retract, Budget { units: 1, chunk: 2 })
+        .unwrap();
+    let mut slices = 0;
+    while let Some(before) = db.frontier_units() {
+        let budget = [1, 13, 5, 64][slices % 4];
+        let done = db.drain(Drain::Units(budget));
+        let after = db.frontier_units().unwrap_or(db.stats().units);
+        assert!(after >= before);
+        if db.has_frontier() {
+            assert!(after - before >= budget);
+        }
+        assert!(
+            after - before <= budget + 2 + 8,
+            "one fan-in slice ran {} units",
+            after - before
+        );
+        slices += 1;
+        assert!(slices < 4096, "every slice must make progress");
+        if done.is_some() {
+            break;
+        }
+    }
+    assert!(slices > 5);
+    assert_eq!(db.digest(), eager.digest());
+    assert_eq!(db.stats(), eager.stats());
 }
 
 #[test]

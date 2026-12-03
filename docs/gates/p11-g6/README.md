@@ -1,8 +1,10 @@
 # P11 G6 tools
 
-This directory will hold the raw evidence for P11 gate G6 (see the G6
-section of [P11.md](../P11.md)). The tools below produce that evidence.
-This file records no run and claims no pass.
+This directory holds the retained scenario evidence and dogfood checkpoint
+summaries for P11 G6. The owner accepted G6 on 2026-11-29, including the
+single real-use deployment exception. See the [report](../p11-g6-report.md)
+and the historical timeline in [P11.md](../P11.md). The tools below
+describe how that evidence is produced.
 
 - **A, the scenario:** `p11_g6` (`crates/contextdb-bench/src/bin/p11_g6.rs`)
   starts the real release `ctxd` on an isolated data directory and talks to it

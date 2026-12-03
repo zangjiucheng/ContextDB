@@ -68,6 +68,32 @@ fn code(r: &Response) -> &str {
         _ => "ok",
     }
 }
+
+#[test]
+fn checkpoints_require_the_admin_channel_even_for_the_store_owner() {
+    let dir = temp("checkpoint-channel");
+    let daemon = start(&dir);
+    for channel in [Channel::Agent, Channel::Observer] {
+        let response = call(
+            &daemon,
+            Identity {
+                channel,
+                principal: PrincipalId::STORE_OWNER,
+            },
+            Request::Checkpoint { live_pos: None },
+        );
+        assert_eq!(
+            code(&response),
+            "ChannelRestricted",
+            "{channel:?}: {response:?}"
+        );
+    }
+    let response = call(&daemon, ADMIN, Request::Checkpoint { live_pos: None });
+    assert!(
+        matches!(response, Response::Checkpoint { .. }),
+        "{response:?}"
+    );
+}
 fn session(d: &Daemon) -> SessionId {
     match call(
         d,

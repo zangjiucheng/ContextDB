@@ -1075,3 +1075,29 @@ fn expect_certificate(
     });
     Ok(extended)
 }
+
+#[cfg(all(test, not(loom)))]
+impl<D: Durability + Clone> ActorHandle<D> {
+    /// A controlled queue for tests of the read-side pull policy. The
+    /// published snapshot and generation stay those of the real actor.
+    pub(crate) fn with_test_mailbox(&self, capacity: usize) -> (Self, mpsc::Receiver<Message>) {
+        let (tx, rx) = mpsc::sync_channel(capacity);
+        let mut handle = self.clone();
+        handle.tx = tx;
+        (handle, rx)
+    }
+    pub(crate) fn with_test_snapshot(&self, kernel: Kernel) -> Self {
+        let mut handle = self.clone();
+        let old = self.snapshot();
+        let epoch = kernel.epoch();
+        handle.published = Arc::new(Published::new(Snapshot {
+            epoch,
+            kernel,
+            log: old.log.clone(),
+            key_purged: old.key_purged,
+            generation: old.generation,
+            _hold: self.held.hold(epoch),
+        }));
+        handle
+    }
+}

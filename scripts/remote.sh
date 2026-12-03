@@ -55,8 +55,14 @@ case ${1:-} in
     need_toolchain
     sync_tree
     cmd=$(printf '%q ' "$@")
+    # Quote the whole inner program as one shell argument. Wrapping $cmd
+    # in literal single quotes breaks when an argument itself has a quote
+    # (for example a Rust lifetime in a mutation filter).
+    printf -v program '%s; status=$?; printf "%%s\n" "$status" > %q; exit "$status"' \
+      "$cmd" "$dir/logs/$name.rc"
+    printf -v quoted_program '%q' "$program"
     remote "cd $dir/src && rm -f $dir/logs/$name.rc && $env && \
-      nohup nice -n 10 bash -c '$cmd; echo \$? > $dir/logs/$name.rc' \
+      nohup nice -n 10 bash -c $quoted_program \
       > $dir/logs/$name.log 2>&1 < /dev/null & echo started $name"
     ;;
   status)

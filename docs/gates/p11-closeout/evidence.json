@@ -1,0 +1,248 @@
+{
+  "base_commit": "89aefae8c2a64cce38135a6e7f28c16ef724a1bc",
+  "executed_utc_date": "2026-12-03",
+  "executor": "Codex /root (non-implementer of P11 runtime)",
+  "local_check": {
+    "command": [
+      "bash",
+      "scripts/check.sh"
+    ],
+    "head": "89aefae8c2a64cce38135a6e7f28c16ef724a1bc",
+    "started_utc": "2026-12-03T05:24:37Z",
+    "outside_sandbox": true,
+    "env": {
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "CARGO_INCREMENTAL": "0",
+      "CARGO_BUILD_JOBS": "6",
+      "CONTEXTDB_SYMBOL_SEEDS": "1000"
+    },
+    "exit_code": 0,
+    "ended_utc": "2026-12-03T05:47:22Z"
+  },
+  "checks": [
+    {
+      "raw_log": "results/p11-closeout/local-check.log",
+      "sha256": "3ef7c3fbc46351eae553897793d348e758b62da3f96f2460e56bca375c62f141",
+      "exit_code": 0,
+      "rust_test_executions_passed": 1005,
+      "rust_ignored": 3
+    },
+    {
+      "raw_log": "results/p11-closeout/logs/p11-check.log",
+      "sha256": "e71ec76bc4b96041643b9fd5ed6d16ca517a24aabbfa723fafbfb3823d5ced99",
+      "exit_code": 0,
+      "rust_test_executions_passed": 1004,
+      "rust_ignored": 3
+    },
+    {
+      "raw_log": "results/p11-closeout/logs/p11-regression.log",
+      "sha256": "aaa0d3214262063471b5e58bbd9547e0432a98c4d0fbc6851a622ec483e3e577",
+      "exit_code": 0,
+      "rust_test_executions_passed": 859,
+      "rust_ignored": 6
+    },
+    {
+      "raw_log": "results/p11-closeout/logs/p11-properties.log",
+      "sha256": "f15ec822f55b7082d6ba008eedae5eaac4d0a80bff980988d35e6f8cbef7ed0f",
+      "exit_code": 0,
+      "rust_test_executions_passed": 17,
+      "rust_ignored": 0
+    },
+    {
+      "raw_log": "results/p11-closeout/logs/p11-mixed-prop10.log",
+      "sha256": "7e80fb86f0d3d4850b8fa378f504d8ab3ad20805cd4124e80f2d15f9b16f5ece",
+      "exit_code": 0,
+      "rust_test_executions_passed": 2,
+      "rust_ignored": 0
+    },
+    {
+      "raw_log": "results/p11-closeout/logs/p11-g4.log",
+      "sha256": "828bca1fdb2231d4b64f3a8b645106cab8889090d92b744a83d94221b3bd990a",
+      "exit_code": 0,
+      "rust_test_executions_passed": 10,
+      "rust_ignored": 0
+    },
+    {
+      "raw_log": "results/p11-closeout/logs/p11-g4-final.log",
+      "sha256": "719a77d23d856cc4d2680e97ba60c5cf9c5912aaa64a9550d28b66bff35c89da",
+      "exit_code": 0,
+      "rust_test_executions_passed": 15,
+      "rust_ignored": 0
+    }
+  ],
+  "properties": {
+    "PROP1_lazy": {
+      "seeds": 10000,
+      "commits": 120000,
+      "deferred": 38335,
+      "drain_slices": 71188,
+      "rank_drains": 17909,
+      "unsettled_reads": 194073
+    },
+    "P11_validate": {
+      "seeds": 10000,
+      "rule1": 601953,
+      "rule2": 49432,
+      "rule3": 54060,
+      "D_unsettled": 103492,
+      "issued": 39486,
+      "slices": 383937
+    },
+    "PROP20": {
+      "seeds": 10000,
+      "collections": 50042,
+      "collected": 16527,
+      "restaged": 2577,
+      "multi_branch": 8946
+    },
+    "PROP10_mixed": {
+      "seeds": 10000,
+      "multi_branch": 9332,
+      "snapshots": 5000,
+      "deferred": 10000
+    }
+  },
+  "fuzz": [
+    {
+      "target": "store_log",
+      "seconds": 3616,
+      "executions": 1646572691,
+      "coverage": 3445,
+      "features": 11055,
+      "corpus": 2216,
+      "oom": 0,
+      "timeout": 0,
+      "crash": 0,
+      "exit_code": 0,
+      "raw_log": "results/p11-closeout/fuzz/store_log.log",
+      "sha256": "9a39999edf2c78be5425cd2733a01029487a52362b62a3cdf9036b332f00988b"
+    },
+    {
+      "target": "store_records",
+      "seconds": 3613,
+      "executions": 122572784,
+      "coverage": 750,
+      "features": 4804,
+      "corpus": 423,
+      "oom": 0,
+      "timeout": 0,
+      "crash": 0,
+      "exit_code": 0,
+      "raw_log": "results/p11-closeout/fuzz/store_records.log",
+      "sha256": "b0e7e703e24b2822f8a229f50313751dc0da2a3fe32b3ae0789e61cfdca557cf"
+    }
+  ],
+  "source_manifest": "source.json",
+  "source_sha256": "325684221c69675432c303a721fe18c81453d4436c1de57e29b23ea5caf12da0",
+  "mutation": {
+    "report": "../p11-g3-mutation.md",
+    "details": "mutation.json",
+    "initial_mutants": 884,
+    "caught": 682,
+    "unviable": 147,
+    "audited_timeout": 10,
+    "waived": 45,
+    "unexplained": 0
+  },
+  "fault_injection": {
+    "deferred_points": 6,
+    "runs_per_point_and_tail": 1000,
+    "deferred_tail_models": 4,
+    "deferred_cases": 24000,
+    "key_rewrite_steps": 6,
+    "key_rewrite_runs_per_tail": 1000,
+    "key_rewrite_tail_models": 3,
+    "key_rewrite_cases": 18000,
+    "io_occurrence_positions_per_operation": 64,
+    "actual_io_errors": 30,
+    "io_tail_models": 3,
+    "reopens_per_error": 2
+  },
+  "known_decisions": {
+    "G5": "Owner accepted inconclusive store settle ratio, 2026-11-29",
+    "G6": "Owner accepted one real-use deployment, 2026-11-29; no new window claimed"
+  },
+  "final_delta_checks": [
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--check"
+      ],
+      "started_utc": "2026-12-03T14:06:23.284282+00:00",
+      "ended_utc": "2026-12-03T14:06:24.796930+00:00",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "started_utc": "2026-12-03T14:06:24.796996+00:00",
+      "ended_utc": "2026-12-03T14:06:30.390266+00:00",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "-p",
+        "contextdb-core",
+        "-p",
+        "contextdb-store",
+        "-p",
+        "contextdb-daemon",
+        "-p",
+        "contextdb-testkit",
+        "--lib",
+        "--test",
+        "p11_lazy_goldens",
+        "--test",
+        "p11_store",
+        "--test",
+        "p11_gc",
+        "--test",
+        "p11_crash",
+        "--test",
+        "p11_reads",
+        "--test",
+        "p6_prop10"
+      ],
+      "started_utc": "2026-12-03T14:06:30.390353+00:00",
+      "ended_utc": "2026-12-03T14:08:14.364771+00:00",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_*.py"
+      ],
+      "started_utc": "2026-12-03T14:08:14.364997+00:00",
+      "ended_utc": "2026-12-03T14:08:16.438768+00:00",
+      "exit_code": 0
+    }
+  ],
+  "final_delta_summary": {
+    "rust_test_executions_passed": 127,
+    "python_tests": 23,
+    "exit_code": 0,
+    "raw_log": "results/p11-closeout/final-delta.log",
+    "sha256": "51070a1cf822708e41cc283531af7718b77c3b3f749908d1de3cc2d9422a54dd"
+  }
+}

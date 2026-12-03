@@ -288,6 +288,36 @@ fn s13_rows_an_unsettled_dependent_reads_pending_and_an_unrelated_record_certifi
     assert_eq!(error(&r).map(|(c, _)| c), Some("NotCertified"));
 }
 
+/// A configured positive wait must actually pull, rather than turning
+/// every certified read into the zero-wait advisory path.
+#[test]
+fn certified_reads_pull_a_restored_head_within_the_configured_wait() {
+    let _serial = serial();
+    let d = start("certified-pull", Some(PULL_MS));
+    let dep = hub(&d);
+    let s = session(&d);
+    let mut observed = 0;
+    for _ in 0..ROUNDS {
+        retract(&d);
+        settled(actor(&d));
+        toggle(&d, true);
+        let snap = actor(&d).snapshot();
+        let view = snap.view(MAIN);
+        let l = view.logical_by_key(&dep).unwrap();
+        observed += usize::from(!view.settled(view.head(l).unwrap()));
+        drop(snap);
+        let response = read(&d, s, &dep, Mode::Certified);
+        let Response::Read { item, .. } = response else {
+            panic!("the positive read budget must finish this pull: {response:?}")
+        };
+        assert_eq!(item.summary, Summary::Certified);
+        if observed > 0 {
+            break;
+        }
+    }
+    assert!(observed > 0, "the test never observed a frontier");
+}
+
 /// T61 through `ctx_check` with `read_settle_ms = 0`: a certificate whose
 /// required entry is unsettled is never valid. The hook gate's check has
 /// its own deadline, pulls and answers the eager verdict.
