@@ -11,7 +11,7 @@ When several agents (Claude Code, Codex, OpenCode, Antigravity (`agy`) and their
 
 - **Specification**: [`SPEC.md`](SPEC.md) (v1.11.3, the only normative document; written mainly in Chinese with English systems terminology)
 - **Documentation site**: <https://zangjiucheng.github.io/ContextDB/>
-- **Release**: [v0.5.0](https://github.com/zangjiucheng/ContextDB/releases/tag/v0.5.0) (2026-11-29): lazy maintenance, payload GC and the Antigravity harness; a one-way store upgrade from 0.4.x, see [CHANGELOG](CHANGELOG.md)
+- **Release**: [v0.5.1](https://github.com/zangjiucheng/ContextDB/releases/tag/v0.5.1) (2026-12-22), a drop-in fix release over [v0.5.0](https://github.com/zangjiucheng/ContextDB/releases/tag/v0.5.0) (2026-11-29: lazy maintenance, payload GC and the Antigravity harness; a one-way store upgrade from 0.4.x); see [CHANGELOG](CHANGELOG.md)
 - **Status**: P0–P11 have passed their gates; P11 closed on 2026-12-03 with its recorded owner-accepted G5/G6 exceptions; see [Phases and status](#phases-and-status)
 - **Harnesses**: Claude Code, Codex CLI, OpenCode 2.0 and Antigravity (`agy`), through MCP tools and hooks
 

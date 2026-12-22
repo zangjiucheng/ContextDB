@@ -1,10 +1,16 @@
 # Changelog
 
-## Unreleased
+## 0.5.1 — 2026-12-22
+
+Fixes for hooks in submodules, `ctx service restart` after an upgrade, and `ctxd.log` diagnostics.
+
+**Upgrade (drop-in from 0.5.0).** IPC protocol 9 and op_log format 7 are unchanged, so no store is touched and 0.5.0 can still open it. Install the four binaries together, then `ctx service restart <dir>` for each store. Use the 0.5.1 `ctx` for that restart: the 0.5.0 `ctx service restart` leaves an upgraded `ctxd` killed on macOS; with 0.5.0's `ctx`, run `ctx setup --project <repo>` instead. Restart agent sessions to pick up the new `ctx-mcp`.
 
 - **`ctx service restart` works after an upgrade on macOS.** It used `launchctl kickstart`, but launchd keeps the code requirement of the binary it loaded, so an upgraded `ctxd` was killed at start (`OS_REASON_CODESIGNING`) while the command still printed `restarted`. It now loads the job again (waiting for the old one to go, which also fixes a `Bootstrap failed: 5: Input/output error` race in `ctx setup`) and fails unless the new `ctxd` is serving.
 - **`ctx-hook` uses a submodule's own store.** In a submodule set up with `ctx setup --project <submodule>`, the hook used the superproject's store while MCP used the submodule's, so briefings, gating and drift read the wrong store. A submodule whose checkout holds `.contextdb/db` or `.contextdb/dir.wire` now resolves to its own store; one without keeps the superproject's. Cached roots written by earlier versions are resolved again once.
 - **`ctxd.log` is useful for diagnosing `unavailable` and stalls.** Every line starts with a UTC time. `ctxd` logs a start line (version, pid, data directory, protocol, lazy on/off), a stop line with its reason, and one line per request that is refused with `Busy`, ends in `Timeout`, or takes at least 250 ms: method, outcome, duration and epoch, never payloads, keys or queries. The `listening` lines now start with the time too.
+- **`ctx --help`** describes `ctx changes` and `ctx mirror status` correctly and lists the `ctx anchors` commands.
+- **Dependencies.** serde_json 1.0.157 for RUSTSEC-2026-0649 (a `RawValue` deserialized from a `Map` skipped validation). ContextDB does not enable `raw_value`, so it was not exposed.
 - **Gate P11 closed (2026-12-03; SPEC v1.11.3).** macOS/Linux build checks, gate-count properties, mixed format-6/7 recovery, mutation, fuzz, crash injection and the real v0.4.1 downgrade probe passed. The non-implementing review, threat model and scenario/dogfood report are recorded in the [closeout report](docs/gates/P11-report.md). The owner's G5 inconclusive settle-ratio acceptance and G6 single real-use deployment exception remain explicit. This is verification/documentation closeout; the v0.5.0 runtime, format 7 and protocol 9 are unchanged.
 
 ## 0.5.0 — 2026-11-29
