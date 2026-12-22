@@ -58,6 +58,8 @@ Usage (via a running ctxd, admin socket):
   ctx conflicts resolve <dir> <artifact>... [--note T] [--branch B]
                                        contradictions and validator reviews (SD20)
   ctx changes <dir> [--since E] [--branch B] [--scope S] [--max N] [--follow]
+                                       status changes per epoch (P7); --follow waits
+                                       for new epochs and keeps printing
   ctx gc <dir> [--apply] [--keep-epochs N]
                                        payload GC: report what would be collected (dry
                                        run), or collect it with --apply; keeps what the
@@ -85,11 +87,24 @@ Usage (via a running ctxd, admin socket):
   ctx mirror proposals <dir> [--branch B] [--project <repo>]
                                        hand edits of the mirror as supersede proposals
   ctx mirror status <dir> [--project <repo>] | prune <dir> --older-than <days>d
-                                       status changes per epoch (P7); --follow waits
-                                       for new epochs and keeps printing
+                                       mirror refs, cached tips and backup refs; prune
+                                       deletes backup refs older than <days>
   ctx validators status|reload|check <dir> | retry <dir> <job-key>|--failed
                                        P7 validator jobs (<dir>/validators.toml;
                                        check runs each validator on a probe task)
+
+Code anchors (P5a/P5b; <repo> is the repository's worktree root):
+  ctx anchors add <dir> <repo> <path>[#<symbol>]...
+                                       register files or symbols as code anchors
+  ctx anchors scan|watch|status <dir> <repo>
+                                       observe registered files (once, continuously)
+                                       or show their state
+  ctx anchors hooks <dir> <repo> install [--pre-push] | uninstall
+                                       git hooks: scan after commit, checkout and
+                                       merge; --pre-push also gates pushes
+  ctx anchors symbols <repo> <path>    list a file's symbols and their keys
+  ctx anchors migrate <dir> <repo>     after a normaliser upgrade
+  ctx anchors repair-announce <dir>    after fixing what made an announce fail
 
 Hooks and gating (P4, ADR 0010):
   ctx check <dir> (--session HEX | --harness H --key K) [--agent A] [--strict]
