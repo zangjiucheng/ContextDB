@@ -84,7 +84,9 @@ ctx setup                          # Claude Code and Codex by default; --harness
 
 Then approve the project MCP server the next time Claude Code starts, trust the new hooks with `/hooks` in Codex, restart OpenCode in the project, or start a new Antigravity (`agy`) session in the project. Agents read what they rely on with `ctx_recall` / `ctx_read` and record decisions with `ctx_record`; `ctx ui .contextdb/db` opens a read-only viewer at <http://127.0.0.1:7787/>.
 
-What `ctx setup` changes, upgrading, uninstalling and multi-user mode: [Getting started](docs/GETTING_STARTED.md).
+A Git submodule set up with `ctx setup --project <submodule>` gets its own store, used by both its hooks and its MCP server. If a hook reports `unavailable`, `<data>/ctxd.log` shows when `ctxd` restarted and which requests were refused, timed out or slow. `ctx --help` lists every command.
+
+What `ctx setup` changes, upgrading, uninstalling, troubleshooting and multi-user mode: [Getting started](docs/GETTING_STARTED.md).
 
 **Upgrading from 0.4.x is one way.** 0.5.0 uses IPC protocol 9 and op_log format 7. Back up the store with `ctxd` stopped before upgrading, then install all four binaries together and restart `ctxd` and the agent sessions. A commit, GC apply or compaction can introduce the format-7 barrier; once it exists, 0.4.x refuses the store. Program rollback requires the earlier backup.
 

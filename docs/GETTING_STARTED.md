@@ -25,7 +25,7 @@ ctx setup                          # Claude Code and Codex by default; --harness
 - installs the hooks for each harness (`.claude/settings.local.json`, `.codex/hooks.json`, the OpenCode plugin `.opencode/plugins/contextdb/`, and the Antigravity plugin `.agents/plugins/contextdb/hooks.json`) with the default gating mode `warn`;
 - keeps the files it writes out of Git, since they hold machine-specific paths: untracked ones are added to `.git/info/exclude`, and a tracked one (e.g. a team `.mcp.json`) gets a warning. Commit `.contextdb/gating.toml` and `.contextdb/policy.toml` to share gating and policy.
 
-Then follow the prompts: approve the project MCP server the next time Claude Code starts, open `/hooks` in Codex to trust the new hooks, restart OpenCode in the project so it loads the plugin, or start a new Antigravity (`agy`) session in the project. Re-running `ctx setup` is idempotent. `ctx service status <dir>` shows the service and `ctxd`; `ctx service uninstall <dir>` removes the service (after a deliberate `ctx shutdown`, the service does not restart `ctxd`).
+Then follow the prompts: approve the project MCP server the next time Claude Code starts, open `/hooks` in Codex to trust the new hooks, restart OpenCode in the project so it loads the plugin, or start a new Antigravity (`agy`) session in the project. Re-running `ctx setup` is idempotent. In a Git submodule, run `ctx setup --project <submodule>` to give it its own store; its hooks and MCP server then both use that store. A submodule without one shares the superproject's. `ctx service status <dir>` shows the service and `ctxd`; `ctx service uninstall <dir>` removes the service (after a deliberate `ctx shutdown`, the service does not restart `ctxd`).
 
 Once connected, agents read the decisions they rely on with `ctx_recall` / `ctx_read` (certified mode) and record decisions and plans with `ctx_record` (with `deps`; a refused dep says which one and what to send instead). When PreToolUse finds that context the agent read is out of date, it adds an explanation without blocking; switch to `enforce` once the false-alarm rate is low enough (see [Hooks and action gating](REFERENCE.md#hooks-and-action-gating-p4)). Other common commands:
 
@@ -36,6 +36,8 @@ ctx ui .contextdb/db                                          # read-only contex
 ```
 
 **Upgrade**: stop `ctxd` and back up `.contextdb/db` first if you might roll back (skip the `run/` directory, which holds sockets). Run the install command again, then `ctx service restart <dir>` (or `ctx shutdown <dir>` followed by `ctx setup`). Install all four binaries from the same build and restart the agent sessions; a protocol mismatch is rejected explicitly. Upgrading from 0.4.x to 0.5.0 is one way: a commit, GC apply or compaction can create the op_log format-7 barrier, after which 0.4.x refuses the store. Downgrading the program requires restoring the earlier backup; truncating history does not restore collected bodies.
+
+**When a hook says `unavailable`**: `ctx gate-report P4 <dir>` counts how often it happened, and `<data>/ctxd.log` says why. Every line has a UTC time. A `ctxd: start` line marks a restart, and a `ctxd: request … outcome=Busy`, `outcome=Timeout` or slow (≥ 250 ms) request line marks an overloaded or stalled daemon ([Log](REFERENCE.md#daemon-and-mcp-p3)).
 
 **Uninstall**: in each repository run `ctx service uninstall <dir>` and `ctx hooks uninstall --harness … --project …`, then `bash install.sh --uninstall`.
 
