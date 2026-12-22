@@ -990,7 +990,7 @@ impl<D: Durability + Clone + 'static> Service<D> {
         if !self.purge_pending(&self.actor.snapshot()).is_empty()
             && let Err(e) = self.purge()
         {
-            eprintln!("ctxd: purge after a team shred (retried later): {e}");
+            crate::ctxd_log!("ctxd: purge after a team shred (retried later): {e}");
         }
     }
     /// Shred epochs above the lowest mark of the key log and the
@@ -3103,7 +3103,7 @@ impl<D: Durability + Clone + 'static> Service<D> {
         match self.actor.write(blobs, batch) {
             Ok(Ok(Acked { result, settling })) => {
                 if sets_access && let Err(v) = self.apply_access() {
-                    eprintln!("ctxd: access document committed but not applied: {v:?}");
+                    crate::ctxd_log!("ctxd: access document committed but not applied: {v:?}");
                 }
                 Response::Committed { result, settling }
             }

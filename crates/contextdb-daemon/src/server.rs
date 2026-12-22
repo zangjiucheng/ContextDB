@@ -146,6 +146,14 @@ impl Daemon {
         };
         let config = crate::config::Config::load(&dir).map_err(StartError::Config)?;
         let maintenance = config.maintenance;
+        crate::ctxd_log!(
+            "ctxd: start version={} pid={} data={} protocol={} lazy={}",
+            env!("CARGO_PKG_VERSION"),
+            std::process::id(),
+            dir.display(),
+            proto::PROTOCOL_VERSION,
+            if maintenance.lazy { "on" } else { "off" }
+        );
         let open = OpenOptions {
             projections: ProjectionFile::Path(dir.join(contextdb_store::PROJECTIONS_FILE)),
             lazy: maintenance.budget(),
@@ -157,7 +165,7 @@ impl Daemon {
         // P10: joined teams live on the actor (ADR 0018 §7.1).
         let (teams, team_errors) = crate::team::open_all(&dir);
         for e in team_errors {
-            eprintln!("ctxd: team not opened (its reads lag): {e}");
+            crate::ctxd_log!("ctxd: team not opened (its reads lag): {e}");
         }
         let mut actor = actor::spawn_with_teams(store, teams)?;
         actor.read_settle = maintenance.read_settle;
@@ -203,22 +211,22 @@ impl Daemon {
         {
             Ok(lines) => {
                 for l in lines {
-                    eprintln!("ctxd: team {l}");
+                    crate::ctxd_log!("ctxd: team {l}");
                 }
             }
-            Err(e) => eprintln!("ctxd: team import at start: {e:?}"),
+            Err(e) => crate::ctxd_log!("ctxd: team import at start: {e:?}"),
         }
         // Shreds whose purge did not complete before the last stop are
         // purged again, before any request is served (ADR 0017 §8.4).
         match service.purge() {
-            Ok(s) if !s.complete() => eprintln!("ctxd: shred purge pending: {s:?}"),
+            Ok(s) if !s.complete() => crate::ctxd_log!("ctxd: shred purge pending: {s:?}"),
             Ok(_) => {}
-            Err(e) => eprintln!("ctxd: shred purge failed (retried at the next start): {e}"),
+            Err(e) => crate::ctxd_log!("ctxd: shred purge failed (retried at the next start): {e}"),
         }
         // Likewise payloads collected by GC whose projection purge did not
         // complete (ADR 0019 §5.2 step 4).
         if let Err(e) = service.gc_purge() {
-            eprintln!("ctxd: GC purge failed (retried at the next start): {e}");
+            crate::ctxd_log!("ctxd: GC purge failed (retried at the next start): {e}");
         }
         let uid = nix::unistd::getuid().as_raw();
         let run = lease::socket_dir(&dir, uid);
@@ -448,10 +456,18 @@ impl Daemon {
     }
     /// Stops accepting, removes sockets and the lease, stops the actor.
     pub fn stop(&self) {
-        self.stop.store(true, Ordering::Release);
+        let requested = self.stop.swap(true, Ordering::AcqRel);
         if self.cleaned.swap(true, Ordering::AcqRel) {
             return;
         }
+        crate::ctxd_log!(
+            "ctxd: stop reason={}",
+            if requested {
+                "shutdown-request"
+            } else {
+                "in-process-stop"
+            }
+        );
         // Validator jobs, then session events, then the store and its lock
         // (review finding 5).
         if let Some(s) = self.service.validators.get() {
@@ -607,12 +623,27 @@ fn serve(
             return;
         }
         let shutdown = matches!(request, Request::Shutdown) && identity.channel == Channel::Admin;
+        let method = request.name();
+        let long_poll = matches!(request, Request::Changes { wait_ms, .. } if wait_ms > 0);
+        let started = std::time::Instant::now();
         let envelope = service.handle(identity, request);
-        let ok = !matches!(envelope.response, Response::Error { .. });
-        if proto::write_response(&mut stream, &envelope).is_err() {
+        let written = proto::write_response(&mut stream, &envelope);
+        let line = crate::log::Request {
+            method,
+            outcome: match &envelope.response {
+                Response::Error { code, .. } => code,
+                _ => "ok",
+            },
+            elapsed: started.elapsed(),
+            epoch: envelope.epoch.0,
+        };
+        if line.due(long_poll, crate::log::slow_request()) {
+            crate::ctxd_log!("{line}");
+        }
+        if written.is_err() {
             return;
         }
-        if shutdown && ok {
+        if shutdown && line.outcome == "ok" {
             stop.store(true, Ordering::Release);
             return;
         }

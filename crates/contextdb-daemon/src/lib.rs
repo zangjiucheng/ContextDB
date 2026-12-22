@@ -21,6 +21,9 @@ pub mod index_health;
 pub mod jobs;
 #[cfg(not(loom))]
 pub mod lease;
+/// `ctxd`'s log lines: timestamps, start, stop, slow and rejected requests.
+#[cfg(not(loom))]
+pub mod log;
 /// P8 G4 crash points (ADR 0016 §10): with `CTX_P8_CRASH=<name>` in a
 /// debug build the process aborts there (no destructors, as SIGKILL).
 /// Compiled out of release builds.

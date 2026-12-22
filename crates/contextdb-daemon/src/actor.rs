@@ -750,7 +750,7 @@ impl<D: Durability + Clone> Actor<D> {
                             team::shred_step(&mut w, &todo, &notes).map_err(|e| (MAIN, e))?;
                         let r = contextdb_team::catchup::catch_up_all(&mut w, team, h).map(|_| ());
                         if !kept.is_empty() {
-                            eprintln!(
+                            crate::ctxd_log!(
                                 "ctxd: team {}: {} shredded content(s) kept: local data holds them",
                                 contextdb_team::commit::hex(&team),
                                 kept.len()

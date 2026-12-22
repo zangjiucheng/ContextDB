@@ -149,7 +149,7 @@ impl<D: Durability + Clone + 'static> Service<D> {
                     report.purged = match self.gc_purge() {
                         Ok(()) => true,
                         Err(e) => {
-                            eprintln!("ctxd: GC purge of projections (retried at start): {e}");
+                            crate::ctxd_log!("ctxd: GC purge of projections (retried at start): {e}");
                             false
                         }
                     };

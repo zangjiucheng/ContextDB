@@ -3,6 +3,7 @@
 ## Unreleased
 
 - **`ctx-hook` uses a submodule's own store.** In a submodule set up with `ctx setup --project <submodule>`, the hook used the superproject's store while MCP used the submodule's, so briefings, gating and drift read the wrong store. A submodule whose checkout holds `.contextdb/db` or `.contextdb/dir.wire` now resolves to its own store; one without keeps the superproject's. Cached roots written by earlier versions are resolved again once.
+- **`ctxd.log` is useful for diagnosing `unavailable` and stalls.** Every line starts with a UTC time. `ctxd` logs a start line (version, pid, data directory, protocol, lazy on/off), a stop line with its reason, and one line per request that is refused with `Busy`, ends in `Timeout`, or takes at least 250 ms: method, outcome, duration and epoch, never payloads, keys or queries. The `listening` lines now start with the time too.
 - **Gate P11 closed (2026-12-03; SPEC v1.11.3).** macOS/Linux build checks, gate-count properties, mixed format-6/7 recovery, mutation, fuzz, crash injection and the real v0.4.1 downgrade probe passed. The non-implementing review, threat model and scenario/dogfood report are recorded in the [closeout report](docs/gates/P11-report.md). The owner's G5 inconclusive settle-ratio acceptance and G6 single real-use deployment exception remain explicit. This is verification/documentation closeout; the v0.5.0 runtime, format 7 and protocol 9 are unchanged.
 
 ## 0.5.0 — 2026-11-29

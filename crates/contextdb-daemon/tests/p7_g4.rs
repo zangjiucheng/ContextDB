@@ -61,7 +61,7 @@ fn spawn(dir: &Path, crash: Option<&str>) -> (Child, PathBuf) {
     let mut admin = None;
     for line in out.lines() {
         let line = line.unwrap();
-        if let Some(p) = line.strip_prefix("listening ")
+        if let Some((_, p)) = line.split_once(" listening ")
             && p.ends_with("admin.sock")
         {
             admin = Some(PathBuf::from(p));

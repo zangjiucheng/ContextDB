@@ -331,7 +331,7 @@ pub fn import(j: &mut Joined, live: &LiveMap, catch_up: &mut CatchUp<'_>) -> Str
     if let Err(e) =
         contextdb_team::publish::reconcile(&j.store, &mut j.queue, &j.cfg.member, &repo, requeue)
     {
-        eprintln!("ctxd: team {}: reconcile: {e}", hex(&team));
+        crate::ctxd_log!("ctxd: team {}: reconcile: {e}", hex(&team));
     }
     // The position reads compare with. With a `Compact` pending (§8.6) no
     // ref is watched: entries appended to the terminal generation are
@@ -1013,7 +1013,7 @@ pub fn resolve_announces(store: &TeamStore, repo: &Repo, live: &LiveMap) {
         return;
     }
     if let Err(e) = forget_announces(dir, &resolved) {
-        eprintln!("ctxd: team {}: announce file: {e}", hex(&team));
+        crate::ctxd_log!("ctxd: team {}: announce file: {e}", hex(&team));
     }
     let mut l = live.lock().expect("team live");
     if let Some(e) = l.get_mut(&team) {

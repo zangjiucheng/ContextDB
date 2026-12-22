@@ -2,8 +2,12 @@
 //! directory (ADR 0008). `--multi-user` lets the committed access document
 //! map other uids (ADR 0017 §3); without it nobody but the store owner is
 //! served, whatever the document says.
-use contextdb_daemon::server::{Daemon, Options, StartError};
-use std::{path::PathBuf, process::ExitCode};
+use contextdb_daemon::{
+    ctxd_log,
+    log::Stamp,
+    server::{Daemon, Options, StartError},
+};
+use std::{path::PathBuf, process::ExitCode, time::SystemTime};
 
 fn main() -> ExitCode {
     contextdb_proto::fsguard::private_umask();
@@ -30,14 +34,14 @@ fn main() -> ExitCode {
     match Daemon::start(&dir, &options) {
         Ok(daemon) => {
             for s in &daemon.sockets {
-                println!("listening {}", s.display());
+                println!("{} listening {}", Stamp(SystemTime::now()), s.display());
             }
             daemon.wait();
             daemon.stop();
             ExitCode::SUCCESS
         }
         Err(StartError::Store(contextdb_store::StoreError::MigrationIncomplete { step })) => {
-            eprintln!(
+            ctxd_log!(
                 "ctxd: {} is mid-migration (MigrationIncomplete {{ step: {step} }}); \
                  run `ctx migrate {}` again",
                 dir.display(),
@@ -46,15 +50,15 @@ fn main() -> ExitCode {
             ExitCode::from(2)
         }
         Err(StartError::Config(reason)) => {
-            eprintln!("ctxd: {reason}");
+            ctxd_log!("ctxd: {reason}");
             ExitCode::from(2)
         }
         Err(StartError::Locked) => {
-            eprintln!("ctxd: another ctxd already serves {}", dir.display());
+            ctxd_log!("ctxd: another ctxd already serves {}", dir.display());
             ExitCode::from(3)
         }
         Err(e) => {
-            eprintln!("ctxd: {e:?}");
+            ctxd_log!("ctxd: {e:?}");
             ExitCode::from(2)
         }
     }

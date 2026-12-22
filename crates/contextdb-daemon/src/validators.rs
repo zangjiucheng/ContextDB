@@ -326,7 +326,7 @@ impl<D: Durability + Clone + 'static> Scheduler<D> {
                 .spawn(move || {
                     while !me.stop.load(Ordering::Acquire) {
                         if let Err(e) = me.discover_once() {
-                            eprintln!("ctxd: job discovery: {e}");
+                            crate::ctxd_log!("ctxd: job discovery: {e}");
                         }
                         let seen = me.wake_count();
                         me.wait(seen, DISCOVERY_POLL);
@@ -349,7 +349,7 @@ impl<D: Durability + Clone + 'static> Scheduler<D> {
                                 Ok(Some(_)) => {}
                                 Ok(None) => me.wait(seen, IDLE),
                                 Err(e) => {
-                                    eprintln!("ctxd: validator worker: {e}");
+                                    crate::ctxd_log!("ctxd: validator worker: {e}");
                                     me.wait(seen, IDLE);
                                 }
                             }
