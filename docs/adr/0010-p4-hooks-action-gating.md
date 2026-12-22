@@ -140,7 +140,7 @@ ToolClass = Edit | Write | Notebook | Patch | Shell | Other(String)
 
 **Repository root.**
 - The root is the **main worktree root**, `dirname(git rev-parse --path-format=absolute --git-common-dir)`. Worktrees of one repository therefore share one data directory and one path space.
-- Inside a submodule, where `--show-superproject-working-tree` is non-empty, the root is the superproject's main worktree root instead.
+- Inside a submodule, where `--show-superproject-working-tree` is non-empty, the root is the superproject's main worktree root instead, unless the submodule's checkout holds its own store (`.contextdb/db` or `.contextdb/dir.wire`, as `ctx setup --project <submodule>` makes). Then the root is the submodule's top level, the same store its MCP server uses.
 
 **Paths.**
 - Paths are made repository-relative.

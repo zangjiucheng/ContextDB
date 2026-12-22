@@ -106,8 +106,9 @@ fn line(bytes: Vec<u8>) -> String {
 /// Where a working directory lives in its repository (ADR 0010 §3.2).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Roots {
-    /// The main worktree root (the superproject's, inside a submodule):
-    /// locates the data directory and names the repository.
+    /// The main worktree root (the superproject's, inside a submodule
+    /// without its own store): locates the data directory and names the
+    /// repository.
     pub main: PathBuf,
     /// This checkout's top level (a linked worktree's, or the submodule's):
     /// the base of action paths and where git runs (review M2).
@@ -135,6 +136,12 @@ pub fn repo_roots(cwd: &Path) -> Option<Roots> {
     };
     let top = PathBuf::from(top);
     if let Some(sp) = superproject.filter(|s| !s.is_empty()) {
+        if owns_store(&top) {
+            return Some(Roots {
+                main: top.clone(),
+                top,
+            });
+        }
         let outer = repo_roots(Path::new(sp))?;
         return Some(Roots {
             main: outer.main,
@@ -147,6 +154,13 @@ pub fn repo_roots(cwd: &Path) -> Option<Roots> {
         _ => top.clone(),
     };
     Some(Roots { main, top })
+}
+/// Whether a checkout top holds its own store (`ctx setup --project <top>`
+/// made it): `.contextdb/db` or `.contextdb/dir.wire`. A committed
+/// `.contextdb/gating.toml` alone is no store.
+fn owns_store(top: &Path) -> bool {
+    let dot = top.join(".contextdb");
+    dot.join("db").is_dir() || dot.join("dir.wire").is_file()
 }
 /// The per-user cache directory for repository roots.
 fn cache_dir() -> PathBuf {
@@ -173,24 +187,38 @@ fn still_innermost(cwd: &Path, top: &Path) -> bool {
 /// [`repo_roots`], cached per working directory: `git rev-parse` costs
 /// ~15 ms, more than the rest of a PreToolUse hook (ADR 0010 G5).
 pub fn repo_roots_cached(cwd: &Path) -> Option<Roots> {
-    let dir = cache_dir();
+    roots_cached_in(&cache_dir(), cwd)
+}
+/// The cache entry for `cwd` under `dir`.
+fn cache_file(dir: &Path, cwd: &Path) -> PathBuf {
     let key = blake3::hash(cwd.as_os_str().as_encoded_bytes()).to_hex();
-    let file = dir.join(&key[..32]);
+    dir.join(&key[..32])
+}
+fn roots_cached_in(dir: &Path, cwd: &Path) -> Option<Roots> {
+    let file = cache_file(dir, cwd);
+    // An entry is `main\ntop\nowned`, `owned` being whether `top` held a
+    // store when written. A store set up or removed since can change `main`,
+    // so the entry is resolved again, as is one without `owned` (older).
     if let Ok(text) = std::fs::read_to_string(&file)
-        && let Some((main, top)) = text.split_once('\n')
+        && let [main, top, owned] = text.lines().collect::<Vec<_>>()[..]
     {
-        let roots = Roots {
-            main: PathBuf::from(main),
-            top: PathBuf::from(top.trim_end()),
-        };
-        if still_innermost(cwd, &roots.top) {
-            return Some(roots);
+        let top = PathBuf::from(top);
+        if still_innermost(cwd, &top) && (owned == "1") == owns_store(&top) {
+            return Some(Roots {
+                main: PathBuf::from(main),
+                top,
+            });
         }
     }
     let roots = repo_roots(cwd)?;
-    if std::fs::create_dir_all(&dir).is_ok() {
+    if std::fs::create_dir_all(dir).is_ok() {
         let tmp = file.with_extension(format!("{}.tmp", std::process::id()));
-        let text = format!("{}\n{}", roots.main.display(), roots.top.display());
+        let text = format!(
+            "{}\n{}\n{}",
+            roots.main.display(),
+            roots.top.display(),
+            u8::from(owns_store(&roots.top))
+        );
         if std::fs::write(&tmp, text).is_ok() {
             let _ = std::fs::rename(&tmp, &file);
         }
@@ -1371,6 +1399,69 @@ mod tests {
             Some(Roots {
                 main: sup.clone(),
                 top: sup.join("sub")
+            })
+        );
+        // A submodule with its own store (`ctx setup --project sub`) names
+        // itself, as its MCP registration does.
+        std::fs::create_dir_all(sup.join("sub/.contextdb/db")).unwrap();
+        assert_eq!(
+            repo_roots(&sup.join("sub")),
+            Some(Roots {
+                main: sup.join("sub"),
+                top: sup.join("sub")
+            })
+        );
+        let _ = std::fs::remove_dir_all(&base);
+    }
+
+    #[test]
+    fn root_cache_follows_a_submodule_store_appearing() {
+        let base = tmp("roots-cache");
+        let cache = base.join("cache");
+        let sup = base.join("super");
+        repo(&sup);
+        let lib = base.join("lib");
+        repo(&lib);
+        sh(
+            &sup,
+            &["submodule", "add", "-q", &lib.to_string_lossy(), "sub"],
+        );
+        let sub = sup.join("sub");
+        let shared = Roots {
+            main: sup.clone(),
+            top: sub.clone(),
+        };
+        let own = Roots {
+            main: sub.clone(),
+            top: sub.clone(),
+        };
+        // No store in the submodule: the superproject's root, then cached.
+        assert_eq!(roots_cached_in(&cache, &sub), Some(shared.clone()));
+        std::fs::create_dir_all(sub.join(".contextdb/db")).unwrap();
+        assert_eq!(roots_cached_in(&cache, &sub), Some(own.clone()));
+        assert_eq!(roots_cached_in(&cache, &sub), Some(own.clone()));
+        // An entry written before this rule (`main\ntop`, main = superproject)
+        // is corrected too.
+        std::fs::write(
+            cache_file(&cache, &sub),
+            format!("{}\n{}", sup.display(), sub.display()),
+        )
+        .unwrap();
+        assert_eq!(roots_cached_in(&cache, &sub), Some(own));
+        // A gating file alone is no store.
+        let other = base.join("other");
+        repo(&other);
+        sh(
+            &sup,
+            &["submodule", "add", "-q", &other.to_string_lossy(), "other"],
+        );
+        std::fs::create_dir_all(sup.join("other/.contextdb")).unwrap();
+        std::fs::write(sup.join("other/.contextdb/gating.toml"), "").unwrap();
+        assert_eq!(
+            roots_cached_in(&cache, &sup.join("other")),
+            Some(Roots {
+                main: sup.clone(),
+                top: sup.join("other")
             })
         );
         let _ = std::fs::remove_dir_all(&base);
