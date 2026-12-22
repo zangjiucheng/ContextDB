@@ -566,7 +566,14 @@ fn load_unit(dir: &Path, file: &Path) -> Result<bool, String> {
     let name = label(dir)?;
     if cfg!(target_os = "macos") {
         let domain = format!("gui/{}", uid()?);
-        let _ = run("launchctl", &["bootout", &format!("{domain}/{name}")]);
+        let job = format!("{domain}/{name}");
+        let _ = run("launchctl", &["bootout", &job]);
+        // bootout returns before launchd has removed the job, and a
+        // bootstrap in that window fails with EIO.
+        let deadline = Instant::now() + Duration::from_secs(10);
+        while Instant::now() < deadline && run("launchctl", &["print", &job])? {
+            std::thread::sleep(Duration::from_millis(100));
+        }
         run("launchctl", &["bootstrap", &domain, utf8(file)?])
     } else {
         Ok(run("systemctl", &["--user", "daemon-reload"])?
@@ -716,11 +723,11 @@ pub fn service(args: &[String]) -> Result<u8, String> {
                     dir.display()
                 ));
             }
+            // launchd keeps the code requirement of the binary it loaded, so
+            // `kickstart` of an upgraded ctxd is killed (OS_REASON_CODESIGNING):
+            // the job is loaded again instead.
             let ok = if mac {
-                run(
-                    "launchctl",
-                    &["kickstart", "-k", &format!("gui/{}/{name}", uid()?)],
-                )?
+                load_unit(&dir, &file)?
             } else {
                 run(
                     "systemctl",
@@ -729,6 +736,13 @@ pub fn service(args: &[String]) -> Result<u8, String> {
             };
             if !ok {
                 return Err(format!("the service manager could not restart {name}"));
+            }
+            if !wait_live(&dir, Duration::from_secs(10)) {
+                return Err(format!(
+                    "{name} restarted but ctxd is not serving {}; see {}/ctxd.log",
+                    dir.display(),
+                    dir.display()
+                ));
             }
             println!("restarted {name}");
         }
