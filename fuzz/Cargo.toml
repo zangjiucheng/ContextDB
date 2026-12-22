@@ -23,7 +23,7 @@ contextdb-team = { path = "../crates/contextdb-team" }
 blake3 = "=1.8.7"
 contextdb-anchors = { path = "../crates/contextdb-anchors" }
 contextdb-symbols = { path = "../crates/contextdb-symbols" }
-serde_json = "=1.0.151"
+serde_json = "=1.0.157"
 
 [workspace]
 
